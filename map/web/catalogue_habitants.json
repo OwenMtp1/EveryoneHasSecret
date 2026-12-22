@@ -1,0 +1,326 @@
+{
+"enzo": {
+"src": "m04",
+"groupe": "civil"
+},
+"victor": {
+"src": "m17",
+"groupe": "affaires"
+},
+"malik": {
+"src": "m15",
+"groupe": "civil"
+},
+"kenji": {
+"src": "m09",
+"groupe": "civil"
+},
+"dusty": {
+"src": "m20",
+"groupe": "civil"
+},
+"ramon": {
+"src": "m03",
+"groupe": "civil"
+},
+"oleg": {
+"src": "m18",
+"groupe": "affaires"
+},
+"mateo": {
+"src": "m06",
+"groupe": "civil"
+},
+"samir": {
+"src": "m07",
+"groupe": "civil"
+},
+"leo": {
+"src": "m13",
+"groupe": "civil"
+},
+"tariq": {
+"src": "m16",
+"groupe": "affaires"
+},
+"walter": {
+"src": "m19",
+"groupe": "civil"
+},
+"andre": {
+"src": "m14",
+"groupe": "civil"
+},
+"hugo": {
+"src": "m01",
+"groupe": "civil"
+},
+"paul": {
+"src": "m02",
+"groupe": "civil"
+},
+"marc": {
+"src": "m05",
+"groupe": "civil"
+},
+"simon": {
+"src": "m08",
+"groupe": "civil"
+},
+"yanis": {
+"src": "m10",
+"groupe": "civil"
+},
+"karim": {
+"src": "m11",
+"groupe": "civil"
+},
+"bastien": {
+"src": "m12",
+"groupe": "civil"
+},
+"carla": {
+"src": "f04",
+"groupe": "civil"
+},
+"nina": {
+"src": "f01",
+"groupe": "civil"
+},
+"claire": {
+"src": "f02",
+"groupe": "civil"
+},
+"jade": {
+"src": "f03",
+"groupe": "civil"
+},
+"lena": {
+"src": "f05",
+"groupe": "civil"
+},
+"fatou": {
+"src": "f06",
+"groupe": "civil"
+},
+"aisha": {
+"src": "f07",
+"groupe": "civil"
+},
+"zoe": {
+"src": "f08",
+"groupe": "civil"
+},
+"ingrid": {
+"src": "f09",
+"groupe": "civil"
+},
+"mei": {
+"src": "f10",
+"groupe": "civil"
+},
+"tina": {
+"src": "f11",
+"groupe": "civil"
+},
+"priya": {
+"src": "f12",
+"groupe": "civil"
+},
+"rosa": {
+"src": "f13",
+"groupe": "civil"
+},
+"sofia": {
+"src": "f14",
+"groupe": "affaires"
+},
+"emma": {
+"src": "f15",
+"groupe": "civil"
+},
+"lola": {
+"src": "f16",
+"groupe": "civil"
+},
+"ines": {
+"src": "f17",
+"groupe": "civil"
+},
+"helene": {
+"src": "f18",
+"groupe": "affaires"
+},
+"camille": {
+"src": "f19",
+"groupe": "affaires"
+},
+"agathe": {
+"src": "f20",
+"groupe": "affaires"
+},
+"maitre_duval": {
+"src": "business_male_01",
+"groupe": "affaires"
+},
+"patron_ricci": {
+"src": "business_male_02",
+"groupe": "affaires"
+},
+"comptable": {
+"src": "business_male_06",
+"groupe": "affaires"
+},
+"avocate": {
+"src": "business_female_04",
+"groupe": "affaires"
+},
+"officier_ray": {
+"src": "police_male_01",
+"groupe": "police"
+},
+"officiere_diaz": {
+"src": "police_female_01",
+"groupe": "police"
+},
+"capitaine_moreau": {
+"src": "police_male_04",
+"groupe": "police"
+},
+"unite_intervention": {
+"src": "police_male_02",
+"groupe": "police"
+},
+"agent_nuit": {
+"src": "police_male_05",
+"groupe": "police"
+},
+"inspecteur": {
+"src": "police_male_07",
+"groupe": "police"
+},
+"agent_infiltre": {
+"src": "police_male_06",
+"groupe": "police"
+},
+"sergent_cole": {
+"src": "military_male_01",
+"groupe": "armee"
+},
+"caporal": {
+"src": "military_male_03",
+"groupe": "armee"
+},
+"recrue": {
+"src": "military_male_02",
+"groupe": "armee"
+},
+"soldate": {
+"src": "military_female_01",
+"groupe": "armee"
+},
+"desert": {
+"src": "military_male_05",
+"groupe": "armee"
+},
+"pompier": {
+"src": "fire_male_01",
+"groupe": "secours"
+},
+"pompier_feu": {
+"src": "fire_male_03",
+"groupe": "secours"
+},
+"pompiere": {
+"src": "fire_female_01",
+"groupe": "secours"
+},
+"docteur": {
+"src": "medical_male_03",
+"groupe": "secours"
+},
+"docteure": {
+"src": "medical_female_02",
+"groupe": "secours"
+},
+"infirmiere": {
+"src": "medical_female_01",
+"groupe": "secours"
+},
+"chirurgien": {
+"src": "medical_male_01",
+"groupe": "secours"
+},
+"vigile": {
+"src": "security_male_01",
+"groupe": "metiers"
+},
+"vigile_nora": {
+"src": "security_female_01",
+"groupe": "metiers"
+},
+"pilote": {
+"src": "pilot_male_01",
+"groupe": "metiers"
+},
+"pilote_eva": {
+"src": "pilot_female_01",
+"groupe": "metiers"
+},
+"cheffe": {
+"src": "chef_female_01",
+"groupe": "metiers"
+},
+"ouvrier": {
+"src": "construction_male_01",
+"groupe": "metiers"
+},
+"electricien": {
+"src": "construction_male_03",
+"groupe": "metiers"
+},
+"plombier": {
+"src": "construction_male_05",
+"groupe": "metiers"
+},
+"cheffe_chantier": {
+"src": "construction_female_01",
+"groupe": "metiers"
+},
+"jardinier": {
+"src": "gardener_male_01",
+"groupe": "metiers"
+},
+"nassim": {
+"src": "male_adult_11",
+"groupe": "civil"
+},
+"thomas": {
+"src": "male_adult_14",
+"groupe": "civil"
+},
+"idris": {
+"src": "male_adult_15",
+"groupe": "civil"
+},
+"julien": {
+"src": "male_adult_16",
+"groupe": "civil"
+},
+"cheikh": {
+"src": "male_adult_19",
+"groupe": "civil"
+},
+"coureur": {
+"src": "sports_male_04",
+"groupe": "sport"
+},
+"nageur": {
+"src": "sports_male_01",
+"groupe": "sport"
+},
+"entraineuse": {
+"src": "sports_female_02",
+"groupe": "sport"
+}
+}

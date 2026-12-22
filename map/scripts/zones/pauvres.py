@@ -25,12 +25,12 @@ def logement(b, k):
     X.face([(0, .12, .02), (LW, .12, .02), (LW, LD-.25, .02), (0, LD-.25, .02)], sol); X.face([(0, LD-.25, FH-.1), (LW, LD-.25, FH-.1), (LW, .12, FH-.1), (0, .12, FH-.1)], 'plaster_t'); X.box(0, .06, .12, LD-.25, 0, FH-.1, mur); X.box(LW-.06, LW, .12, LD-.25, 0, FH-.1, mur)
     part(X, 0, .06, LW, .06, FH-.1, mur, 'plaster_s' if QUI == 'briques' else 'en_creme', [(.7, 1.6, 0, 2.08)], 'wood_l' if k % 2 else 'p_green'); part(X, .06, 4.2, LW-.06, 4.2, FH-.1, mur, None, [(1.2, 2.0, 0, 2.05), (5.3, 6.1, 0, 2.05)], 'wood_w'); part(X, 4.3, 4.25, 4.3, LD-.25, FH-.1, mur, None, ())
     # fond droit : salle d'eau ouverte sur la chambre 2
-    P(X, 6.75, 7.05, 180, sink) if k % 2 else P(X, 6.7, 7.0, 180, sink); P(X, 4.85, 7.0, 180, toilet); P(X, 6.65, 5.1, 90, shower); X.box(4.36, LW-.06, 4.32, LD-.25, .021, .026, 'tile')
+    P(X, 6.0, 7.2, 0, sink); P(X, 4.85, 7.15, 0, toilet); P(X, 6.65, 5.1, 90, shower); X.box(4.36, LW-.06, 4.32, LD-.25, .021, .026, 'tile')
     # coin cuisine contre le mur gauche du séjour
     P(X, .42, 2.95, -90 if False else 90, lambda b: kitchen(b, 1.9) if False else cuisinette(b)); P(X, .45, 3.75, 90, fridge)
     ampoule(X, 3.4, 2.1); ampoule(X, 2.2, 6.1); ampoule(X, 5.7, 5.9)
     # chambre
-    if k != 5: P(X, 1.15, 6.4, 0, bed, 1.35) if k % 3 else matelas(X, .8, 6.3, 0); P(X, 3.7, 7.1, 180, cabinet, .8, 1.1); k % 2 and P(X, 3.95, 5.2, -90, shelf, 1.1, 1.9)
+    if k != 5: P(X, 1.15, 6.4, 0, bed, 1.35) if k % 3 else matelas(X, .8, 6.3, 0); P(X, 3.7, 7.2, 0, cabinet, .8, 1.1); k % 2 and P(X, 3.95, 5.2, -90, shelf, 1.1, 1.9)
     G = [famille, encombre, etudiant, grand_mere, squat, planque, gamer, atelier][k % 8]; G(X)
 def ampoule(b, x, y): b.tube([(x, y, FH-.1), (x, y, FH-.42)], .006, 'p_black', 5); b.soft(x-.045, x+.045, y-.045, y+.045, FH-.54, FH-.42, 'lamp', .9, 7)
 def cuisinette(b): b.box(-.95, .95, -.3, .3, 0, .86, 'wood_w', .01); b.box(-.97, .97, -.33, .3, .86, .90, 'p_gray', .006); [b.box(x+.02, x+.44, -.315, -.3, .08, .80, 'p_cream', .005) for x in (-.95, -.48, .02, .5)]; b.box(-.85, -.4, -.22, .16, .895, .905, 'metal', .003); b.tube([(-.62, .2, .9), (-.62, .2, 1.12), (-.62, .02, 1.12)], .012, 'chrome', 6); b.box(.25, .85, -.25, .22, .90, .915, 'p_black', .004); [b.cyl(x, y, .915, .925, .075, 'plastic_k', 14) for x in (.4, .7) for y in (-.1, .1)]; lathe(b, [(0, 0), (.09, 0), (.095, .1), (.085, .1), (0, .02)], 'metal', 14, .4, .1, .925); b.box(-.95, .95, .0, .3, 1.5, 2.1, 'wood_w', .01); [b.box(x+.02, x+.6, -.012, 0, 1.53, 2.07, 'p_cream', .004) for x in (-.95, -.32, .31)]

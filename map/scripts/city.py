@@ -14,7 +14,7 @@ def window(b, u0, u1, z0, z1, fr='p_white', sash=True, sill='concrete', fake=Tru
     f = .055; [b.box(u, u+f, -.17, -.10, z0, z1, fr, .006) for u in (u0, u1-f)]; [b.box(u0+f, u1-f, -.17, -.10, z, z+f, fr, .006) for z in (z0, z1-f)]
     if sash: b.box(u0+f, u1-f, -.165, -.115, (z0+z1)/2-.025, (z0+z1)/2+.025, fr, .004)
     for i in range(1, nv): u = u0+(u1-u0)*i/nv; b.box(u-.025, u+.025, -.165, -.11, z0+f, z1-f, fr)
-    b.face([(u1-f, -.14, z0+f), (u0+f, -.14, z0+f), (u0+f, -.14, z1-f), (u1-f, -.14, z1-f)], 'glass')
+    b.face([(u1-f, -.138, z0+f), (u0+f, -.138, z0+f), (u0+f, -.138, z1-f), (u1-f, -.138, z1-f)], 'verre_ext'); b.face([(u0+f, -.142, z0+f), (u1-f, -.142, z0+f), (u1-f, -.142, z1-f), (u0+f, -.142, z1-f)], 'verre_int')
     if sill: b.box(u0-.08, u1+.08, -.12, .07, z0-.09, z0, sill, .012)
     if lintel: b.box(u0-.12, u1+.12, -.05, .035, z1, z1+.2, lintel, .01)
     if fake:
@@ -272,15 +272,15 @@ def immeuble():
     roof(b, x0, x1, y0, y1, gh+n*fh, 'brick_red', 'concrete', tank=True); b.pop(); b.build()
 immeuble()
 # ================= AUTRES IMMEUBLES
-building('librairie', 35, 50, 11, 29, 4, 'brick', {'S': ['LIBRAIRIE', 'VÉLOS']}, wall='brick_dark', blind='W', tank=True)
+
 building('tour_bureaux', 50, 75, 11, 33, 10, 'modern', {'S': [('BANQUE NOVA', 2, banque), 'AGENCE', 'GALERIE']}, awn=None, blind='', acs=0)
-building('residence_nord', 37, 75, 37, 60, 5, 'brick', {}, wall='brick_tan')
+
 building('cafe', -43, -27, 11, 27, 3, 'stucco', {'S': [('CAFÉ MIRADOR', 1, cafe), 'FLEURS']}, wall='stucco_o', awn='fab_y', blind='E')
 building('hotel', -75, -43, 11, 30, 7, 'stone', {'S': [('HÔTEL AURORA', 1, hotel), 'TABAC', 'OPTIQUE']}, blind='')
-building('nord_ouest_a', -27, -9, 32, 60, 4, 'stucco', {'E': [('LAVERIE', 1, laverie), 'PIZZA ROMA', ('TATOUAGE', 1, tatoueur)]}, wall='stucco'); building('nord_ouest_b', -75, -31, 35, 60, 5, 'brick', {})
-building('sud_ouest_a', -41, -25, -27, -11, 4, 'brick', {'N': ['PHARMACIE', 'VINYLES']}, wall='brick_white', blind='E', awn='fab_g'); building('sud_ouest_b', -75, -41, -31, -11, 6, 'brick', {'N': ['QUINCAILLERIE', ('BOXE CLUB', 1, boxe), 'NOUILLES']}, wall='brick_dark', tank=True, fesc='N')
-building('sud_ouest_c', -25, -9, -60, -31, 3, 'stucco', {'E': [('GARAGE NITRO', 1, garage), 'PRIMEUR', 'COUTURE']}, wall='stucco_b'); building('sud_ouest_d', -75, -30, -60, -36, 6, 'modern', {}, acs=0)
-building('sud_est_a', 35, 53, -29, -11, 5, 'brick', {'N': [('BAR LE PHARE', 1, bar), ('DISQUES', 1, disquaire)]}, tank=True, fesc='N', awn='fab_b'); building('sud_est_b', 53, 75, -32, -11, 8, 'stone', {'N': ['CINÉMA ODYSSÉE', 'GLACIER']}); building('sud_est_c', 9, 40, -60, -44, 5, 'brick', {'W': ['ATELIER']}, wall='brick_tan'); building('sud_est_d', 42, 75, -60, -37, 7, 'modern', {}, acs=0)
+building('nord_ouest_a', -27, -9, 32, 60, 4, 'stucco', {'E': [('LAVERIE', 1, laverie), 'PIZZA ROMA', ('TATOUAGE', 1, tatoueur)]}, wall='stucco')
+building('sud_ouest_b', -75, -41, -31, -11, 6, 'brick', {'N': ['QUINCAILLERIE', ('BOXE CLUB', 1, boxe), 'NOUILLES']}, wall='brick_dark', tank=True, fesc='N')
+building('sud_ouest_c', -25, -9, -60, -31, 3, 'stucco', {'E': [('GARAGE NITRO', 1, garage), 'PRIMEUR', 'COUTURE']}, wall='stucco_b')
+building('sud_est_a', 35, 53, -29, -11, 5, 'brick', {'N': [('BAR LE PHARE', 1, bar), ('DISQUES', 1, disquaire)]}, tank=True, fesc='N', awn='fab_b')
 # ================= PARC x 9..33 y -42..-11
 b = MB('parc', C['01_rues']); b.push(0, 0, Z); slab(b, 9.4, 33, -42, -11.4, .006, 'grass')
 for q in ((9.4, 33, -28, -25.4), (19.8, 22.4, -42, -11.4)): slab(b, *q, .012+.002*(q[0] > 10), 'gravel')
@@ -319,12 +319,12 @@ def tuft(b):
     for i in range(500): x, y = rng.gauss(0, .55), rng.gauss(0, .55); a = rng.uniform(0, 6.28); h = rng.uniform(.05, .13); dx, dy = .007*math.cos(a), .007*math.sin(a); b.face([(x-dx, y-dy, 0), (x+dx, y+dy, 0), (x+rng.gauss(0, .025), y+rng.gauss(0, .025), h)], 'leaf' if i % 3 else 'leaf2')
 # ================= VÉHICULES
 GARAGES = []
-def garer(n, x, y, a, z=0.): pose_vehicule(n, Matrix.Translation((x, y, z)) @ Matrix.Rotation(math.radians(a), 4, 'Z'), C[V]); GARAGES.append(dict(n=n, p=[x, y, z], a=round(math.radians(a), 4)))
+def garer(n, x, y, a, z=0.): GARAGES.append(dict(n=n, p=[x, y, z], a=round(math.radians(a), 4)))
 for n, x, y, a in (('gt_nordwind', -23, 5.9, 180), ('compacte_orsa', -35, 5.8, 180), ('suv_altaro', -53, 5.8, 180), ('grand_tourisme_imperia', -59.5, 5.8, 180), ('retro_perla', -17, -5.9, 0), ('citadine_pica', -29.5, -5.8, 0), ('pickup_corral', -47, -5.7, 0), ('fourgon_livraison', -55.5, -5.6, 0), ('police_berline', 20, 5.8, 180), ('police_suv', 26.4, 5.8, 180), ('berline_valmont', 47, 5.9, 180), ('super_kobra', 59, 5.9, 180), ('hyper_zenith', 65.5, 5.9, 180),
                    ('gt_aurelia', 23.2, -5.9, 0), ('monospace_nomade', 35, -5.8, 0), ('lowrider_santana', 53, -5.8, 0), ('moto_sport_fury', 41.2, -6.2, 60), ('chopper_desperado', 42.4, -6.2, 60), ('moto_classique', 43.6, -6.2, 60), ('berline_kerion_taxi', -20.5, -2.6, 0), ('coupe_mirel', 17.5, 2.4, 180), ('berline_kerion_taxi', 37, -2.4, 0), ('muscle_brutus', -40, 2.4, 180), ('bus_ville', 62, -2.6, 0), ('compacte_orsa_sport', -2.7, 21, -90), ('break_tarn', -2.6, 33, -90), ('tuning_ronin', 2.6, -21, 90), ('camion_caisse', 4.0, 46, 90), ('citadine_luma', -4.3, -47, -90), ('depanneuse', -3.9, -34, -90), ('camion_glaces', 4.0, -33, 90), ('velo_ville', 12.6, -10.4, 10), ('camion_ordures', -2.7, 48, -90)): garer(n, x, y, a)
 for n, i in (('police_intercepteur', 0), ('police_berline', 1), ('police_municipale', 2), ('police_banalisee', 4), ('police_moto', 6), ('police_blinde_intervention', 7)): garer(n, 11.45+i*2.8, 33.5 if i != 7 else 41, 90, Z+.006)
 garer('police_fourgon', 20, 50, 0, Z+.006); garer('police_rurale_pickup', 28, 50, 0, Z+.006)
-for n, M_ in VEH: pose_vehicule(n, M_, C[V])
+for n, M_ in VEH: t_ = M_.translation; GARAGES.append(dict(n=n, p=[round(v, 3) for v in t_], a=round(math.atan2(M_[1][0], M_[0][0]), 4)))
 # ================= ARRIÈRE-PLAN
 b = MB('ville_lointaine', C['09_arriere_plan']); r2 = random.Random(5)
 XS = [9+44*k for k in range(7)]; YS = [11]+[73+42*k for k in range(6)]

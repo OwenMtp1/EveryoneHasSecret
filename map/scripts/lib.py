@@ -17,7 +17,7 @@ m('fab_g', 'fabric', '7d8790', .5); m('fab_b', 'fabric', '3f5872', .5); m('fab_r
 m('metal', 'metal', size=1, metal=1.); m('shutter', 'shutter', size=1.2, metal=.6)
 for k, c in dict(black='1d1f21', white='ececea', green='2d5a43', red='a8322a', blue='27507f', yellow='d9a520', gray='7f8488', cream='ddd2b8', brown='4d3a2c').items(): m('p_'+k, 'painted', c, 1)
 m('rubber', tint='141415', rough=.85); m('plastic_k', tint='1c1d1f', rough=.45); m('plastic_w', tint='dcdcd8', rough=.4); m('chrome', tint='d5d8da', rough=.12, metal=1); m('leaf', tint='4f7030', rough=.6); m('leaf2', tint='6b8238', rough=.6); m('ceramic', tint='f1f1ee', rough=.08); m('skinny', tint='caa27a', rough=.6)
-m('glass', tint='dfe8e8', glass=True); m('glass_car', tint='11171a', rough=.04); m('water', tint='7fa5a8', rough=.05); m('void', tint='14161a', rough=.9); m('mirror', tint='e8ecee', rough=.02, metal=1)
+m('glass', tint='dfe8e8', glass=True); m('verre_ext', tint='3b4a55', rough=.04); m('verre_int', tint='dfe8e8', glass=True); m('glass_car', tint='11171a', rough=.04); m('water', tint='7fa5a8', rough=.05); m('void', tint='14161a', rough=.9); m('mirror', tint='e8ecee', rough=.02, metal=1)
 for k, c in dict(red='8e1b1b', blue='1d3f6e', white='e3e4e2', black='101214', silver='9ba0a4', yellow='d79a16', green='2f4d3d').items(): m('car_'+k, tint=c, rough=.22)
 m('paint_line', 'paint_white', size=2); m('paint_yel', 'paint_white', 'e2ae36', 2); m('products', 'products.jpg', size=0, rough=.45); m('posters', 'posters.jpg', size=0, rough=.5); m('screen', 'posters.jpg', size=0, emit=1.6)
 m('lamp', tint='fff2dc', emit=9.); m('lamp_c', tint='f1f6ff', emit=7.); m('lamp_r', tint='ff2a1c', emit=5.); m('lamp_g', tint='35ff8a', emit=5.); m('lamp_a', tint='ffb040', emit=5.); m('neon_p', tint='ff3a86', emit=3.2); m('neon_b', tint='4aa8ff', emit=3.5); m('sign_w', tint='fbfaf4', emit=.6); m('head', tint='eef2f5', rough=.08); m('tail', tint='a81410', rough=.12)
@@ -44,6 +44,7 @@ def mat(name):
             r = img(nt, d['tex']+'_r.jpg', True); s = nt.nodes.new('ShaderNodeSeparateColor'); L(r.outputs['Color'], s.inputs[0]); L(s.outputs[1], I['Roughness'])
             nn = img(nt, d['tex']+'_n.jpg', True); q = nt.nodes.new('ShaderNodeNormalMap'); q.inputs['Strength'].default_value = d['bump']; L(nn.outputs['Color'], q.inputs['Color']); L(q.outputs[0], I['Normal'])
     elif d['emit']: I['Emission Color'].default_value = c; I['Emission Strength'].default_value = d['emit']
+    if name.startswith('verre_'): M.use_backface_culling = True
     if d['glass']: I['Roughness'].default_value = .02; I['Alpha'].default_value = .16
     if name.startswith('car_'): I['Coat Weight'].default_value = 1; I['Coat Roughness'].default_value = .03; I['Metallic'].default_value = .25
     if name.startswith('leaf'): I['Subsurface Weight'].default_value = .0

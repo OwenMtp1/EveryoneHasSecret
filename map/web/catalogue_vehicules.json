@@ -1,0 +1,602 @@
+{
+"tout_terrain_carre": {
+"src": "realistic-cars+boxy-off-roader",
+"nom": "4x4 Carré",
+"famille": "suv",
+"decoupe": 1
+},
+"electrique": {
+"src": "realistic-cars+electric-fastback",
+"nom": "Berline électrique",
+"famille": "berlines",
+"decoupe": 1,
+"jumeau": "premium-vehicles+electric-luxury-fastback"
+},
+"executive": {
+"src": "realistic-cars+executive-sedan",
+"nom": "Berline Exécutive",
+"famille": "berlines",
+"decoupe": 1
+},
+"grand_tourisme": {
+"src": "realistic-cars+grand-tourer",
+"nom": "Grand Tourisme",
+"famille": "sport",
+"decoupe": 1,
+"jumeau": "premium-vehicles+v12-grand-tourer"
+},
+"compacte_sport": {
+"src": "realistic-cars+hot-hatchback",
+"nom": "Compacte Sport",
+"famille": "compactes",
+"decoupe": 1
+},
+"limousine": {
+"src": "realistic-cars+luxury-limousine",
+"nom": "Limousine",
+"famille": "luxe",
+"decoupe": 1,
+"jumeau": "premium-vehicles+flagship-luxury-saloon"
+},
+"suv_luxe": {
+"src": "realistic-cars+luxury-suv",
+"nom": "SUV Luxe",
+"famille": "suv",
+"decoupe": 1
+},
+"supercar": {
+"src": "realistic-cars+mid-engine-supercar",
+"nom": "Supercar",
+"famille": "sport",
+"decoupe": 1
+},
+"muscle": {
+"src": "realistic-cars+muscle-coupe",
+"nom": "Muscle Car",
+"famille": "sport",
+"decoupe": 1
+},
+"coupe_arriere": {
+"src": "realistic-cars+rear-engine-sports-coupe",
+"nom": "Coupé Sport",
+"famille": "sport",
+"decoupe": 1
+},
+"citadine_retro": {
+"src": "realistic-cars+retro-city-car",
+"nom": "Citadine Rétro",
+"famille": "compactes",
+"decoupe": 1
+},
+"berline_sport": {
+"src": "realistic-cars+sport-sedan",
+"nom": "Berline Sport",
+"famille": "berlines",
+"decoupe": 1
+},
+"ambulance": {
+"src": "premium-work-vehicles+ambulance-van",
+"nom": "Ambulance",
+"famille": "secours"
+},
+"camion_livraison": {
+"src": "premium-work-vehicles+box-delivery-truck",
+"nom": "Camion de livraison",
+"famille": "utilitaires"
+},
+"van_amenage": {
+"src": "premium-work-vehicles+camper-van",
+"nom": "Van aménagé",
+"famille": "utilitaires"
+},
+"taxi": {
+"src": "premium-work-vehicles+city-taxi",
+"nom": "Taxi",
+"famille": "service"
+},
+"pompiers": {
+"src": "premium-work-vehicles+fire-engine",
+"nom": "Camion de pompiers",
+"famille": "secours"
+},
+"depanneuse": {
+"src": "premium-work-vehicles+flatbed-tow-truck",
+"nom": "Dépanneuse",
+"famille": "utilitaires"
+},
+"food_truck": {
+"src": "premium-work-vehicles+food-truck",
+"nom": "Food truck",
+"famille": "utilitaires"
+},
+"police": {
+"src": "premium-work-vehicles+police-pursuit-saloon",
+"nom": "Voiture de police",
+"famille": "police"
+},
+"bus_scolaire": {
+"src": "premium-work-vehicles+school-bus",
+"nom": "Bus scolaire",
+"famille": "service"
+},
+"camion_benne": {
+"src": "premium-work-vehicles+tipper-dump-truck",
+"nom": "Camion benne",
+"famille": "utilitaires"
+},
+"semi": {
+"src": "premium-vehicles+chrome-show-semi",
+"nom": "Tracteur routier",
+"famille": "utilitaires"
+},
+"pickup_desert": {
+"src": "premium-vehicles+desert-performance-pickup",
+"nom": "Pick-up Désert",
+"famille": "suv"
+},
+"fastback_luxe": {
+"src": "premium-vehicles+electric-luxury-fastback",
+"nom": "Fastback de luxe",
+"famille": "luxe"
+},
+"berline_luxe": {
+"src": "premium-vehicles+flagship-luxury-saloon",
+"nom": "Berline de luxe",
+"famille": "luxe"
+},
+"pickup_luxe": {
+"src": "premium-vehicles+luxury-crew-cab-pickup",
+"nom": "Pick-up double cabine",
+"famille": "suv"
+},
+"suv_premium": {
+"src": "premium-vehicles+luxury-suv",
+"nom": "SUV Premium",
+"famille": "suv"
+},
+"supercar_centrale": {
+"src": "premium-vehicles+mid-engine-supercar",
+"nom": "Supercar Centrale",
+"famille": "sport"
+},
+"gt_v12": {
+"src": "premium-vehicles+v12-grand-tourer",
+"nom": "GT V12",
+"famille": "sport"
+},
+"van_vip": {
+"src": "premium-vehicles+vip-luxury-van",
+"nom": "Van VIP",
+"famille": "luxe"
+},
+"speedster_plage": {
+"src": "premium-open-cars+beach-speedster",
+"nom": "Speedster de plage",
+"famille": "cabriolets"
+},
+"roadster_electrique": {
+"src": "premium-open-cars+electric-grand-roadster",
+"nom": "Roadster électrique",
+"famille": "cabriolets"
+},
+"roadster_annees50": {
+"src": "premium-open-cars+fifties-sports-roadster",
+"nom": "Roadster années 50",
+"famille": "cabriolets"
+},
+"cabriolet_ailerons": {
+"src": "premium-open-cars+grand-fin-convertible",
+"nom": "Cabriolet à ailerons",
+"famille": "cabriolets"
+},
+"cabriolet_luxe": {
+"src": "premium-open-cars+modern-luxury-convertible",
+"nom": "Cabriolet de luxe",
+"famille": "cabriolets"
+},
+"roadster_moderne": {
+"src": "premium-open-cars+modern-sports-roadster",
+"nom": "Roadster Sport",
+"famille": "cabriolets"
+},
+"riviera": {
+"src": "premium-open-cars+riviera-boat-tail-speedster",
+"nom": "Riviera",
+"famille": "cabriolets"
+},
+"cabriolet_annees70": {
+"src": "premium-open-cars+seventies-luxury-convertible",
+"nom": "Cabriolet années 70",
+"famille": "cabriolets"
+},
+"cabriolet_gt": {
+"src": "premium-open-cars+sixties-gt-convertible",
+"nom": "Cabriolet GT années 60",
+"famille": "cabriolets"
+},
+"barchetta": {
+"src": "premium-open-cars+track-barchetta",
+"nom": "Barchetta de piste",
+"famille": "sport"
+},
+"hyper_longtail": {
+"src": "premium-supercar-roadsters+apex-longtail-hypercar",
+"nom": "Hypercar Longtail",
+"famille": "hypercars"
+},
+"roadster_cameleon": {
+"src": "premium-supercar-roadsters+aurora-chameleon-roadster",
+"nom": "Roadster Caméléon",
+"famille": "hypercars"
+},
+"spider_v12": {
+"src": "premium-supercar-roadsters+azure-v12-grand-spider",
+"nom": "Spider V12",
+"famille": "hypercars"
+},
+"cabriolet_bronze": {
+"src": "premium-supercar-roadsters+bronze-grand-cabriolet",
+"nom": "Grand Cabriolet Bronze",
+"famille": "hypercars"
+},
+"spider_carbone": {
+"src": "premium-supercar-roadsters+carbon-edition-spider",
+"nom": "Spider Carbone",
+"famille": "hypercars"
+},
+"buggy_dunes": {
+"src": "premium-supercar-roadsters+dune-raider-buggy",
+"nom": "Buggy des dunes",
+"famille": "sport"
+},
+"speedster_braise": {
+"src": "premium-supercar-roadsters+ember-hypercar-speedster",
+"nom": "Speedster Braise",
+"famille": "hypercars"
+},
+"roadster_glacier": {
+"src": "premium-supercar-roadsters+glacier-electric-hyper-roadster",
+"nom": "Hyper Roadster électrique",
+"famille": "hypercars"
+},
+"concept_prisme": {
+"src": "premium-supercar-roadsters+prism-wedge-concept",
+"nom": "Concept Prisme",
+"famille": "hypercars"
+},
+"speedster_regent": {
+"src": "premium-supercar-roadsters+regent-speedster",
+"nom": "Speedster Régent",
+"famille": "hypercars"
+},
+"spider_v8": {
+"src": "premium-supercar-roadsters+scarlet-v8-spider",
+"nom": "Spider V8",
+"famille": "hypercars"
+},
+"spider_v10": {
+"src": "premium-supercar-roadsters+solar-v10-spider",
+"nom": "Spider V10",
+"famille": "hypercars"
+},
+"monoplace": {
+"src": "premium-supercar-roadsters+solo-monoposto",
+"nom": "Monoplace",
+"famille": "hypercars"
+},
+"roadster_piste": {
+"src": "premium-supercar-roadsters+venom-track-roadster",
+"nom": "Roadster de piste",
+"famille": "hypercars"
+},
+"mil_transmission": {
+"src": "military-trucks-and-4x4s+communications-shelter-truck",
+"nom": "Camion transmissions",
+"famille": "armee",
+"textures": 1,
+"ferme": 1
+},
+"mil_bache": {
+"src": "military-trucks-and-4x4s+covered-cargo-truck-4x4",
+"nom": "Camion bâché 4x4",
+"famille": "armee",
+"textures": 1,
+"ferme": 1
+},
+"mil_buggy": {
+"src": "military-trucks-and-4x4s+desert-patrol-buggy",
+"nom": "Buggy de patrouille",
+"famille": "armee",
+"textures": 1,
+"ferme": 1
+},
+"mil_ambulance": {
+"src": "military-trucks-and-4x4s+field-ambulance-4x4",
+"nom": "Ambulance militaire",
+"famille": "armee",
+"textures": 1,
+"ferme": 1
+},
+"mil_tracteur": {
+"src": "military-trucks-and-4x4s+heavy-tractor-unit-8x8",
+"nom": "Tracteur lourd 8x8",
+"famille": "armee",
+"textures": 1,
+"ferme": 1
+},
+"mil_jeep": {
+"src": "military-trucks-and-4x4s+light-utility-4x4",
+"nom": "Jeep militaire",
+"famille": "armee",
+"textures": 1,
+"ferme": 1
+},
+"mil_benne": {
+"src": "military-trucks-and-4x4s+military-dump-truck-6x6",
+"nom": "Benne militaire 6x6",
+"famille": "armee",
+"textures": 1,
+"ferme": 1
+},
+"mil_citerne": {
+"src": "military-trucks-and-4x4s+military-fuel-tanker-6x6",
+"nom": "Citerne militaire",
+"famille": "armee",
+"textures": 1,
+"ferme": 1
+},
+"mil_pickup": {
+"src": "military-trucks-and-4x4s+military-pickup-4x4",
+"nom": "Pick-up militaire",
+"famille": "armee",
+"textures": 1,
+"ferme": 1
+},
+"mil_troupes": {
+"src": "military-trucks-and-4x4s+open-troop-truck-6x6",
+"nom": "Transport de troupes",
+"famille": "armee",
+"textures": 1,
+"ferme": 1
+},
+"mil_grue": {
+"src": "military-trucks-and-4x4s+recovery-wrecker-6x6",
+"nom": "Dépannage militaire",
+"famille": "armee",
+"textures": 1,
+"ferme": 1
+},
+"mil_tactique": {
+"src": "military-trucks-and-4x4s+tactical-utility-4x4",
+"nom": "4x4 Tactique",
+"famille": "armee",
+"textures": 1,
+"ferme": 1
+},
+"moto_trail": {
+"src": "motorcycles+adventure-motorcycle",
+"nom": "Moto Trail",
+"famille": "deux_roues",
+"tri": 26000
+},
+"cafe_racer": {
+"src": "motorcycles+cafe-racer",
+"nom": "Café Racer",
+"famille": "deux_roues",
+"tri": 26000
+},
+"chopper": {
+"src": "motorcycles+chopper",
+"nom": "Chopper",
+"famille": "deux_roues",
+"tri": 26000
+},
+"custom": {
+"src": "motorcycles+cruiser-motorcycle",
+"nom": "Moto Custom",
+"famille": "deux_roues",
+"tri": 26000
+},
+"enduro": {
+"src": "motorcycles+enduro-motorcycle",
+"nom": "Enduro",
+"famille": "deux_roues",
+"tri": 26000
+},
+"mobylette": {
+"src": "motorcycles+moped",
+"nom": "Mobylette",
+"famille": "deux_roues",
+"tri": 26000
+},
+"moto_police": {
+"src": "motorcycles+police-motorcycle",
+"nom": "Moto de police",
+"famille": "deux_roues",
+"tri": 26000
+},
+"scooter": {
+"src": "motorcycles+scooter",
+"nom": "Scooter",
+"famille": "deux_roues",
+"tri": 26000
+},
+"moto_sport": {
+"src": "motorcycles+sport-motorcycle",
+"nom": "Moto Sport",
+"famille": "deux_roues",
+"tri": 26000
+},
+"roadster_moto": {
+"src": "motorcycles+street-motorcycle",
+"nom": "Moto Roadster",
+"famille": "deux_roues",
+"tri": 26000
+},
+"moto_touring": {
+"src": "motorcycles+touring-motorcycle",
+"nom": "Moto Touring",
+"famille": "deux_roues",
+"tri": 26000
+},
+"moto_ancienne": {
+"src": "motorcycles+vintage-motorcycle",
+"nom": "Moto Ancienne",
+"famille": "deux_roues",
+"tri": 26000
+},
+"aero_citerne": {
+"src": "airport-ground-vehicles+aircraft-refueler-truck",
+"nom": "Citerne avion",
+"famille": "aeroport",
+"textures": 1,
+"ferme": 1
+},
+"aero_pompiers": {
+"src": "airport-ground-vehicles+airport-crash-tender",
+"nom": "Pompiers aéroport",
+"famille": "aeroport",
+"textures": 1,
+"ferme": 1
+},
+"aero_chariots": {
+"src": "airport-ground-vehicles+baggage-cart-train",
+"nom": "Train de bagages",
+"famille": "aeroport",
+"textures": 1,
+"ferme": 1
+},
+"aero_tracteur": {
+"src": "airport-ground-vehicles+baggage-tractor",
+"nom": "Tracteur bagages",
+"famille": "aeroport",
+"textures": 1,
+"ferme": 1
+},
+"aero_tapis": {
+"src": "airport-ground-vehicles+belt-loader",
+"nom": "Tapis à bagages",
+"famille": "aeroport",
+"textures": 1,
+"ferme": 1
+},
+"aero_repas": {
+"src": "airport-ground-vehicles+catering-truck",
+"nom": "Camion repas",
+"famille": "aeroport",
+"textures": 1,
+"ferme": 1
+},
+"aero_chargeur": {
+"src": "airport-ground-vehicles+container-loader",
+"nom": "Chargeur conteneurs",
+"famille": "aeroport",
+"textures": 1,
+"ferme": 1
+},
+"aero_degivrage": {
+"src": "airport-ground-vehicles+de-icing-truck",
+"nom": "Dégivreuse",
+"famille": "aeroport",
+"textures": 1,
+"ferme": 1
+},
+"aero_groupe": {
+"src": "airport-ground-vehicles+ground-power-unit",
+"nom": "Groupe électrogène",
+"famille": "aeroport",
+"textures": 1,
+"ferme": 1
+},
+"aero_escalier": {
+"src": "airport-ground-vehicles+passenger-stair-truck",
+"nom": "Escalier passagers",
+"famille": "aeroport",
+"textures": 1,
+"ferme": 1
+},
+"aero_push": {
+"src": "airport-ground-vehicles+pushback-tug",
+"nom": "Tracteur avion",
+"famille": "aeroport",
+"textures": 1,
+"ferme": 1
+},
+"aero_uld": {
+"src": "airport-ground-vehicles+uld-container-dolly",
+"nom": "Chariot conteneur",
+"famille": "aeroport",
+"textures": 1,
+"ferme": 1
+},
+"biplan": {
+"src": "premium-aircraft+aerobatic-biplane",
+"nom": "Biplan",
+"famille": "avions",
+"avion": 1,
+"tri": 30000
+},
+"avion_brousse": {
+"src": "premium-aircraft+bush-plane",
+"nom": "Avion de brousse",
+"famille": "avions",
+"avion": 1,
+"tri": 30000
+},
+"chasseur": {
+"src": "premium-aircraft+canard-delta-fighter",
+"nom": "Avion de chasse",
+"famille": "avions",
+"avion": 1,
+"tri": 30000
+},
+"taxi_volant": {
+"src": "premium-aircraft+electric-air-taxi",
+"nom": "Taxi volant",
+"famille": "avions",
+"avion": 1,
+"tri": 30000
+},
+"turboprop": {
+"src": "premium-aircraft+executive-turboprop",
+"nom": "Turbopropulseur",
+"famille": "avions",
+"avion": 1,
+"tri": 30000
+},
+"jet": {
+"src": "premium-aircraft+light-business-jet",
+"nom": "Jet privé",
+"famille": "avions",
+"avion": 1,
+"tri": 30000
+},
+"helicoptere": {
+"src": "premium-aircraft+light-turbine-helicopter",
+"nom": "Hélicoptère",
+"famille": "avions",
+"avion": 1,
+"tri": 30000
+},
+"helico_secours": {
+"src": "premium-aircraft+rescue-helicopter",
+"nom": "Hélicoptère de secours",
+"famille": "avions",
+"avion": 1,
+"tri": 30000
+},
+"convertible_avion": {
+"src": "premium-aircraft+tiltrotor-transport",
+"nom": "Avion à rotors basculants",
+"famille": "avions",
+"avion": 1,
+"tri": 30000
+},
+"avion_tourisme": {
+"src": "premium-aircraft+touring-single",
+"nom": "Avion de tourisme",
+"famille": "avions",
+"avion": 1,
+"tri": 30000
+}
+}

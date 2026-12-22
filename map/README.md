@@ -4,25 +4,29 @@ Projet à part, sans lien avec le code du jeu. Tout est dans `map/`.
 
 ## Contenu
 - **Monde** (2,3 × 1,8 km) : centre-ville, rues new-yorkaises, Les Briques et Quai Rouille (quartiers populaires, 286 logements ouverts, 8 modèles de logement répétés), Les Érables (12 maisons différentes), port, aéroport, centre commercial, fête foraine, circuit, stade, montagnes, lac, plage, mer.
-- **75 véhicules** (`modeles/vehicules.blend`) : habitacle complet, porte conducteur séparée (charnière à l'origine de l'objet), roues séparées, position du siège dans les propriétés de l'objet.
-- **30 personnages** (`modeles/personnages.blend`), squelette commun de 53 os ; `web/data/p_createur_*.glb` : visage mélangeable entre les parents du même sexe (shape keys).
+- **Immeubles complets** (`scripts/zones/pieces.py`, `blocs.py`) : 90 bâtiments, 19 modèles, 47 types de pièces, 3 207 pièces meublées ; chaque étage est accessible par l'escalier ou l'ascenseur (hôpital, lycée, hôtel de ville, hôtel de police, Grand Hôtel, tours de bureaux, manoirs, immeubles d'habitation, boutiques). Les pièces sont des modèles répétés.
+- **101 véhicules** (`web/catalogue_vehicules.json`, `web/voitures.mjs`) : version proche et version lointaine, roues et portière conducteur séparées, position du siège. Les véhicules militaires et d'aéroport ont une cabine fermée ; les aéronefs sont décoratifs.
+- **81 personnages** (`web/catalogue_habitants.json`, `web/habitants.mjs`) : même squelette et même dépliage de la tête, d'où le mélange de deux parents calculé dans `jeu.js` (`Perso.melange`).
 - **60 coupes, 29 teintes** (`scripts/humain/coupes.py`), générées sur la tête de chaque personnage.
-- **Animations** (`export/personnages/animations.json`) : repos, marche, course, conduite, monter, descendre, sortir le conducteur, moto.
+- **Animations** (`scripts/humain/anim_rb.py`) : capture de mouvement (repos, marche, course, sprint, danse, téléphone…) et entrée en voiture, conduite, éjection calculées.
 - **Collisions** : `web/data/<zone>_col.glb`.
 - **Version navigateur** : `web/` (three.js). Servir le dossier `web/` avec un petit serveur local après `python3 web/lots.py`.
 
 ## Reconstruire
 ```
 cd scripts
-python3 gamme.py --glb                  # véhicules
-python3 humain/personnages.py --glb     # personnages et animations
 python3 city.py                         # centre-ville
 python3 zones/monde.py; python3 zones/blocs.py; python3 zones/villas.py
 python3 zones/pauvres.py briques; python3 zones/pauvres.py quai
 python3 zones/lieux.py aero             # port, mall, fete, circuit, stade
 cd ../web; python3 exporte.py zone ../export/monde.blend monde; bash pack.sh monde
 ```
+Véhicules : `node web/voitures.mjs <glb vinish.dev> <sortie> web/catalogue_vehicules.json`. Personnages : `node web/habitants.mjs <glb Rocketbox> <glb Rocketbox 2> web/data`, puis `scripts/humain/anim_rb.py`. Les anciens véhicules et personnages (`modeles/`, `export/vehicules.glb`, `export/personnages/`) ne sont plus utilisés par la version navigateur.
+
 Les scripts attendent `bpy`, `numpy`, `scipy`, `pillow`, et `@gltf-transform` pour la compression. `humain/donnees.py` attend une copie de MakeHuman.
 
 ## Sources
-Textures et objets : Poly Haven (CC0). Corps de base et squelette : MakeHuman (CC0). Marques, modèles et personnages : inventés.
+- Véhicules : 3D models by vinish.dev (https://vinish.dev/free-3d-models/), CC BY 4.0, allégés et découpés. **Garder ce crédit dans tout jeu qui les utilise.**
+- Personnages et capture de mouvement : Microsoft Rocketbox, licence MIT.
+- Textures et objets : Poly Haven (CC0). Coupes : MakeHuman (CC0).
+- Marques et noms : inventés.

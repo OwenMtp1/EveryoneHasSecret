@@ -7,7 +7,7 @@ C.update({n: coll(n) for n in ('12_logements',)}); U, V, T = '06_mobilier_urbain
 _s = json.load(open(os.path.join(TEX, 'tailles.json')))
 for _d in D.values():
     if _d['tex'] in _s: _d['size'] = _s[_d['tex']]
-REG = {}
+REG, ASC = {}, []
 def mk(name, fn, c, *a, **k): n0 = len(INST); b = MB(name, C[c]); fn(b, *a, **k); o = b.build(); C[c].objects.unlink(o); REG[o.data.name] = INST[n0:]; del INST[n0:]; return o
 def put(o, c, x, y, a=0, k=1., z=Z): p = bpy.data.objects.new(o.name, getattr(o, 'data', o)); C[c].objects.link(p); p.location = (x, y, z); p.rotation_euler[2] = math.radians(a); p.scale = (k,)*3 if not isinstance(k, tuple) else k; return p
 def garer(n, x, y, a, z=0., pnj=None): GARAGES.append(dict(n=n, p=[round(x, 2), round(y, 2), z], a=round(math.radians(a), 4), **({'pnj': pnj} if pnj else {})))
@@ -15,8 +15,8 @@ def blip(t, nom, x, y, z=0.): BLIPS.append(dict(t=t, nom=nom, p=[round(x, 2), ro
 def pied(*l): ROUTES.append(dict(t='pied', l=[list(p) for p in l]))
 def auto(l, n=2, v=9): ROUTES.append(dict(t='auto', n=n, v=v, l=[[round(q, 2) for q in p] for p in l]))
 def fini(nom, quartier=None, carte=None, sauve=True):
-    bpy.context.view_layer.update(); [INST.append((s_, o.matrix_world @ M_)) for o in list(bpy.data.objects) if o.type == 'MESH' and o.data.name in REG for s_, M_ in REG[o.data.name]]
-    pose_tout(C['11_objets']); S = bpy.context.scene; S['garages'] = json.dumps(GARAGES); q = dict(blips=BLIPS, routes=ROUTES)
+    bpy.context.view_layer.update(); [INST.append((s_, o.matrix_world @ M_)) for o in list(bpy.data.objects) if o.type == 'MESH' and o.users_collection and o.data.name in REG for s_, M_ in REG[o.data.name]]
+    pose_tout(C['11_objets']); S = bpy.context.scene; S['garages'] = json.dumps(GARAGES); q = dict(blips=BLIPS, routes=ROUTES); ASC and q.update(ascenseurs=ASC)
     if quartier: q['quartier'] = quartier
     S['plus'] = json.dumps(q); [bpy.data.meshes.remove(m) for m in list(bpy.data.meshes) if m.users == 0]; bpy.data.orphans_purge(do_recursive=True); f = os.path.abspath(os.path.join(HERE, '..', 'export', nom+'.blend')); bpy.context.preferences.filepaths.save_version = 0; bpy.ops.wm.save_as_mainfile(filepath=f, compress=True); print(nom, len(bpy.data.objects), 'objets', sum(len(o.data.polygons) for o in bpy.data.objects if o.type == 'MESH' and o.users_collection[0].name[:2] < '06'), 'faces')
 # matières de plus
