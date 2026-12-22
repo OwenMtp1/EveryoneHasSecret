@@ -1,0 +1,242 @@
+{
+ "victor": {
+  "sexe": "male",
+  "taille": 1.83,
+  "teint": "clair",
+  "coupe": "arriere",
+  "tenue": "costume",
+  "triangles": 88040
+ },
+ "malik": {
+  "sexe": "male",
+  "taille": 1.86,
+  "teint": "cafe",
+  "coupe": "ras",
+  "tenue": "basket",
+  "triangles": 39972
+ },
+ "enzo": {
+  "sexe": "male",
+  "taille": 1.8,
+  "teint": "dore",
+  "coupe": "degrade",
+  "tenue": "rue",
+  "triangles": 44324
+ },
+ "kenji": {
+  "sexe": "male",
+  "taille": 1.79,
+  "teint": "dore",
+  "coupe": "raie",
+  "tenue": "patron",
+  "triangles": 86568
+ },
+ "dusty": {
+  "sexe": "male",
+  "taille": 1.8,
+  "teint": "rose",
+  "coupe": "ras",
+  "tenue": "biker",
+  "triangles": 49854
+ },
+ "ramon": {
+  "sexe": "male",
+  "taille": 1.78,
+  "teint": "mat",
+  "coupe": "arriere",
+  "tenue": "mecano",
+  "triangles": 43170
+ },
+ "oleg": {
+  "sexe": "male",
+  "taille": 1.88,
+  "teint": "porcelaine",
+  "coupe": "ras",
+  "tenue": "videur",
+  "triangles": 51542
+ },
+ "samir": {
+  "sexe": "male",
+  "taille": 1.8,
+  "teint": "olive",
+  "coupe": "boucles",
+  "tenue": "survet",
+  "triangles": 73002
+ },
+ "leo": {
+  "sexe": "male",
+  "taille": 1.8,
+  "teint": "clair",
+  "coupe": "court",
+  "tenue": "skate",
+  "triangles": 41320
+ },
+ "andre": {
+  "sexe": "male",
+  "taille": 1.76,
+  "teint": "brun",
+  "coupe": "court",
+  "tenue": "papy",
+  "triangles": 61746
+ },
+ "officier_ray": {
+  "sexe": "male",
+  "taille": 1.83,
+  "teint": "mat",
+  "coupe": "ras",
+  "tenue": "police",
+  "triangles": 51638
+ },
+ "sergent_cole": {
+  "sexe": "male",
+  "taille": 1.85,
+  "teint": "rose",
+  "coupe": "ras",
+  "tenue": "soldat",
+  "triangles": 50640
+ },
+ "tariq": {
+  "sexe": "male",
+  "taille": 1.82,
+  "teint": "ebene",
+  "coupe": "nattes",
+  "tenue": "gang_vert",
+  "triangles": 67778
+ },
+ "mateo": {
+  "sexe": "male",
+  "taille": 1.77,
+  "teint": "mat",
+  "coupe": "degrade",
+  "tenue": "gang_violet",
+  "triangles": 52202
+ },
+ "walter": {
+  "sexe": "male",
+  "taille": 1.8,
+  "teint": "rose",
+  "coupe": "court",
+  "tenue": "chantier",
+  "triangles": 52548
+ },
+ "nina": {
+  "sexe": "female",
+  "taille": 1.68,
+  "teint": "clair",
+  "coupe": "long",
+  "tenue": "affaires",
+  "triangles": 123786
+ },
+ "aisha": {
+  "sexe": "female",
+  "taille": 1.7,
+  "teint": "cafe",
+  "coupe": "afro",
+  "tenue": "street_f",
+  "triangles": 61198
+ },
+ "mei": {
+  "sexe": "female",
+  "taille": 1.65,
+  "teint": "porcelaine",
+  "coupe": "frange",
+  "tenue": "robe_noire",
+  "triangles": 107508
+ },
+ "carla": {
+  "sexe": "female",
+  "taille": 1.68,
+  "teint": "mat",
+  "coupe": "long_boucle",
+  "tenue": "ete",
+  "triangles": 116640
+ },
+ "ingrid": {
+  "sexe": "female",
+  "taille": 1.75,
+  "teint": "porcelaine",
+  "coupe": "queue",
+  "tenue": "jogging_f",
+  "triangles": 78092
+ },
+ "fatou": {
+  "sexe": "female",
+  "taille": 1.68,
+  "teint": "brun",
+  "coupe": "tresses",
+  "tenue": "infirmiere",
+  "triangles": 78684
+ },
+ "rosa": {
+  "sexe": "female",
+  "taille": 1.62,
+  "teint": "olive",
+  "coupe": "chignon",
+  "tenue": "mamie",
+  "triangles": 81220
+ },
+ "jade": {
+  "sexe": "female",
+  "taille": 1.68,
+  "teint": "dore",
+  "coupe": "boucles",
+  "tenue": "gang_f",
+  "triangles": 77980
+ },
+ "lena": {
+  "sexe": "female",
+  "taille": 1.68,
+  "teint": "porcelaine",
+  "coupe": "carre",
+  "tenue": "punk",
+  "triangles": 106258
+ },
+ "officiere_diaz": {
+  "sexe": "female",
+  "taille": 1.7,
+  "teint": "mat",
+  "coupe": "chignon",
+  "tenue": "police",
+  "triangles": 82958
+ },
+ "capitaine_moreau": {
+  "sexe": "female",
+  "taille": 1.71,
+  "teint": "rose",
+  "coupe": "queue",
+  "tenue": "soldat",
+  "triangles": 89448
+ },
+ "zoe": {
+  "sexe": "female",
+  "taille": 1.66,
+  "teint": "mat",
+  "coupe": "nattes",
+  "tenue": "survet_f",
+  "triangles": 58566
+ },
+ "claire": {
+  "sexe": "female",
+  "taille": 1.67,
+  "teint": "rose",
+  "coupe": "carre",
+  "tenue": "bourgeoise",
+  "triangles": 100266
+ },
+ "priya": {
+  "sexe": "female",
+  "taille": 1.68,
+  "teint": "mat",
+  "coupe": "long",
+  "tenue": "serveuse",
+  "triangles": 112062
+ },
+ "tina": {
+  "sexe": "female",
+  "taille": 1.68,
+  "teint": "clair",
+  "coupe": "long",
+  "tenue": "motel",
+  "triangles": 124220
+ }
+}
