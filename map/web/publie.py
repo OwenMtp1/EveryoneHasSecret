@@ -1,7 +1,7 @@
 """Prépare la version en ligne : python3 web/publie.py <dossier>. Regroupe chaque quartier et les reliefs de matières en paquets compressés."""
 import os, sys, gzip, shutil, re, json
 W = os.path.dirname(os.path.abspath(__file__)); D = W+'/data/'; O = sys.argv[1]; shutil.rmtree(O, ignore_errors=True); os.makedirs(O+'/data'); idx = {}; G = {}
-[shutil.copy(f'{W}/{f}', O) for f in ('index.html', 'jeu.js', 'rendu.js')]; Z = [z['id'] for z in json.load(open(D+'carte.json'))['zones']]
+[shutil.copy(f'{W}/{f}', O) for f in ('index.html', 'jeu.js', 'rendu.js', 'trafic.js')]; Z = [z['id'] for z in json.load(open(D+'carte.json'))['zones']]
 def ecrit(n, b, gz=True): open(f'{O}/data/{n}', 'wb').write(gzip.compress(b, 9, mtime=0) if gz else b)
 for f in sorted(os.listdir(D)):
     if re.match('(v_|c_|p_|o_)', f) or f == 'paquets.json': continue

@@ -39,3 +39,8 @@ Les scripts attendent `bpy`, `numpy`, `scipy`, `pillow`, et `@gltf-transform` po
 - Personnages et capture de mouvement : Microsoft Rocketbox, licence MIT.
 - Textures et objets : Poly Haven (CC0). Usure, égouts, coulures, graffitis : ambientCG (CC0). Coupes : MakeHuman (CC0).
 - Marques et noms : inventés.
+
+## Circulation et passants
+- `web/reseau.py` calcule le réseau routier (carrefours, voies, trottoirs) à partir de `scripts/zones/plan.py` et l'écrit dans `web/data/reseau.json`. À relancer après un nouvel export de `q1` ou un changement de routes (il retire aussi les anciens feux fixes du centre).
+- `web/trafic.js` fait rouler les voitures : 42 véhicules avec conducteur sur ordinateur, 9 sur téléphone, recyclés autour du joueur. Feux tricolores animés, distances de sécurité, priorités aux carrefours, clignotants, feux stop, phares la nuit.
+- Passants : 30 sur ordinateur, 8 sur téléphone (marche, course, téléphone, discussions à deux), dans `web/jeu.js`.
