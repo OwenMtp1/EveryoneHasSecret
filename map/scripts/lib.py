@@ -22,6 +22,7 @@ for k, c in dict(red='8e1b1b', blue='1d3f6e', white='e3e4e2', black='101214', si
 m('paint_line', 'paint_white', size=2); m('paint_yel', 'paint_white', 'e2ae36', 2); m('products', 'products.jpg', size=0, rough=.45); m('posters', 'posters.jpg', size=0, rough=.5); m('screen', 'posters.jpg', size=0, emit=1.6)
 m('lamp', tint='fff2dc', emit=9.); m('lamp_c', tint='f1f6ff', emit=7.); m('lamp_r', tint='ff2a1c', emit=5.); m('lamp_g', tint='35ff8a', emit=5.); m('lamp_a', tint='ffb040', emit=5.); m('neon_p', tint='ff3a86', emit=3.2); m('neon_b', tint='4aa8ff', emit=3.5); m('sign_w', tint='fbfaf4', emit=.6); m('head', tint='eef2f5', rough=.08); m('tail', tint='a81410', rough=.12)
 for k in 'oil crack grime manhole graffiti'.split(): m('d_'+k, 'd_'+k+'.png', size=0, rough=.8, alpha=True)
+m('feuilles_a', 'feuilles_a.png', size=0, rough=.75, alpha=True); m('feuilles_b', 'feuilles_b.png', size=0, rough=.75, alpha=True); m('feuilles_r', 'feuilles_a.png', 'e08a4a', 0, rough=.75, alpha=True); m('feuilles_j', 'feuilles_b.png', 'ffd070', 0, rough=.75, alpha=True)
 for k in 'abc': m('facade_'+k, 'facade_'+k, size=20)
 _m = {}
 def srgb(h): return tuple(((c/12.92) if c <= .04045 else ((c+.055)/1.055)**2.4) for c in (int(h[i:i+2], 16)/255 for i in (0, 2, 4)))+(1.,)

@@ -89,3 +89,16 @@ def pose_vehicule(nom, M, c):
     for i, (d, L) in enumerate(r): q = bpy.data.objects.new(f'{nom}_roue{i}', d); c.objects.link(q); q.parent = o; q.matrix_local = L
     return o
 def car(b, c='car_red', kind='sedan', *a): VEH.append(({'car_red': 'muscle_dakar69', 'car_black': 'suv_luxe_baron'}.get(c, 'berline_kerion'), b.M.copy()))
+
+_AR = np.load(os.path.join(HERE, '..', 'modeles', 'arbres.npz'))
+def tree(b, seed=1, h=7., leaves=0, mt='leaf'):
+    """arbre : tronc relevé sur un modèle photo, feuillage en touffes de vraies feuilles (deux plans croisés par touffe)"""
+    r = random.Random(seed); k = 'b' if seed % 7 == 5 else 'ac'[seed % 2]; h = h*(1.12 if k != 'c' else 1.0); V, F, C_ = _AR['V'+k]*h, _AR['F'+k], _AR['C'+k]*h; a = r.uniform(0, 6.28); c, s = math.cos(a), math.sin(a); sx = r.uniform(.92, 1.1); ro = lambda P: np.stack([(P[:, 0]*c-P[:, 1]*s)*sx, P[:, 0]*s+P[:, 1]*c, P[:, 2]], 1); V, C_ = ro(V), ro(C_); m_ = {'leaf': 'feuilles_a', 'leaf2': 'feuilles_b', 'leaf3': 'feuilles_r'}.get(mt, mt); n0 = len(b.v)
+    for f in F:
+        p = [V[i] for i in f]; ax = (p[0]+p[1]+p[2])/3; b.face([tuple(q) for q in p], 'bark', [((math.atan2(q[1]-0, q[0])*.32), q[2]) for q in p], True)
+    q_ = h*{'a': .155, 'b': .15, 'c': .125}[k]
+    for p in C_:
+        t0 = r.uniform(0, 3.14)
+        for j in range(2):
+            t = t0+j*1.57+r.uniform(-.2, .2); u = np.array([math.cos(t), math.sin(t), r.uniform(-.25, .25)]); w = np.array([-math.sin(t)*r.uniform(-.5, .5), math.cos(t)*r.uniform(-.5, .5), 1.]); u, w = u/np.linalg.norm(u)*q_*r.uniform(.85, 1.2), w/np.linalg.norm(w)*q_*r.uniform(.85, 1.2); ce = p+np.array([r.gauss(0, .1)*q_ for _ in 'xyz']); cx, cy = r.choice(((0, 0), (.5, 0), (0, .5), (.5, .5))); b.face([tuple(ce-u-w), tuple(ce+u-w), tuple(ce+u+w), tuple(ce-u+w)], m_, [(cx, cy), (cx+.5, cy), (cx+.5, cy+.5), (cx, cy+.5)], True)
+_p.tree = tree

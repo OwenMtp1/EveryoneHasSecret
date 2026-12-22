@@ -4,25 +4,13 @@ from base import *
 import plan as PL
 from plan import *
 # --------- panneaux d'arbres (images fabriquées)
-def cartes():
-    from PIL import Image, ImageDraw, ImageFilter
-    f = os.path.join(TEX, 'foret.png')
-    r = random.Random(4); im = Image.new('RGBA', (2048, 1024), (40, 62, 30, 0)); d = ImageDraw.Draw(im)
-    for k in range(2): # sapins
-        x0 = 256+k*512; d.polygon([(x0-9, 1020), (x0+9, 1020), (x0+3, 60), (x0-3, 60)], (74, 56, 40, 255))
-        for i in range(2600):
-            t = r.random()**.75; y = 30+t*930; w = (8+t*215)*(.72+.28*abs(math.sin(t*34+k))); s = r.choice((-1, 1)); a = r.random()**.6; x = x0+s*w*a; c = r.uniform(.55, 1.15)*(.72+.4*a); L = 10+24*t; d.line([(x, y), (x+s*L, y+L*.62)], (int(44*c), int(74*c), int(42*c), 255), r.choice((3, 4, 5)))
-    for k in range(2): # feuillus
-        x0 = 1280+k*512; d.polygon([(x0-16, 1020), (x0+16, 1020), (x0+7, 520), (x0-7, 520)], (88, 70, 52, 255)); [d.line([(x0, 640), (x0+dx, 360+abs(dx)*.4)], (88, 70, 52, 255), 9) for dx in (-120, -60, 70, 130)]; B = [(x0+r.uniform(-130, 130), r.uniform(190, 560), r.uniform(70, 125)) for _ in range(13)]
-        for bx, by, br in B:
-            for i in range(620): a = r.uniform(0, 6.28); q = br*r.random()**.5; x, y = bx+q*math.cos(a), by+q*math.sin(a)*.8; c = (1.12-.5*(y-by+br)/(2*br))*r.uniform(.72, 1.14); s = r.uniform(4, 10); p = (92, 118, 48) if k else (70, 104, 44); d.ellipse([x-s, y-s*.7, x+s, y+s*.7], tuple(int(min(255, v*c)) for v in p)+(255,))
-    im = Image.merge('RGBA', [c.point(lambda v: min(255, int(v*1.55))) for c in im.split()[:3]]+[im.split()[3]]); im.save(f)
-cartes(); MF = hmat('foret', 'foret.png', None, .95, alpha=True)
+MF = hmat('foret', 'foret.png', None, .95, alpha=True)
+CEL = [((0, 0, .25, 1), 4.7, 18.8), ((.25, 0, .5, 1), 3.9, 15.6), ((.5, .5, .75, 1), 4.1, 8.2), ((.75, .5, 1, 1), 6.2, 12.4), ((.5, 0, .75, .5), 4.6, 9.2)]  # cases de foret.png : sapins, feuillu, grand feuillu, arbre des îles
 def carte_arbre(nom, cell, w, h):
-    P, F, U = [], [], []
-    for a in (0, 60, 120): c, s = math.cos(math.radians(a)), math.sin(math.radians(a)); n = len(P); P += [(-w*c, -w*s, 0), (w*c, w*s, 0), (w*c, w*s, h), (-w*c, -w*s, h)]; F.append((n, n+1, n+2, n+3)); U += [(cell/4, 0), ((cell+1)/4, 0), ((cell+1)/4, 1), (cell/4, 1)]
+    P, F, U = [], [], []; u0, v0, u1, v1 = cell
+    for a in (0, 60, 120): c, s = math.cos(math.radians(a)), math.sin(math.radians(a)); n = len(P); P += [(-w*c, -w*s, 0), (w*c, w*s, 0), (w*c, w*s, h), (-w*c, -w*s, h)]; F.append((n, n+1, n+2, n+3)); U += [(u0, v0), (u1, v0), (u1, v1), (u0, v1)]
     me = bpy.data.meshes.new(nom); me.from_pydata(P, [], F); l = me.uv_layers.new(name='UVMap'); [setattr(l.data[i], 'uv', U[i]) for i in range(len(U))]; me.materials.append(MF); me.normals_split_custom_set_from_vertices([(0, 0, 1)]*len(P)); return me
-AR = [carte_arbre('arbre_carte_%d' % i, i, w, h) for i, (w, h) in enumerate(((2.9, 11.5), (2.7, 10.5), (3.3, 6.8), (3.4, 7.4)))]
+AR = [carte_arbre('arbre_carte_%d' % i, *c) for i, c in enumerate(CEL)]
 # --------- relief
 E_ = 9.; xs, ys = np.arange(-1160, 1262, E_), np.arange(-860, 1010, E_); Xg, Yg = np.meshgrid(xs, ys); Zg = PL.sol(Xg, Yg); nx, ny = len(xs), len(ys)
 ville = (np.abs(Xg) < 80) & (np.abs(Yg) < 64); plat = np.abs(Zg) < .02; Zg = np.where(plat, -.13, Zg); port = (Xg > 215) & (Xg < 585) & (Yg < -488) & (Yg > -616); Zg = np.where(ville, -.4, Zg)
@@ -74,7 +62,7 @@ tv = [mk('arbre_ville_%d' % i, tree, T, i+11, h, n, l) for i, (h, n, l) in enume
 D['leaf3'] = dict(D['leaf'], tint='a8542c'); te = mk('arbre_erable', tree, T, 21, 7., 2600, 'leaf3'); r = random.Random(3)
 for i, (x, y, z, q) in enumerate(arbres): put(te if q == 'r' and i % 2 else tv[i % 3], T, x, y, r.uniform(0, 360), r.uniform(.75, 1.05), z)
 # --------- forêts et bosquets
-PADS = [(-90, 90, -75, 75), (-460, -190, 8, 215), (230, 495, -235, -5), (90, 460, 165, 350), (-475, -290, -210, -45), (-260, -40, -350, -160), (215, 590, -620, -480), (560, 1100, -420, 420), (-900, -485, 20, 360), (-270, -50, -660, -480)]
+PADS = [(-90, 90, -75, 75), (-460, -190, 8, 215), (230, 495, -235, -5), (90, 460, 165, 350), (-475, -290, -210, -45), (-260, -40, -350, -160), (215, 590, -620, -480), (560, 1100, -420, 420), (-900, -485, 20, 360), (-270, -50, -660, -480), (20, 240, 24, 214), (240, 476, 24, 214), (-196, -22, 26, 246), (-474, -262, -462, -200), (24, 236, -462, -22), (240, 476, -462, -228), (-474, -206, 216, 392)]
 libre = lambda x, y: not any(a < x < b_ and c_ < y < d_ for a, b_, c_, d_ in PADS); R_ = np.random.default_rng(8); N = 9000; X_ = R_.uniform(-1050, 1120, N*3); Y_ = R_.uniform(-470, 900, N*3); H_ = PL.sol(X_, Y_); dm = np.full(len(X_), 1e9)
 for k in ROUTES_: d_, _ = dist(k, X_, Y_); dm = np.minimum(dm, d_-TYPES[PL.ROUTES[k][0]][0]-TYPES[PL.ROUTES[k][0]][1])
 den = fbm(X_, Y_, .009, 3, 4); lq = np.sqrt(((X_-LAC[0])/LAC[2])**2+((Y_-LAC[1])/LAC[3])**2); pe = np.abs(PL.sol(X_+3, Y_)-H_)/3+np.abs(PL.sol(X_, Y_+3)-H_)/3; nb = 0
@@ -82,8 +70,9 @@ for x, y, h, d_, q, l_, p_ in zip(X_, Y_, H_, dm, den, lq, pe):
     if d_ < 4 or not libre(x, y) or h > 165 or h < -.3 or l_ < 1.2 or p_ > 1.5: continue
     mont = h > 3 or y > 400
     if q < (.34 if mont else .56): continue
-    i = (int(x*7+y*3) % 2) if h > 18 or (mont and q > .5) else 2+int(x*7+y*3) % 2; put(AR[i], T, float(x), float(y), float(R_.uniform(0, 360)), float(R_.uniform(.7, 1.25)), float(h)-.15); nb += 1
+    i = (int(x*7+y*3) % 2) if h > 18 or (mont and q > .5) else 2+int(x*7+y*3) % 3; put(AR[i], T, float(x), float(y), float(R_.uniform(0, 360)), float(R_.uniform(.7, 1.25)), float(h)-.15); nb += 1
 print('arbres', nb)
+HX, HY = np.arange(-1160, 1262, 9.), np.arange(-860, 1010, 9.); Zg.astype('<f4').tofile(os.path.join(HERE, '..', 'web', 'data', 'relief.bin')); json.dump(dict(x=-1160, y=-860, p=9, nx=int(nx), ny=int(ny)), open(os.path.join(HERE, '..', 'web', 'data', 'relief.json'), 'w'))
 # rochers, herbes hautes, ponton, bancs du lac
 def roc(b, s=1): b.soft(-1.2, 1.1, -.9, .95, -.4, .95, 'roche', .55, 9)
 rk = mk('rocher', roc, U)
@@ -104,6 +93,6 @@ blip('nature', 'Lac des Pins', -100, 505, .4); blip('nature', "Plage d'Argent", 
 garer('toutterrain_rok', 30, 797, 0, float(PL.sol(np.array([30.]), np.array([793.]))[0])+.2); garer('velo_ville', -150, 423, 30, .3); garer('moto_cross', -92, 462, 80, .3); garer('quad_dune', -360, -497, 0, 0)
 g = 2.8  # circulation : boucles à droite
 off = lambda P_, o: [[*(p+np.array([t[1], -t[0]])*o)] for p, t in zip(P_, (lambda G: G/np.linalg.norm(G, axis=1)[:, None])(np.gradient(P_, axis=0)))]
-av = lisse([(-480, 0), (480, 0)], 12); tour = lisse([(-476, -3), (476, -3), (476, -465), (-476, -465), (-476, -4)][:], 12)
+av = lisse([(-480, 0), (480, 0)], 12); auto(off(lisse([(245, 4), (245, 115), (478, 115), (478, 218), (247, 218), (245, 120)], 8), 1.6), 3, 8); auto(off(lisse([(2, 115), (243, 115), (243, 4), (4, 0), (0, 60)], 8), 2.0), 2, 8); auto(off(lisse([(2, -246), (238, -246), (240, -220), (240, -4), (4, -2), (0, -120)], 8), 2.0), 2, 9); tour = lisse([(-476, -3), (476, -3), (476, -465), (-476, -465), (-476, -4)][:], 12)
 auto(off(lisse([(-480, 0), (0, 0), (480, 0), (480, -468), (0, -468), (-480, -468), (-480, -1)], 10), 2.9), 7, 11); auto(off(lisse([(480, 0), (0, 0), (-480, 0), (-480, -468), (0, -468), (480, -468), (480, -1)], 10), 2.9), 7, 11); auto(off(lisse([(0, 0), (0, 220), (480, 220), (480, 0), (1, 0)], 8), 2.0), 3, 8)
 fini('monde', [dict(nom='Mont Sapin', p=[60, 700]), dict(nom="Plage d'Argent", p=[-380, -530]), dict(nom='Lac des Pins', p=[-190, 500])])

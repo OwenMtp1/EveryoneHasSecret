@@ -126,6 +126,7 @@ def _(b, W): coque_(b, W, 'mur_blanc', 'sol_marbre' if 'sol_marbre' in D else 't
 def _(b, W): coque_(b, W, 'mur_bord', 'moq_rouge', 'mur_creme', 'plaster', feuille='wood', porte_=(.6, 2.0)); [(b.box(1.6, 8.8, y-.25, y+.25, 0, .76, 'wood', .02), [P(b, 2.1+i*.95, y+.6, 0, chair) for i in range(8)]) for y in (2.0, 3.6)]; b.box(10.2, 10.8, 1.4, 4.6, 0, .95, 'wood', .02); [P(b, 11.4, 1.8+i*.8, -90, office_chair, 'cuir_brown') for i in range(4)]; b.box(W-.12, W-.07, 2.0, 4.0, 1.4, 2.6, 'wood', .02); [b.box(11.9, 11.95, y, y+.02, .0, 2.4, 'laiton') for y in (1.0, 4.9)]; [b.box(11.9, 11.93, y, y+.7, 1.2, 2.3, c) for y, c in ((.95, 'bleu_v'), (4.4, 'rouge_v'))]; [P(b, x, 3., 0, lustre, H_, 2.5) for x in (3.2, 6.6, 10.)]; [rideaux(b, .5+i*4.2, 3.7+i*4.2, 'fab_r') for i in range(3)]
 @piece_('etat_civil', 2)
 def _(b, W): coque_(b, W, 'mur_creme', 'parquet', 'mur_creme', feuille='wood'); [(b.box(x-.7, x+.7, 2.6, 3.1, 0, 1.0, 'wood_l', .02), b.box(x-.7, x+.7, 2.84, 2.86, 1.0, 1.9, 'glass'), P(b, x, 3.4, 180, monitor, 1.0), P(b, x, 3.9, 0, office_chair), P(b, x, 1.9, 180, chair)) for x in (2.2, 4.2, 6.2)]; [P(b, 1.4+i*1.1, RD-.35, 0, cabinet, 1., 1.9) for i in range(5)]; P(b, W-.35, 1.5, -90, banc_attente, 2)
+def lanterne_(b, z, c='neon_r', r=.2): lathe(b, [(.05, 0), (r*.8, .05), (r, .18), (r, .26), (r*.8, .39), (.05, .44)], c, 14, 0, 0, z); b.tube([(0, 0, z+.44), (0, 0, z+.7)], .006, 'p_black', 4); b.cyl(0, 0, z-.02, z+.02, .07, 'laiton', 10)
 # boutiques ouvertes sur la rue (porte côté fenêtre)
 def bout_(nom, mur, sol, fn):
     def f(b, W): b.face([(0, 0, .02), (W, 0, .02), (W, RD, .02), (0, RD, .02)], sol); b.face([(0, RD, H_), (W, RD, H_), (W, 0, H_), (0, 0, H_)], 'ceiling'); b.box(0, .06, 0, RD, 0, H_, mur, 0, 'xzZ'); b.box(W-.06, W, 0, RD, 0, H_, mur, 0, 'XzZ'); part(b, 0, .06, W, .06, H_, mur, 'mur_creme', [(W-1.3, W-.4, 0, 2.05)], 'p_gray'); [b.box(x-.6, x+.6, y-.12, y+.12, H_-.035, H_-.005, 'lamp_c', .01) for x in ((W/2,) if W < 5 else (2.1, 6.3)) for y in (1.6, 3.8)]; fn(b, W)
@@ -138,6 +139,9 @@ bout_('b_pharmacie', 'mur_clinique', 'sol_clinique', lambda b, W: (P(b, .08, 2.8
 bout_('b_coiffeur', 'mur_nuit', 'tile', lambda b, W: ([(P(b, .07, 1.5+i*1.5, 90, coiffeuse, 1.3), P(b, 1.4, 1.5+i*1.5, 90, fauteuil_barbier)) for i in range(3)], [(P(b, W-.07, 1.5+i*1.5, -90, coiffeuse, 1.3), P(b, W-1.4, 1.5+i*1.5, -90, fauteuil_barbier)) for i in range(3)], P(b, 4.2, 2.0, 180, comptoir, 1.6, .55, 1.0, 'cuir_black', 'marbre_n'), P(b, 4.2, 4.6, 0, chesterfield, 1.8)))
 bout_('b_telephone', 'mur_blanc', 'vinyl', lambda b, W: ([(b.box(x-.45, x+.45, 1.6, 4.4, .0, .9, 'wood_l', .02), [(b.box(x-.3+j*.4, x-.22+j*.4, y, y+.15, .91, .925, 'plastic_k', .004), b.box(x-.29+j*.4, x-.23+j*.4, y+.01, y+.14, .925, .926, 'neon_b')) for y in np.arange(1.8, 4.2, .4) for j in range(2)]) for x in (2.2, 4.4)], P(b, 6.6, 1.6, 180, comptoir, 1.8, .55, 1.0, 'blanc_v', 'blanc_v'), P(b, 6.6, 1.6, 180, caisse, 1.0), P(b, .08, 2.8, 90, rayon, 3.4), [cadre(b, W-.065, y, -90, k, 1.0, .7, 1.7) for y, k in ((2.6, 10), (4.0, 11))]))
 bout_('b_jouets', 'en_jaune', 'moq_bleu', lambda b, W: (P(b, .08, 2.8, 90, rayon, 3.8), P(b, W-.08, 3.2, -90, rayon, 3.0), [P(b, x, 3.0, 90, gondola, 2.4) for x in (2.4, 4.4)], P(b, 6.6, 1.5, 180, comptoir, 1.6, .55, 1.0, 'rouge_v', 'jaune_v'), P(b, 6.6, 1.5, 180, caisse, 1.0), [ball(b, G_.uniform(5.4, 7.0), G_.uniform(3.2, 4.8), .16, .14, c, 9) for c in ('rouge_v', 'bleu_v', 'vert_v', 'orange_v')]))
+bout_('b_ramen', 'planches', 'planches', lambda b, W: (P(b, 6.0, 3.0, 90, comptoir, 3.8, .7, 1.05, 'planches', 'wood_l'), [P(b, 5.1, 1.4+i*.8, 0, tabouret, 'cuir_red') for i in range(5)], P(b, W-.08, 3.0, -90, fourneau, 3.2), [(P(b, x, y, 0, table, 1.2, .7, .75, 'wood_l'), [P(b, x, y+s*.65, 0 if s > 0 else 180, chair) for s in (1, -1)], assiette(b, x-.2, y, .75), assiette(b, x+.25, y, .75)) for x in (1.3, 3.2) for y in (1.7, 4.0)], [P(b, x, 3.0, 0, lanterne_, H_-.9) for x in (1.3, 3.2, 5.2)]))
+bout_('b_arcade', 'mur_nuit', 'moq_bleu', lambda b, W: ([P(b, x, y, a, arcade, c, k) for x, y, a, c, k in [(.5, 1.2+i*.95, 90, 'car_blue', i) for i in range(4)]+[(W-.5, 1.8+i*.95, -90, 'car_red', i+4) for i in range(3)]+[(3.4+(i % 2)*1.0, 2.2+(i//2)*1.7, 180 if i < 2 else 0, 'car_yellow', i) for i in range(4)]], [P(b, x, .13, 180, neon, 'JEU', 2.0, .5, m_) for x, m_ in ((2.4, 'neon_p'), (5.0, 'neon_b'))], [b.box(.1, W-.1, y, y+.05, H_-.1, H_-.05, m_) for y, m_ in ((1.5, 'neon_p'), (3.2, 'neon_b'), (4.8, 'neon_v'))]))
+bout_('b_souvenirs', 'mur_creme', 'parquet', lambda b, W: (P(b, .08, 2.8, 90, rayon, 3.8), P(b, W-.08, 3.4, -90, rayon, 2.6), [P(b, x, 3.0, 90, gondola, 2.2) for x in (2.6, 4.6)], P(b, 6.7, 1.4, 180, comptoir, 1.6, .55, 1.0, 'rouge_v', 'wood'), P(b, 6.7, 1.4, 180, caisse, 1.0), [P(b, 1.4+i*1.4, 5.0, 0, lanterne_, H_-.7) for i in range(5)]))
 # ------------------------------------------------ modules partagés
 MODS = {}
 def module(nom):
@@ -149,22 +153,27 @@ def escalier_(b, w, z, H, mur):
 ST = dict(
     brique=dict(w='brick_red', t='concrete', f='p_white', ops=[(.65, 1.65, .75, 2.55), (2.55, 3.55, .75, 2.55)], sash=True, nv=1, corn=1), brun=dict(w='brick_dark', t='stone', f='p_cream', ops=[(.65, 1.65, .75, 2.55), (2.55, 3.55, .75, 2.55)], sash=True, nv=1, corn=1), tan=dict(w='brick_tan', t='concrete', f='p_black', ops=[(.8, 3.4, .8, 2.6)], sash=False, nv=3, corn=1), blanc=dict(w='brick_white', t='stone', f='p_black', ops=[(.65, 1.65, .6, 2.6), (2.55, 3.55, .6, 2.6)], sash=False, nv=2, corn=1),
     pierre=dict(w='stone', t='concrete', f='p_black', ops=[(1.2, 3.0, .45, 2.75)], sash=False, nv=2, corn=2, pil=1, balc=1), enduit=dict(w='stucco', t='concrete', f='wood', ops=[(.75, 1.65, .35, 2.6), (2.55, 3.45, .35, 2.6)], sash=False, nv=2, corn=1, volets='vert_v', balc=1), ocre=dict(w='stucco_o', t='stucco', f='p_white', ops=[(.75, 1.65, .7, 2.5), (2.55, 3.45, .7, 2.5)], sash=False, nv=2, corn=1, volets='en_brique'),
+    verre=dict(w='p_black', t='p_black', f='p_black', ops=[(.05, 4.15, .05, 3.36)], sash=False, nv=2, corn=0, mull=1), verre_b=dict(w='blanc_v', t='blanc_v', f='p_white', ops=[(.10, 4.10, .45, 3.30)], sash=False, nv=2, corn=0, bande='blanc_v'), acier=dict(w='marbre_b', t='marbre_b', f='p_black', ops=[(.5, 1.9, .2, 3.1), (2.3, 3.7, .2, 3.1)], sash=False, nv=1, corn=0, pil=1),
+    asie=dict(w='metro', t='concrete_d', f='p_black', ops=[(.5, 3.7, .8, 2.5)], sash=False, nv=3, corn=0, clim=1), asie_r=dict(w='en_brique', t='concrete', f='p_brown', ops=[(.6, 1.9, .8, 2.5), (2.3, 3.6, .8, 2.5)], sash=False, nv=2, corn=0, clim=1), asie_b=dict(w='beton_b', t='concrete_d', f='p_white', ops=[(.4, 3.8, .7, 2.6)], sash=False, nv=3, corn=0, clim=1, balc=1),
+    colombage=dict(w='enduit_v', t='planches', f='planches', ops=[(.8, 1.7, .8, 2.4), (2.5, 3.4, .8, 2.4)], sash=False, nv=2, corn=0, colomb=1), moellon=dict(w='moellon', t='pierre_t', f='p_brown', ops=[(.8, 1.7, .7, 2.5), (2.5, 3.4, .7, 2.5)], sash=False, nv=2, corn=0, volets='bleu_v'), chaux=dict(w='enduit_b', t='pierre_t', f='p_white', ops=[(.8, 1.7, .6, 2.6), (2.5, 3.4, .6, 2.6)], sash=False, nv=2, corn=0, volets='en_brique', balc=1),
     moderne=dict(w='concrete_d', t='p_black', f='p_black', ops=[(.12, 4.08, .55, 3.0)], sash=False, nv=3, corn=0, mull=1), clinique=dict(w='blanc_v', t='bleu_v', f='p_white', ops=[(.3, 3.9, .9, 2.6)], sash=False, nv=3, corn=0, bande='bleu_v'), ecole=dict(w='brick_red', t='concrete', f='bleu_v', ops=[(.3, 3.9, .8, 2.8)], sash=False, nv=4, corn=1, bande='en_jaune'))
 ENTR = []; RESID = ['RÉSIDENCE DU PARC', 'LE LINCOLN', 'RÉSIDENCE AMSTERDAM', 'LES TILLEULS', 'LE MERCER', 'RÉSIDENCE HUDSON', 'LE BLEECKER', 'LES GLYCINES', 'LE WAVERLY', 'RÉSIDENCE COLOMB']
 def balcon(b, u0, u1, d=.95): b.box(u0, u1, 0, d, -.12, .02, 'concrete', .02); b.tube([(u0+.04, 0, 1.0), (u0+.04, d-.04, 1.0), (u1-.04, d-.04, 1.0), (u1-.04, 0, 1.0)], .022, 'p_black', 6); [b.box(x-.008, x+.008, d-.05, d-.034, .02, 1.0, 'p_black') for x in np.arange(u0+.05, u1, .12)]; [b.box(x-.05, x+.05, 0, d*.7, -.34, -.12, 'concrete', .02) for x in (u0+.2, u1-.2)]
-def immeuble(nom, style, n, etages, noms=(), fesc=False, enseigne=None, hall='hall', toit=True, trot=1.0):
+def immeuble(nom, style, n, etages, noms=(), fesc=False, enseigne=None, hall='hall', toit=True, trot=1.0, deco=None):
     """etages : liste (façade, arrière) de noms de pièces ; 'ESC' = cage d'escalier + ascenseur (arrière). noms : enseignes des boutiques dans l'ordre"""
     n0 = len(INST); s = ST[style]; L = n*RW+.5; D_ = 2*RD+CO+.5; ne = len(etages); b = MB(nom, C['05_immeubles']); X0 = -L/2; yc = -(RD+.25); yb = yc-CO; noms = list(noms); pose = []; esc = None
     b.push(0, 0, 0); b.box(X0-.1, L/2+.1, -D_-.1, .1, -.1, Z, 'concrete'); b.pop(); b.push(0, 0, Z); nbp = 0
-    for e, (av, ar) in enumerate(etages):
-        z = e*FH; fa = []; fr = []
+    ouverts = [i for i, q in enumerate(etages) if q]
+    for e, et_ in enumerate(etages):
+        ferme_ = et_ is None; av, ar = ((), ()) if ferme_ else et_; z = e*FH; fa = []; fr = []
+        if ferme_: fa = [(i, 1, '-') for i in range(n)]; fr = list(fa)
         for cote, liste, out in ((0, av, fa), (1, ar, fr)):
             i = 0
             for t in liste:
                 if t == 'ESC': assert esc in (None, i), (nom, e, 'escalier décalé'); esc = i; out.append((i, 1, t)); i += 1; continue
                 w = PIECES[t][0]; out.append((i, w, t)); o = module(t); nbp += 1
                 M_ = Matrix.Translation((X0+.25+i*RW, yc, z)) if cote == 0 else Matrix.Translation((X0+.25+(n-i)*RW, yb, z)) @ Matrix.Rotation(math.pi, 4, 'Z'); pose.append((o, M_)); i += w
-            assert i == n, (nom, e, cote, i, n)
+            assert ferme_ or i == n, (nom, e, cote, i, n)
         # façades
         for cote, L_ in ((0, fa), (1, fr)):
             b.push(*((X0, 0, z, 0) if cote == 0 else (L/2, -D_, z, 180))); ops, deco_ = [], []
@@ -190,6 +199,9 @@ def immeuble(nom, style, n, etages, noms=(), fesc=False, enseigne=None, hall='ha
             elif s['corn'] == 2 or e % 3 == 0: b.box(0, L, 0, .05, FH-.10, FH+.03, s['t'], .012)
             if s.get('bande') and e: b.box(0, L, 0, .03, FH-.42, FH-.02, s['bande'], .008)
             if s.get('pil') and cote == 0 and e: [b.box(.25+i*RW-.16, .25+i*RW+.16, 0, .09, 0 if e else .02, FH-.12, s['w'], .02) for i in range(n+1)]
+            if s.get('colomb') and e:
+                [b.box(q-.09, q+.09, 0, .045, 0, FH, 'planches', .008) for q in np.linspace(.09, L-.09, 2*n+1)]; [b.box(0, L, 0, .05, zz, zz+.16, 'planches', .008) for zz in (0, FH-.17)]; [b.face([(q0, .04, .2), (q0+.16, .04, .2), (q1+.16, .04, FH-.2), (q1, .04, FH-.2)][::-1], 'planches') for i in range(0, 2*n, 2) if (i+e) % 4 == 0 for q0, q1 in (((i*L/(2*n)+.12, i*L/(2*n)+.40),))]
+            if s.get('clim') and cote == 0 and e: [(b.push(.25+i*RW+2.1, .05, .3, 180), ac(b), b.pop()) for i in range(n) if G_.random() < .45]; b.tube([(.25+n*RW*.5, .08, 0), (.25+n*RW*.5, .08, FH)], .05, 'p_gray', 6)
             if s.get('mull') and e: [b.box(.25+i*RW/2-.05, .25+i*RW/2+.05, 0, .22, 0, FH, 'p_black', .01) for i in range(2*n+1)]
             if s['corn'] == 1 and cote == 0 and e: [b.box(q, q+.34, 0, .035, z_, z_+.28, s['t'], .008) for q in (0, L-.34) for z_ in np.arange(.1, FH-.3, .62)]
             if s.get('balc') and cote == 0 and e and (e+len(nom)) % 2 == 1: [balcon(b, .25+i*RW+.55, .25+i*RW+RW-.55) for i in range(n) if (i+e) % 2]
@@ -198,26 +210,27 @@ def immeuble(nom, style, n, etages, noms=(), fesc=False, enseigne=None, hall='ha
             b.pop()
         for sd in (0, 1): # pignons avec fenêtre de couloir
             b.push(*((X0, -D_, z, 90) if sd == 0 else (L/2, 0, z, -90))); cy = .25+RD+CO/2; o = (cy-.6, cy+.6, .8, 2.5); b.wall(D_, FH, s['w'], 'mur_blanc', .25, [o], cap=False, reveal=s['t']); window(b, *o, s['f'], False, s['t'], False, None, 2); b.pop()
+        if ferme_: (b.box(X0+.25, L/2-.25, -D_+.25, -.25, z-.10, z, 'mur_blanc') if e-1 in ouverts else None); continue
         # dalle, couloir, escalier
         xs = X0+.25+(n-1-esc)*RW; ye = yb-RD
-        if e: [b.box(*q, z-.10, z+.004, 'mur_blanc', 0, '', 'moq_gris') for q in ((X0+.25, L/2-.25, yb-1.5, -.25), (X0+.25, xs, ye, yb-1.5), (xs+RW, L/2-.25, ye, yb-1.5), (xs, xs+RW-2.7, ye, yb-1.5)) if q[1]-q[0] > .02]
+        if e: [b.box(*q, z-.10, z+.004, 'mur_blanc', 0, '', 'moq_gris') for q in ((X0+.25, L/2-.25, yb-1.5, -.25), (X0+.25, xs, ye, yb-1.5), (xs+RW, L/2-.25, ye, yb-1.5), (xs, xs+RW-2.7, ye, yb-1.5))+(((xs+RW-2.7, xs+RW, ye, yb-1.5),) if e-1 not in ouverts else ()) if q[1]-q[0] > .02]
         b.face([(X0+.25, yb, z+.012), (L/2-.25, yb, z+.012), (L/2-.25, yc, z+.012), (X0+.25, yc, z+.012)], 'terrazzo' if e == 0 and 'terrazzo' in D else 'moq_gris' if style in ('moderne', 'tan') else 'moq_rouge' if style in ('pierre', 'enduit') else 'vinyl'); b.face([(X0+.25, yc, z+H_), (L/2-.25, yc, z+H_), (L/2-.25, yb, z+H_), (X0+.25, yb, z+H_)], 'ceiling'); [b.box(X0+.25+(i+.5)*RW-.5, X0+.25+(i+.5)*RW+.5, yc-CO/2-.09, yc-CO/2+.09, z+H_-.03, z+H_-.004, 'lamp_c') for i in range(n)]
         [(b.push(X0+.25+(i+.0)*RW+.18, yc, z), b.box(-.08, .08, -.02, 0, 1.55, 1.68, 'laiton', .003), b.pop()) for i in range(1, n)]; (b.push(X0+.55, yc-CO/2, z), plant(b, 1.2), b.pop()) if e % 2 else None; (b.push(L/2-.6, yc-CO/2, z, -90), extincteur(b) if 0 else fontaine(b), b.pop()) if e % 2 == 0 else None
-        b.push(xs+RW, yb, z, 180); part(b, 0, .06, 2.7, .06, H_, 'mur_blanc', 'mur_creme', [(.12, 2.55, 0, 2.6)], None); b.box(0, .06, 0, RD, 0, FH, 'mur_blanc', 0, 'x'); b.box(2.62, 2.7, 0, RD, 0, FH, 'mur_blanc'); e < ne-1 and escalier_(b, 2.62, 0, FH, 'x'); e == ne-1 and (b.tube([(.1, 1.52, 1.), (1.28, 1.52, 1.)], .025, 'p_black', 6), [b.box(q-.01, q+.01, 1.51, 1.53, 0, 1., 'p_black') for q in np.arange(.12, 1.3, .13)]); e == ne-1 and b.face([(0, RD, H_), (2.7, RD, H_), (2.7, 0, H_), (0, 0, H_)], 'mur_blanc')
+        b.push(xs+RW, yb, z, 180); part(b, 0, .06, 2.7, .06, H_, 'mur_blanc', 'mur_creme', [(.12, 2.55, 0, 2.6)], None); b.box(0, .06, 0, RD, 0, FH, 'mur_blanc', 0, 'x'); b.box(2.62, 2.7, 0, RD, 0, FH, 'mur_blanc'); (e+1) in ouverts and escalier_(b, 2.62, 0, FH, 'x'); (e+1) not in ouverts and (b.tube([(.1, 1.52, 1.), (1.28, 1.52, 1.)], .025, 'p_black', 6), [b.box(q-.01, q+.01, 1.51, 1.53, 0, 1., 'p_black') for q in np.arange(.12, 1.3, .13)]); (e+1) not in ouverts and b.face([(0, RD, H_), (2.7, RD, H_), (2.7, 0, H_), (0, 0, H_)], 'mur_blanc')
         # ascenseur
         b.box(2.7, RW, 0, .12, 0, H_, 'mur_creme'); b.box(2.85, 4.05, -.04, 0, 0, 2.3, 'inox', .01); [b.box(q, q+.53, -.055, -.04, .02, 2.15, 'inox', .004) for q in (2.92, 3.455)]; b.box(3.2, 3.7, -.05, 0, 2.38, 2.54, 'p_black', .01); b.push(3.45, -.055); b.text(str(e) if e else 'RDC', 0, 2.46, 0, .11, 'neon_o', .004); b.pop(); b.box(2.74, 2.82, -.03, 0, 1.05, 1.25, 'p_black', .005); b.pop()
-    b.pop(); H = Z+ne*FH; roof(b, X0, L/2, -D_, 0, H, s['w'], s['t'], tank=ne >= 5 and style in ('brique', 'brun', 'tan'))
-    if s['corn']:
+    b.pop(); H = Z+ne*FH; (roof(b, X0, L/2, -D_, 0, H, s['w'], s['t'], tank=ne >= 5 and style in ('brique', 'brun', 'tan')) if toit is True else toit(b, X0, L/2, -D_, 0, H)); deco and deco(b, X0, L/2, D_, H, ne)
+    if s['corn'] and toit is True:
         for (x, y, a, l) in ((X0, 0, 0, L), (L/2, -D_, 180, L)): b.push(x, y, H, a); b.box(-.2, l+.2, 0, .38, .55, .92, s['t'], .05); b.box(-.1, l+.1, 0, .2, .25, .55, s['t'], .03); [b.box(q-.07, q+.07, .02, .32, .3, .55, s['t'], .015) for q in np.arange(.35, l, .7)]; b.pop()
     if enseigne and ne > 1: b.push(0, .24, H-.05 if not s['corn'] else Z+FH+.02, 180); b.text(enseigne, 0, .5 if not s['corn'] else .62, -.02, .62 if n > 4 else .42, 'sign_w', .08) if not s['corn'] else None; b.pop()
     if fesc: b.push(0, 0, 0); fire_escape(b, L/2-.25-RW/2-.0 if n > 3 else 0, Z+FH, FH, ne-1); b.pop()
     b.cyl(X0+.12, .1, .1, H, .055, 'p_gray', 8); b.cyl(L/2-.12, .1, .1, H, .055, 'p_gray', 8)
-    o = b.build(); C['05_immeubles'].objects.unlink(o); REG[o.data.name] = INST[n0:]; del INST[n0:]; lift = (X0+.25+(n-1-esc)*RW+RW-3.45, yb+.75, [round(Z+i*FH, 3) for i in range(ne)]); print(nom, ne, 'niveaux', nbp, 'pièces', len(o.data.polygons), 'faces', flush=True)
+    o = b.build(); C['05_immeubles'].objects.unlink(o); REG[o.data.name] = INST[n0:]; del INST[n0:]; lift = (X0+.25+(n-1-esc)*RW+RW-3.45, yb+.75, [round(Z+i*FH, 3) for i in ouverts]); print(nom, ne, 'niveaux', nbp, 'pièces', len(o.data.polygons), 'faces', flush=True)
     return dict(o=o, L=L, W=D_, n=ne, pose=pose, lift=lift, nom=nom, npieces=nbp, entree=[u for k, u in ENTR if k == nom])
 def pose_immeuble(I, x, y, a, nom=None, col='05_immeubles', type_=None):
     """place un immeuble complet : façade N au point (x,y), tourné de a degrés"""
     B = Matrix.Translation((x, y, -.02)) @ Matrix.Rotation(math.radians(a), 4, 'Z'); p = put(I['o'], col, x, y, a, 1., -.02); p.name = nom or I['nom']
     for o, M_ in I['pose']: q = put(o, '12_logements', 0, 0); q.matrix_world = B @ Matrix.Translation((0, 0, Z)) @ M_
-    v = B @ Vector((I['lift'][0], I['lift'][1], 0)); ASC.append(dict(p=[round(v.x, 2), round(v.y, 2)], z=I['lift'][2]))
+    v = B @ Vector((I['lift'][0], I['lift'][1], 0)); ASC.append(dict(p=[round(v.x, 2), round(v.y, 2)], z=I['lift'][2], **({'n': [round((q-Z)/FH) for q in I['lift'][2]]} if len(I['lift'][2]) != I['n'] else {})))
     if type_: w = B @ Vector(((I['entree'] or [0])[0], -1.2, Z)); blip(type_, nom, w.x, w.y, Z)
     return p

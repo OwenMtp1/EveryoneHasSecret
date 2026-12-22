@@ -43,6 +43,12 @@ def sous(o, sel, nom, ratio=1.):
         d = q.modifiers.new('d', 'DECIMATE'); d.ratio = ratio; d.use_collapse_triangulate = True; e = bpy.data.meshes.new_from_object(q.evaluated_get(bpy.context.evaluated_depsgraph_get())); q.modifiers.clear(); bm = bmesh.new(); bm.from_mesh(e); bm.from_mesh(parts[0]); bm.to_mesh(e); bm.free(); q.data = e; e.polygons.foreach_set('use_smooth', [True]*len(e.polygons)); e.set_sharp_from_angle(angle=math.radians(38)); e.update()
     elif nom == 'x': d = q.modifiers.new('d', 'DECIMATE'); d.ratio = ratio; e = bpy.data.meshes.new_from_object(q.evaluated_get(bpy.context.evaluated_depsgraph_get())); q.modifiers.clear(); q.data = e; e.set_sharp_from_angle(angle=math.radians(40))
     return q
+def lampe(o):
+    """point lumineux d'un lampadaire (coordonnées de l'objet)"""
+    if not o.data.name.startswith(('lampadaire', 'street_lamp', 'reverbere', 'mat_eclairage')): return {}
+    me = o.data; ix = {i for i, m in enumerate(me.materials) if m and m.name.startswith('lamp')}; P = [me.vertices[v].co for p in me.polygons if p.material_index in ix for v in p.vertices]
+    if P: c = sum(P, Vector())/len(P); return dict(lp=[round(c.x, 2), round(c.y, 2), round(c.z-.15, 2)])
+    z = max(v.co.z for v in me.vertices); return dict(lp=[0, 0, round(z*.93, 2)])
 k_imm = lambda o: o.data.name.startswith('imm_')
 def zone(blend, nom):
     bpy.ops.wm.open_mainfile(filepath=os.path.abspath(blend)); bpy.context.view_layer.update(); S = bpy.context.scene; arch, inst, veh, lib = [], {}, [], {}; colV, colF = [], []; off = 0
@@ -71,7 +77,7 @@ def zone(blend, nom):
         if c == '12':
             W = o.matrix_world; me = o.data; mp = {}
             for p in me.polygons:
-                if p.area < (.10 if nom != 'q5' else .24): continue
+                if p.area < (.10 if nom in ('q1', 'q2', 'q3', 'q4') or nom[0] != 'q' else .24): continue
                 fc = []
                 for i in p.vertices:
                     if i not in mp: mp[i] = off; colV.append(tuple(W @ me.vertices[i].co)); off += 1
@@ -101,7 +107,7 @@ def zone(blend, nom):
     out = []
     for o, c in arch:
         n = o.name.replace('.', '_')
-        if c in ('02', '03', '04', '05') and len(o.data.polygons) > 3000 and (nom[0] == 'q' or n.startswith(('terminal', 'centre', 'entrepot', 'stands'))):
+        if c in ('02', '03', '04', '05') and not (nom[0] == 'q' and int(nom[1:]) > 5) and len(o.data.polygons) > 3000 and (nom[0] == 'q' or n.startswith(('terminal', 'centre', 'entrepot', 'stands'))):
             e = separe(o); a, b = sous(o, e, n+'__ext', .55), sous(o, ~e, n+'__int', .42); out += [a, b]; print(n, len(a.data.polygons), len(b.data.polygons), flush=True)
         else: q = sous(o, np.ones(len(o.data.polygons), bool), n+('__mer' if n == 'mer' else '__loin' if c == '09' else '__sol' if c == '01' else '__ext')); out.append(q)
     for f in os.listdir(RAW): f.startswith(nom+'_') and os.remove(RAW+'/'+f)
@@ -112,7 +118,10 @@ def zone(blend, nom):
     glb(E_, f'{RAW}/{nom}_ext.glb'); L = []; ints = []
     for q in I_:
         glb([q], f"{RAW}/{nom}_int_{q.name[:-5]}.glb"); P = [q.matrix_world @ Vector(v) for v in q.bound_box]; ints.append(dict(f=f"{nom}_int_{q.name[:-5]}", b=[round(g(p[i] for p in P), 2) for g in (min, max) for i in (0, 1, 2)]))
+    LQ = '/tmp/web/raw_q5_lib.json'; ref = json.load(open(LQ)) if nom[0] == 'q' and nom[1:].isdigit() and int(nom[1:]) > 5 else {}
+    if nom == 'q5': json.dump({k: i for i, k in enumerate(lib)}, open(LQ, 'w'))
     for i, (k, o) in enumerate(lib.items()):
+        if k in ref: continue
         if k.startswith('bloc_'): M = o.matrix_world.copy(); o.matrix_world = Matrix(); q = sous(o, separe(o), 'x', .26); q.name = f'o{i}'; o.matrix_world = M; print(k, len(q.data.polygons), flush=True)
         elif not k.startswith(('arbre', 'logement', 'grass', 'fern', 'imm_')) and len(o.data.polygons) > 3000: M = o.matrix_world.copy(); o.matrix_world = Matrix(); q = sous(o, np.ones(len(o.data.polygons), bool), 'x', 2200/len(o.data.polygons)); q.name = f'o{i}'; o.matrix_world = M
         else: q = bpy.data.objects.new(f'o{i}', o.data); S.collection.objects.link(q)
@@ -121,7 +130,7 @@ def zone(blend, nom):
             A_ = np.array([p.area for p in o.data.polygons]); nm = [m.name if m else '' for m in o.data.materials]; ix = np.array([p.material_index for p in o.data.polygons]); M = o.matrix_world.copy(); o.matrix_world = Matrix(); q2 = sous(o, (A_ > .30) & (ix != nm.index('verre_int') if 'verre_int' in nm else True), 'l_'); q2.name = f'o{i}L'; o.matrix_world = M; L.append(q2); print(k, len(q.data.polygons), '->', len(q2.data.polygons), flush=True)
     L and glb(L, f'{RAW}/{nom}_objets.glb'); me = bpy.data.meshes.new('col'); me.from_pydata(colV, [], colF); q = bpy.data.objects.new('collisions', me); S.collection.objects.link(q); glb([q], f'{RAW}/{nom}_col.glb', export_materials='NONE', export_normals=False, export_texcoords=False)
     tail = {k: round(max(o.dimensions[i]/abs(o.scale[i] or 1) for i in range(3)), 3) for k, o in lib.items()}
-    json.dump(dict(inst=[dict(o=f'o{i}', t=tail[k], v=k.startswith(('arbre', 'plante', 'tree')) or lib[k].users_collection[0].name[:2] == '08', **({'l_': 2 if k.startswith('logement_b_') else 1} if lib[k].users_collection[0].name[:2] == '12' else {}), **({'im': 1} if k.startswith('imm_') else {}), **({'dn': 1} if nom == 'q5' and lib[k].users_collection[0].name[:2] == '11' and 'aircon' not in lib[k].name+k else {}), l=[x for r in inst[k] for x in r]) for i, k in enumerate(lib)], vehicules=[v for v in json.loads(S.get('garages', '[]')) if nom != 'q1' or not (abs(v['p'][1]) < 4.6 or abs(v['p'][0]) < 4.7)], interieurs=ints, **dict(PLUS.get(nom, {}), **json.loads(S.get('plus', '{}')))), open(f'{DATA}/{nom}.json', 'w'), separators=(',', ':')); print(nom, nb, 'blocs', len(lib), 'objets', sum(map(len, inst.values())), 'instances', len(veh), 'vehicules', len(colF), 'faces collision')
+    json.dump(dict(inst=[dict(o=f'o{ref.get(k, i)}', **({'z': 'q5'} if k in ref else {}), t=tail[k], v=k.startswith(('arbre', 'plante', 'tree')) or lib[k].users_collection[0].name[:2] == '08', **({'l_': 2 if k.startswith('logement_b_') else 1} if lib[k].users_collection[0].name[:2] == '12' else {}), **({'im': 1} if k.startswith('imm_') else {}), **(lampe(lib[k])), **({'dn': 1} if (nom == 'q5' or ref) and lib[k].users_collection[0].name[:2] == '11' and 'aircon' not in lib[k].name+k else {}), l=[x for r in inst[k] for x in r]) for i, k in enumerate(lib)], vehicules=[v for v in json.loads(S.get('garages', '[]')) if nom != 'q1' or not (abs(v['p'][1]) < 4.6 or abs(v['p'][0]) < 4.7)], interieurs=ints, **dict(PLUS.get(nom, {}), **json.loads(S.get('plus', '{}')))), open(f'{DATA}/{nom}.json', 'w'), separators=(',', ':')); print(nom, nb, 'blocs', len(lib), 'objets', sum(map(len, inst.values())), 'instances', len(veh), 'vehicules', len(colF), 'faces collision')
 def vehicules():
     bpy.ops.wm.open_mainfile(filepath=H+'/../modeles/vehicules.blend'); info = json.load(open(H+'/../modeles/vehicules.json')); R = {}
     for o in [o for o in bpy.data.objects if o.name in info]:

@@ -4,6 +4,8 @@ Projet à part, sans lien avec le code du jeu. Tout est dans `map/`.
 
 ## Contenu
 - **Monde** (2,3 × 1,8 km) : centre-ville, rues new-yorkaises, Les Briques et Quai Rouille (quartiers populaires, 286 logements ouverts, 8 modèles de logement répétés), Les Érables (12 maisons différentes), port, aéroport, centre commercial, fête foraine, circuit, stade, montagnes, lac, plage, mer.
+- **7 quartiers ajoutés** (`scripts/zones/quartiers.py q6` à `q12`) : La Finance (tours, ascenseurs jusqu'au 32e niveau), Petit Tokyo, Vieille Ville et cathédrale, zone industrielle, Gare Centrale et parc Lincoln, caserne et pénitencier, campagne des Tilleuls.
+- **Rendu** (`web/rendu.js`) : ciels photo jour, soir et nuit (`web/ciels.py`), ombres, occlusion, halo lumineux, fenêtres et néons éclairés la nuit, herbe 3D, vitraux, sols et façades vieillis. Matières photo partagées entre toutes les zones (`scripts/matieres.py`, `scripts/textures3.py`).
 - **Immeubles complets** (`scripts/zones/pieces.py`, `blocs.py`) : 90 bâtiments, 19 modèles, 47 types de pièces, 3 207 pièces meublées ; chaque étage est accessible par l'escalier ou l'ascenseur (hôpital, lycée, hôtel de ville, hôtel de police, Grand Hôtel, tours de bureaux, manoirs, immeubles d'habitation, boutiques). Les pièces sont des modèles répétés.
 - **101 véhicules** (`web/catalogue_vehicules.json`, `web/voitures.mjs`) : version proche et version lointaine, roues et portière conducteur séparées, position du siège. Les véhicules militaires et d'aéroport ont une cabine fermée ; les aéronefs sont décoratifs.
 - **81 personnages** (`web/catalogue_habitants.json`, `web/habitants.mjs`) : même squelette et même dépliage de la tête, d'où le mélange de deux parents calculé dans `jeu.js` (`Perso.melange`).
@@ -19,7 +21,10 @@ python3 city.py                         # centre-ville
 python3 zones/monde.py; python3 zones/blocs.py; python3 zones/villas.py
 python3 zones/pauvres.py briques; python3 zones/pauvres.py quai
 python3 zones/lieux.py aero             # port, mall, fete, circuit, stade
+python3 zones/quartiers.py q6             # q6 à q12, après blocs.py
+python3 matieres.py                     # matières partagées
 cd ../web; python3 exporte.py zone ../export/monde.blend monde; bash pack.sh monde
+python3 lots.py; python3 publie.py <dossier>   # version en ligne compressée
 ```
 Véhicules : `node web/voitures.mjs <glb vinish.dev> <sortie> web/catalogue_vehicules.json`. Personnages : `node web/habitants.mjs <glb Rocketbox> <glb Rocketbox 2> web/data`, puis `scripts/humain/anim_rb.py`. Les anciens véhicules et personnages (`modeles/`, `export/vehicules.glb`, `export/personnages/`) ne sont plus utilisés par la version navigateur.
 

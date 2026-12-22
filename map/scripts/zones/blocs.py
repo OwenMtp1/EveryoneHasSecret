@@ -32,6 +32,7 @@ for nom, (sty, n, et, ns, op) in CAT.items():
     MOD[nom] = immeuble(nom, sty, n, et, ns, **op)
 print(len(MODS), 'pièces modèles', sum(I['npieces'] for I in MOD.values()), 'pièces dans les modèles')
 TOT = [0, 0]
+TROUS = [(245, 0), (0, 115), (0, -246)]
 def ligne(x0, y0, x1, y1, haut, uniques=(), pas=.6):
     """aligne des immeubles complets, façade N tournée vers la rue ; uniques : bâtiments publics placés en premier au milieu"""
     D_ = math.hypot(x1-x0, y1-y0); a = math.degrees(math.atan2(y1-y0, x1-x0)); u = 0; prec = None; U_ = list(uniques); cand = [k for k in MOD if MOD[k]['n'] <= haut and k not in PUB]
@@ -43,6 +44,8 @@ def ligne(x0, y0, x1, y1, haut, uniques=(), pas=.6):
             k = r.choice(ok)
         I = MOD[k]; L, W = I['L'], I['W']
         if u+L > D_: break
+        ca, sa = math.cos(math.radians(a)), math.sin(math.radians(a)); t_ = [q for q in ((gx-x0)*ca+(gy-y0)*sa for gx, gy in TROUS if abs(-(gx-x0)*sa+(gy-y0)*ca) < 14) if u-9.6 < q < u+L+9.6]
+        if t_: u = t_[0]+9.8; (k in uniques and U_.insert(0, k)); continue
         cx, cy = x0+(u+L/2)*math.cos(math.radians(a)), y0+(u+L/2)*math.sin(math.radians(a)); u += L+pas; prec = k; nm, ty = PUB.get(k, (None, None)); pose_immeuble(I, cx, cy, a, nm, U, ty); TOT[0] += 1; TOT[1] += I['npieces']
         b.push(cx, cy, 0, a); b.box(-L/2-.3, L/2+.3, -W-1, .1, -.12, Z-.03, 'sidewalk'); b.pop()
 PUB = {k: v for k, v in dict(imm_manoir=('Manoir des Pins', 'logement'), imm_domaine=('Domaine du Lac', 'logement'), imm_grand_hotel=('Grand Hôtel', 'logement'), imm_hopital=('Hôpital central', 'lieu'), imm_ecole=('Lycée du Lac', 'lieu'), imm_mairie=('Hôtel de ville', 'lieu'), imm_police=('Hôtel de police', 'police'), imm_tour_bureaux=('Tour Meridian', 'lieu'), imm_tour_verre=('Tour Altair', 'lieu')).items()}

@@ -4,10 +4,11 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'
 exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'city.py')).read().split('# ================= RUES')[0], 'city.py', 'exec'))
 import deco
 C.update({n: coll(n) for n in ('12_logements',)}); U, V, T = '06_mobilier_urbain', '07_vehicules', '08_vegetation'; GARAGES, BLIPS, ROUTES, CIBL = [], [], [], {}
+for _n in ('vieux_pave', 'pave_rond', 'tuiles_p', 'marbre_b', 'pierre_t', 'moellon', 'medieval', 'enduit_v', 'enduit_b', 'planches', 'tole_o', 'beton_b', 'roche_m', 'roche_a', 'neige', 'sable_p', 'sol_foret', 'herbe_l', 'briques_v', 'pave_b'): m(_n, _n, 'ffffff', 2.)
 _s = json.load(open(os.path.join(TEX, 'tailles.json')))
 for _d in D.values():
     if _d['tex'] in _s: _d['size'] = _s[_d['tex']]
-REG, ASC = {}, []
+REG, ASC, LUM = {}, [], []
 def mk(name, fn, c, *a, **k): n0 = len(INST); b = MB(name, C[c]); fn(b, *a, **k); o = b.build(); C[c].objects.unlink(o); REG[o.data.name] = INST[n0:]; del INST[n0:]; return o
 def put(o, c, x, y, a=0, k=1., z=Z): p = bpy.data.objects.new(o.name, getattr(o, 'data', o)); C[c].objects.link(p); p.location = (x, y, z); p.rotation_euler[2] = math.radians(a); p.scale = (k,)*3 if not isinstance(k, tuple) else k; return p
 def garer(n, x, y, a, z=0., pnj=None): GARAGES.append(dict(n=n, p=[round(x, 2), round(y, 2), z], a=round(math.radians(a), 4), **({'pnj': pnj} if pnj else {})))
@@ -16,12 +17,12 @@ def pied(*l): ROUTES.append(dict(t='pied', l=[list(p) for p in l]))
 def auto(l, n=2, v=9): ROUTES.append(dict(t='auto', n=n, v=v, l=[[round(q, 2) for q in p] for p in l]))
 def fini(nom, quartier=None, carte=None, sauve=True):
     bpy.context.view_layer.update(); [INST.append((s_, o.matrix_world @ M_)) for o in list(bpy.data.objects) if o.type == 'MESH' and o.users_collection and o.data.name in REG for s_, M_ in REG[o.data.name]]
-    pose_tout(C['11_objets']); S = bpy.context.scene; S['garages'] = json.dumps(GARAGES); q = dict(blips=BLIPS, routes=ROUTES); ASC and q.update(ascenseurs=ASC)
+    pose_tout(C['11_objets']); S = bpy.context.scene; S['garages'] = json.dumps(GARAGES); q = dict(blips=BLIPS, routes=ROUTES); ASC and q.update(ascenseurs=ASC); LUM and q.update(lumieres=LUM)
     if quartier: q['quartier'] = quartier
     S['plus'] = json.dumps(q); [bpy.data.meshes.remove(m) for m in list(bpy.data.meshes) if m.users == 0]; bpy.data.orphans_purge(do_recursive=True); f = os.path.abspath(os.path.join(HERE, '..', 'export', nom+'.blend')); bpy.context.preferences.filepaths.save_version = 0; bpy.ops.wm.save_as_mainfile(filepath=f, compress=True); print(nom, len(bpy.data.objects), 'objets', sum(len(o.data.polygons) for o in bpy.data.objects if o.type == 'MESH' and o.users_collection[0].name[:2] < '06'), 'faces')
 # matières de plus
 for n, c in dict(peche='d8a98c', menthe='9fc4ae', ciel='9ab7cc', jaune='dcc07a', rose='cf9a9a', creme='ddd4be', brique='9c5a45', ardoise='4d5560').items(): m('en_'+n, 'plaster', c, 3.)
-m('herbe', 'grass', 'ffffff', 2.2); m('sable', 'dirt', 'f2ddb0', 2.4); m('roche', 'stone', '9a958c', 7.); m('pave', 'metro', '8f8a84', 1.6); m('terre', 'dirt', 'b59a7c', 2.6); m('tuile', 'tole', '9a4f36', 1.4); m('tuile_n', 'tole', '3c4148', 1.4); m('bardage', 'paint_white', 'ffffff', 2.2); m('bardage_b', 'paint_white', '9db8c8', 2.2); m('bardage_v', 'paint_white', '9fb394', 2.2); m('bois_c', 'deck', 'b98a58', 2.0); m('eau', tint='1d5566', rough=.08); m('eau_p', tint='2f9fc0', rough=.05); m('rouge_v', tint='b8242a', rough=.5); m('blanc_v', tint='eeeeea', rough=.5); m('bleu_v', tint='2456a4', rough=.5); m('jaune_v', tint='e0b02a', rough=.5); m('vert_v', tint='2f7d4a', rough=.5); m('orange_v', tint='d9682a', rough=.5); m('piste', 'asphalt', '8b8b8b', 4.); m('gazon_s', 'grass', 'd6f0b0', 2.); m('neon_o2', tint='ff9a3c', emit=3.); m('neon_v2', tint='5cff8a', emit=3.)
+m('herbe', 'grass', 'ffffff', 2.2); m('sable', 'sable_p', 'ffffff', _s['sable_p']); m('roche', 'roche_m', 'ffffff', _s['roche_m']); m('pave', 'vieux_pave', 'ffffff', _s['vieux_pave']); m('terre', 'dirt', 'b59a7c', 2.6); m('tuile', 'tuiles_p', 'ffffff', _s['tuiles_p']); m('tuile_n', 'tole', '3c4148', 1.4); m('bardage', 'paint_white', 'ffffff', 2.2); m('bardage_b', 'paint_white', '9db8c8', 2.2); m('bardage_v', 'paint_white', '9fb394', 2.2); m('bois_c', 'deck', 'b98a58', 2.0); m('eau', tint='1d5566', rough=.08); m('eau_p', tint='1f6b80', rough=.04); m('rouge_v', tint='b8242a', rough=.5); m('blanc_v', tint='eeeeea', rough=.5); m('bleu_v', tint='2456a4', rough=.5); m('jaune_v', tint='e0b02a', rough=.5); m('vert_v', tint='2f7d4a', rough=.5); m('orange_v', tint='d9682a', rough=.5); m('piste', 'asphalt', '8b8b8b', 4.); m('gazon_s', 'grass', 'd6f0b0', 2.); m('neon_o2', tint='ff9a3c', emit=3.); m('neon_v2', tint='5cff8a', emit=3.)
 from PIL import Image as _I, ImageDraw as _ID
 if not os.path.exists(os.path.join(TEX, 'grille.png')):
     im = _I.new('RGBA', (256, 256), (150, 154, 156, 0)); d = _ID.Draw(im)
