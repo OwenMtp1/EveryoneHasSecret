@@ -1,0 +1,17 @@
+// objets scannés : version proche fidèle + version lointaine très légère. node props.mjs [fichiers bruts…]
+import {createRequire} from 'module'; const rq=createRequire('/tmp/gt/x.js'); const im=p=>import(rq.resolve(p));
+const {NodeIO}=await im('@gltf-transform/core'), E=await im('@gltf-transform/extensions'), F=await im('@gltf-transform/functions'), {MeshoptEncoder,MeshoptSimplifier}=await im('meshoptimizer'); const sharp=rq('sharp'); const fs=await import('fs');
+await MeshoptEncoder.ready; await MeshoptSimplifier.ready; const RAW='/tmp/web/rawo/', OUT=new URL('./data/',import.meta.url).pathname; let L=process.argv.slice(2); if(!L.length)L=fs.readdirSync(RAW).filter(f=>f.endsWith('.glb')); let tot=0;
+const part=+(process.env.PART||0), sur=+(process.env.SUR||1);
+for(const [k,f] of L.entries()){ if(k%sur!==part)continue; try{
+  const io=new NodeIO().registerExtensions(E.ALL_EXTENSIONS).registerDependencies({'meshopt.encoder':MeshoptEncoder}); const doc=await io.read(RAW+f), R=doc.getRoot(), buf=R.listBuffers()[0];
+  await doc.transform(F.dedup({propertyTypes:['Texture','Material']}));
+  for(const m of R.listMaterials()){ m.setOcclusionTexture(null); for(const x of m.listExtensions())m.setExtension(x.extensionName,null); if(m.getAlphaMode()==='BLEND'&&!m.getName().startsWith('dk_')){ if(/glass|verre/.test(m.getName())&&!m.getBaseColorTexture()){} else {m.setAlphaMode('MASK'); m.setAlphaCutoff(.4)} } if(!m.getMetallicRoughnessTexture()&&m.getMetallicFactor()>.9&&!/metal|steel/.test(m.getName()))m.setMetallicFactor(0) }
+  await doc.transform(F.weld());
+  for(const n of [...R.listNodes()]){ const me=n.getMesh(); if(!me)continue; let nb=0; for(const p of me.listPrimitives())nb+=p.getIndices().getCount()/3; if(n.getName().startsWith('dk_'))continue; const cible=Math.max(90,Math.min(420,nb*.09)), lo=doc.createMesh(me.getName()+'__L'); for(const p of me.listPrimitives()){ const q=p.clone(); q.setIndices(p.getIndices().clone()); for(const s of p.listSemantics())q.setAttribute(s,p.getAttribute(s).clone()); const c=q.getIndices().getCount()/3; if(q.getMaterial()?.getAlphaMode()!=='MASK')F.simplifyPrimitive(q,{simplifier:MeshoptSimplifier,ratio:Math.min(1,cible/nb),error:.12,lockBorder:false}); else { const ix=q.getIndices(), a=ix.getArray(), g=Math.max(1,Math.ceil(c/700)); if(g>1){const o=[]; for(let t=0;t<c;t++)if((t>>1)%g===0)o.push(a[t*3],a[t*3+1],a[t*3+2]); ix.setArray(new Uint32Array(o))} } if(q.getIndices().getCount()>2)lo.addPrimitive(q) } const nl=doc.createNode(n.getName()+'__L').setMesh(lo); R.listScenes()[0].addChild(nl) }
+  const nor=new Set(R.listMaterials().map(m=>m.getNormalTexture()).filter(Boolean)), arm=new Set(R.listMaterials().map(m=>m.getMetallicRoughnessTexture()).filter(Boolean));
+  for(const t of R.listTextures()){ const s=nor.has(t)?384:arm.has(t)?256:/dk_/.test(f)?2048:512; t.setImage(await sharp(Buffer.from(t.getImage())).resize(s,s,{fit:'inside',withoutEnlargement:true}).webp({quality:nor.has(t)?66:arm.has(t)?60:80,alphaQuality:75}).toBuffer()).setMimeType('image/webp') }
+  if(R.listTextures().length)doc.createExtension(E.EXTTextureWebP).setRequired(true);
+  await doc.transform(F.prune(),F.dedup({propertyTypes:['Accessor']}),F.meshopt({encoder:MeshoptEncoder,level:'medium',quantizePosition:14,quantizeTexcoord:12,quantizeNormal:8})); await io.write(OUT+f,doc); tot+=fs.statSync(OUT+f).size
+ }catch(e){console.log('!!',f,e.message)} }
+console.log((tot/1e6).toFixed(1),'Mo');

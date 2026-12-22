@@ -5,11 +5,12 @@ import props as _p, props2 as _p2
 _SZ = json.load(open(os.path.join(TEX, 'tailles.json'))); m('brick_white', 'brick_white')
 for _d in D.values():
     if _d['tex'] in _SZ: _d['size'] = _SZ[_d['tex']]
-DIMS = json.load(open(os.path.join(HERE, '..', 'modeles', 'objets.json'))); INST, _me = [], {}
+DIMS = json.load(open(os.path.join(HERE, '..', 'modeles', 'objets.json'))); DIMS2 = {**json.load(open(os.path.join(HERE, '..', 'modeles', 'objets2.json'))), **json.load(open(os.path.join(HERE, '..', 'modeles', 'objets3.json')))}; DIMS.update({k: v for k, v in DIMS2.items() if k not in DIMS}); INST, _me = [], {}
 def maille(slug):
     if not _me:
-        with bpy.data.libraries.load(os.path.join(HERE, '..', 'modeles', 'objets.blend')) as (a, b): b.meshes = [n for n in a.meshes if n in DIMS]; noms = list(b.meshes)
-        for n, me in zip(noms, b.meshes): _me[n] = me; me.use_fake_user = False
+        for f_ in ('objets', 'objets2', 'objets3'):
+            with bpy.data.libraries.load(os.path.join(HERE, '..', 'modeles', f_+'.blend')) as (a, b): b.meshes = [n for n in a.meshes if n in DIMS and n not in _me]; noms = list(b.meshes)
+            for n, me in zip(noms, b.meshes): _me[n] = me; me.use_fake_user = False
     return _me[slug]
 def O3(b, slug, x=0, y=0, a=0, z=0, k=1., rx=0, ry=0):
     """pose un objet ; k = échelle ou (kx,ky,kz)"""
@@ -102,3 +103,14 @@ def tree(b, seed=1, h=7., leaves=0, mt='leaf'):
         for j in range(2):
             t = t0+j*1.57+r.uniform(-.2, .2); u = np.array([math.cos(t), math.sin(t), r.uniform(-.25, .25)]); w = np.array([-math.sin(t)*r.uniform(-.5, .5), math.cos(t)*r.uniform(-.5, .5), 1.]); u, w = u/np.linalg.norm(u)*q_*r.uniform(.85, 1.2), w/np.linalg.norm(w)*q_*r.uniform(.85, 1.2); ce = p+np.array([r.gauss(0, .1)*q_ for _ in 'xyz']); cx, cy = r.choice(((0, 0), (.5, 0), (0, .5), (.5, .5))); b.face([tuple(ce-u-w), tuple(ce+u-w), tuple(ce+u+w), tuple(ce-u+w)], m_, [(cx, cy), (cx+.5, cy), (cx+.5, cy+.5), (cx, cy+.5)], True)
 _p.tree = tree
+
+def buisson(b, x, y, z, r, h, mt='feuilles_b', n=0):
+    """arbuste : touffes de vraies feuilles en volume, dense au centre"""
+    q = random.Random(int(x*77+y*31+r*9)); n = n or int(26+60*r)
+    for i in range(n):
+        t, p = q.uniform(0, 6.28), math.acos(q.uniform(-.55, 1)); d = q.uniform(.45, .92); c = np.array([x+r*d*math.sin(p)*math.cos(t), y+r*d*math.sin(p)*math.sin(t), z+h*.5+h*.5*d*math.cos(p)]); u = np.array([-math.sin(t), math.cos(t), q.uniform(-.5, .5)]); w = np.array([math.cos(t)*math.cos(p)*.6, math.sin(t)*math.cos(p)*.6, .85]); s = min(r, h/2)*q.uniform(.42, .62); u, w = u/np.linalg.norm(u)*s, w/np.linalg.norm(w)*s; cx, cy = q.choice(((0, 0), (.5, 0), (0, .5), (.5, .5))); b.face([tuple(c-u-w), tuple(c+u-w), tuple(c+u+w), tuple(c-u+w)], mt, [(cx, cy), (cx+.5, cy), (cx+.5, cy+.5), (cx, cy+.5)], True)
+_soft = MB.soft
+def _soft2(s, x0, x1, y0, y1, z0, z1, mt, e=.35, n=12):
+    if mt in ('leaf', 'leaf2', 'leaf3'): buisson(s, (x0+x1)/2, (y0+y1)/2, z0-(z1-z0)*.12, (x1-x0+y1-y0)/4*1.12, (z1-z0)*1.25, 'feuilles_a' if mt == 'leaf' else 'feuilles_b')
+    else: _soft(s, x0, x1, y0, y1, z0, z1, mt, e, n)
+MB.soft = _soft2

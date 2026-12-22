@@ -4,7 +4,7 @@ W = os.path.dirname(os.path.abspath(__file__)); D = W+'/data/'; O = sys.argv[1];
 [shutil.copy(f'{W}/{f}', O) for f in ('index.html', 'jeu.js', 'rendu.js')]; Z = [z['id'] for z in json.load(open(D+'carte.json'))['zones']]
 def ecrit(n, b, gz=True): open(f'{O}/data/{n}', 'wb').write(gzip.compress(b, 9, mtime=0) if gz else b)
 for f in sorted(os.listdir(D)):
-    if re.match('(v_|c_|p_)', f) or f == 'paquets.json': continue
+    if re.match('(v_|c_|p_|o_)', f) or f == 'paquets.json': continue
     m = re.match(r'([a-z]+\d*)(_ext|_objets|_col)?\.(glb|json)$', f)
     if m and m[1] in Z: G.setdefault('zone_'+m[1], []).append(f)
     elif re.match(r'q[234]_int_', f): G.setdefault('interieurs_'+f[:2], []).append(f)
