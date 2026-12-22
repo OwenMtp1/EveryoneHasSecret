@@ -7,9 +7,10 @@ for(const m of R.listMaterials()){ if(m.getMetallicRoughnessTexture()){m.setMeta
 if(garder==='col') for(const m of R.listMeshes()) for(const p of m.listPrimitives()) for(const s of p.listSemantics()) if(s!=='POSITION') p.setAttribute(s,null);
 await doc.transform(F.prune({keepExtras:true,keepLeaves:true}),F.dedup({propertyTypes:['Accessor','Mesh','Texture','Material']}),F.weld());
 if(+err>0) await doc.transform(F.simplify({simplifier:MeshoptSimplifier,ratio:+ratio,error:+err,lockBorder:false}));
+if(garder==='objets'){ let nb=0; for(const m of R.listMeshes()) for(const p of m.listPrimitives()){ const n=p.getIndices()?p.getIndices().getCount()/3:0; if(n>650&&!/^(bloc|leaf)/.test(p.getMaterial()?.getName()||'')){ F.simplifyPrimitive(p,{simplifier:MeshoptSimplifier,ratio:Math.max(.12,650/n),error:.045,lockBorder:false}); nb++ } } }
 const nrm=new Set(R.listMaterials().map(m=>m.getNormalTexture()).filter(Boolean));
 for(const t of R.listTextures()){const s=nrm.has(t)?+tn:+tc; const q=await sharp(Buffer.from(t.getImage())).resize(s,s,{fit:'inside',withoutEnlargement:true}).webp({quality:nrm.has(t)?70:78,alphaQuality:80}).toBuffer(); t.setImage(q).setMimeType('image/webp')}
 if(R.listTextures().length) doc.createExtension(E.EXTTextureWebP).setRequired(true);
-await doc.transform(F.prune({keepExtras:true,keepLeaves:true}),F.meshopt({encoder:MeshoptEncoder,level:'medium'}));
+await doc.transform(F.prune({keepExtras:true,keepLeaves:true}),F.meshopt({encoder:MeshoptEncoder,level:'medium',quantizePosition:16,quantizeTexcoord:14}));
 let n=0; for(const m of R.listMeshes()) for(const p of m.listPrimitives()) n+=p.getIndices()?p.getIndices().getCount()/3:p.getAttribute('POSITION').getCount()/3;
 await io.write(b,doc); const {statSync}=await import('fs'); console.log(b.split('/').pop(),Math.round(n),'tri',R.listTextures().length,'tex',(statSync(b).size/1e6).toFixed(2),'Mo');
