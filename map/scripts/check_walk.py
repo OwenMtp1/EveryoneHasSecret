@@ -13,14 +13,14 @@ def free(x, y, z):
     return not any(T.ray_cast(Vector((x, y, z+h)), d, .25)[0] for h in (.45, .9, 1.4) for d in D)
 G = {'commissariat : accueil': (22, 13.5, .15), 'commissariat : bureaux': (12.8, 17.6, .15), 'commissariat : bureau du chef': (29.5, 16.2, .15), 'commissariat : cellule 1': (11.6, 25, .15), 'commissariat : interrogatoire': (20.3, 22.5, .15), 'commissariat : vestiaire': (26, 22.2, .15), 'commissariat : salle de pause': (31.7, 23.2, .15),
      'commissariat : sortie parking': (36, 20, .15) if False else (34, 20, .15), 'supérette : rayons': (-20.6, -17.4, .15), 'supérette : réserve': (-13.8, -21.9, .15), 'immeuble : palier 1er': (-18, 15.5, 4.15), 'appartement : salon': (-13.5, 15.6, 4.15), 'appartement : salle de bain': (-13, 19.6, 4.15), 'appartement : chambre': (-14.4, 23.8, 4.15)}
-q = deque([(0, 0, 0.)]); seen = {(0, 0, 0): 1}; got = {}
+import json; G.update(json.loads(bpy.context.scene['cibles'])); q = deque([(0, 0, 0.)]); seen = {(0, 0, 0): 1}; got = {}
 while q and len(got) < len(G):
     i, j, z = q.popleft(); x, y = i*g, j*g
     for k, t in G.items():
         if k not in got and abs(x-t[0]) < .45 and abs(y-t[1]) < .45 and abs(z-t[2]) < .3: got[k] = 1
     for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1)):
         X, Y = (i+a)*g, (j+b)*g
-        if not (-28 < X < 37 and -26 < Y < 30): continue
+        if not (-76 < X < 76 and -47 < Y < 61): continue
         h = T.ray_cast(Vector((X, Y, z+.45)), dn, 1.)
         if not h[0]: continue
         k = (i+a, j+b, round(h[0].z*2))

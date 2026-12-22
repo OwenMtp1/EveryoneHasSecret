@@ -20,7 +20,7 @@ m('rubber', tint='141415', rough=.85); m('plastic_k', tint='1c1d1f', rough=.45);
 m('glass', tint='dfe8e8', glass=True); m('glass_car', tint='11171a', rough=.04); m('water', tint='7fa5a8', rough=.05); m('void', tint='14161a', rough=.9); m('mirror', tint='e8ecee', rough=.02, metal=1)
 for k, c in dict(red='8e1b1b', blue='1d3f6e', white='e3e4e2', black='101214', silver='9ba0a4', yellow='d79a16', green='2f4d3d').items(): m('car_'+k, tint=c, rough=.22)
 m('paint_line', 'paint_white', size=2); m('paint_yel', 'paint_white', 'e2ae36', 2); m('products', 'products.jpg', size=0, rough=.45); m('posters', 'posters.jpg', size=0, rough=.5); m('screen', 'posters.jpg', size=0, emit=1.6)
-m('lamp', tint='fff2dc', emit=9.); m('lamp_c', tint='f1f6ff', emit=7.); m('lamp_r', tint='ff2a1c', emit=5.); m('lamp_g', tint='35ff8a', emit=5.); m('lamp_a', tint='ffb040', emit=5.); m('neon_p', tint='ff4a90', emit=7.); m('neon_b', tint='4aa8ff', emit=7.); m('sign_w', tint='fbfaf4', emit=.6); m('head', tint='eef2f5', rough=.08); m('tail', tint='a81410', rough=.12)
+m('lamp', tint='fff2dc', emit=9.); m('lamp_c', tint='f1f6ff', emit=7.); m('lamp_r', tint='ff2a1c', emit=5.); m('lamp_g', tint='35ff8a', emit=5.); m('lamp_a', tint='ffb040', emit=5.); m('neon_p', tint='ff3a86', emit=3.2); m('neon_b', tint='4aa8ff', emit=3.5); m('sign_w', tint='fbfaf4', emit=.6); m('head', tint='eef2f5', rough=.08); m('tail', tint='a81410', rough=.12)
 for k in 'oil crack grime manhole graffiti'.split(): m('d_'+k, 'd_'+k+'.png', size=0, rough=.8, alpha=True)
 for k in 'abc': m('facade_'+k, 'facade_'+k, size=20)
 _m = {}
@@ -65,7 +65,8 @@ class MB:
             k = D[mt]['size'] or 1; n = Vector((0, 0, 0))
             for a, b in zip(P, P[1:]+P[:1]): n += Vector(((a.y-b.y)*(a.z+b.z), (a.z-b.z)*(a.x+b.x), (a.x-b.x)*(a.y+b.y)))
             ax, ay, az = abs(n.x), abs(n.y), abs(n.z)
-            uv = [((p.x, p.y) if az >= ax and az >= ay else (p.y, p.z) if ax > ay else (p.x, p.z)) for p in P]; uv = [(a/k, b/k) for a, b in uv]
+            zo = 4. if mt in ('w_apart', 'w_apart2', 'w_bain') else 0.  # murs du 1er étage
+            uv = [((p.x, p.y) if az >= ax and az >= ay else (p.y, p.z-zo) if ax > ay else (p.x, p.z-zo)) for p in P]; uv = [(a/k, b/k) for a, b in uv]
         s.uv += uv
     def grid(s, G, mt, smooth=True, closed=False, uv=None):
         """G[i][j] points partagés -> surface lisse. mt peut être une fonction(i,j)."""
