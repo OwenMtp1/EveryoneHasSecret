@@ -15,5 +15,11 @@ w = bpy.data.worlds.new('w'); S.world = w; w.use_nodes = True; nt = w.node_tree;
 l = bpy.data.lights.new('s', 'SUN'); l.energy = 5; l.color = (1, .82, .62); l.angle = .02; o = bpy.data.objects.new('s', l); S.collection.objects.link(o); o.rotation_euler = (math.radians(50), 0, math.radians(35))
 cam = bpy.data.objects.new('c', bpy.data.cameras.new('c')); S.collection.objects.link(cam); S.camera = cam; cam.data.lens = 40
 if len(sys.argv) > 6: q = [float(a) for a in sys.argv[6:]]; p, t = Vector(q[:3]), Vector(q[3:6]); cam.data.lens = q[6]
-else: p = Vector((c.x+(hi.x-lo.x)*.10, lo.y-(hi.x-lo.x)*.62-4, (hi.x-lo.x)*.36+2.5)); t = Vector((c.x, c.y-(hi.y-lo.y)*.06, .4))
-cam.location = p; cam.rotation_euler = (t-p).to_track_quat('-Z', 'Y').to_euler(); S.render.engine = 'CYCLES'; y = S.cycles; y.samples = SPP; y.use_denoising = True; y.max_bounces = 6; S.view_settings.view_transform = 'AgX'; S.view_settings.look = 'AgX - Medium High Contrast'; S.view_settings.exposure = float(os.environ.get('EXPO', .1)); S.render.resolution_x = W; S.render.resolution_y = W*9//16; S.render.image_settings.file_format = 'JPEG'; S.render.image_settings.quality = 92; S.render.filepath = out; bpy.ops.render.render(write_still=True); print('OK', out)
+else:
+    # cadrage automatique : on recule jusqu'à ce que tout tienne
+    d = Vector((.10, -1, float(os.environ.get('PENTE', .34)))).normalized(); t = Vector((c.x, c.y, hi.z*.35)); f2 = Vector((0, 0, 1)); z = -d; x = z.cross(f2).normalized(); y_ = x.cross(z); hx, hy = 18/40*.94, 18/40*9/16*.92; D_ = max(max(abs((q-t).dot(x))/hx, abs((q-t).dot(y_))/hy)-(q-t).dot(z) for q in P); p = t+d*D_
+cam.location = p; cam.rotation_euler = (t-p).to_track_quat('-Z', 'Y').to_euler(); S.render.engine = 'CYCLES'; y = S.cycles; y.samples = SPP; y.use_denoising = True; y.max_bounces = 6; S.view_settings.view_transform = 'AgX'; S.view_settings.look = 'AgX - Medium High Contrast'; S.view_settings.exposure = float(os.environ.get('EXPO', .1)); S.render.resolution_x = W; S.render.resolution_y = W*9//16; S.render.image_settings.file_format = 'JPEG'; S.render.image_settings.quality = 92; S.render.filepath = out; bpy.ops.render.render(write_still=True)
+if len(sys.argv) <= 6:  # recadre sur le sujet
+    from bpy_extras.object_utils import world_to_camera_view as pv; from PIL import Image
+    bpy.context.view_layer.update(); q = [pv(S, cam, v) for v in P]; im = Image.open(out); w_, h_ = im.size; y0 = max(0, int((1-max(v.y for v in q))*h_-h_*.07)); y1 = min(h_, int((1-min(v.y for v in q))*h_+h_*.07)); im.crop((0, y0, w_, y1)).save(out, quality=92)
+print('OK', out)

@@ -50,5 +50,10 @@
 "w_boxe": 4.2,
 "w_garage": 4.2,
 "w_brick_blanc": 4.2,
-"w_banque": 4.2
+"w_banque": 4.2,
+"denim": 0.9,
+"coton": 0.4,
+"laine": 0.35,
+"camo": 1.2,
+"camo_sable": 1.2
 }

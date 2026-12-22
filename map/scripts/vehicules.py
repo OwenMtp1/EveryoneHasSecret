@@ -8,7 +8,8 @@ for _d in D.values():
     if _d['tex'] in _SZ: _d['size'] = _SZ[_d['tex']]
 for k, c in dict(rouge='9a1414', blanc='e6e7e5', noir='0c0d0f', argent='a3a8ac', gris='4a4e53', bleu='17386e', cyan='1f7f98', vert='1f4a34', anis='7fae1e', jaune='dba510', orange='cf5312', violet='43225f', rose='c23a78', bordeaux='4d1018', beige='b8a888', marron='4b3222', creme='d9cfb4', turquoise='3f9c94', bronze='7c5a34', nuit='121a33').items(): m('c_'+k, tint=c, rough=.24)
 for k, c in dict(armee='4c5334', sable='9c8a63', armee_f='2e3322', marine='46505a').items(): m('mat_'+k, 'painted', c, 2.5)
-m('bache', 'fabric', '4a4f35', .5); m('plast', tint='17181a', rough=.55); m('verre', tint='0c1114', rough=.03); m('phare', tint='e9f0f5', rough=.05, emit=.7); m('phare_n', tint='30363b', rough=.05); m('feu', tint='b0100c', rough=.08, emit=.35); m('orange', tint='e07a12', rough=.1, emit=.2); m('carbone', tint='121315', rough=.3); m('inox', tint='b9bdc0', rough=.2, metal=1); m('jante', tint='8f9498', rough=.25, metal=1); m('jante_n', tint='1b1c1e', rough=.3, metal=.8); m('disque', tint='6d7276', rough=.3, metal=1); m('gyro_b', tint='2d6bff', rough=.1, emit=3.); m('gyro_r', tint='ff2318', rough=.1, emit=3.)
+m('bache', 'fabric', '4a4f35', .5); m('plast', tint='17181a', rough=.55); m('verre', tint='0c1114', rough=.03); m('phare', tint='aab6be', rough=.04, emit=.12); m('phare_n', tint='30363b', rough=.05); m('feu', tint='b0100c', rough=.08, emit=.35); m('orange', tint='e07a12', rough=.1, emit=.2); m('carbone', tint='121315', rough=.3); m('inox', tint='b9bdc0', rough=.2, metal=1); m('jante', tint='8f9498', rough=.25, metal=1); m('jante_n', tint='1b1c1e', rough=.3, metal=.8); m('disque', tint='6d7276', rough=.3, metal=1); m('gyro_b', tint='2d6bff', rough=.1, emit=3.); m('gyro_r', tint='ff2318', rough=.1, emit=3.)
+import carrosse
 _mat = lib.mat
 def _mat2(n):
     M = _mat(n)
@@ -36,10 +37,10 @@ def roue(style, r, w):
         b.grid([R(jr-.02, y+.03), R(jr*.72, y+.005), R(jr*.5, y+.05), R(jr*.28, y+.02), R(jr*.2, y-.02), R(.001, y-.022)], met, True, True); [b.cyl(jr*.36*C_(TAU*i/8)[0], jr*.36*C_(TAU*i/8)[1], y-.004, y+.05, .012, 'inox', 6, axis='y') for i in range(8)]; [b.cyl(jr*.62*C_(TAU*i/8)[0], jr*.62*C_(TAU*i/8)[1], y+.004, y+.012, jr*.085, 'void', 10, axis='y') for i in range(8)]
     o = b.build(); bpy.context.scene.collection.objects.unlink(o); ROUES[k] = o.data; o.data.name = k; return o.data
 class Auto:
-    def __init__(s, nom): s.b = MB(nom); s.nom, s.roues, s.T = nom, [], None
+    def __init__(s, nom): s.b = MB(nom); s.nom, s.roues, s.T, s.fen, s.cab, s.peint = nom, [], None, [], None, None
     def corps(s, L, W, top, bot, c, wf=.72, wr=.78, nf=.28, nr=.18, sec='rond', whe=(), arche=.075, flare=.03, crease=.012, dens=1):
         """caisse loftée ; L,W demi-dimensions ; top/bot = [(t,z)] t de -1 à 1"""
-        b = s.b; tx = PC([q[0]*L for q in top], [q[1] for q in top]); bx = PC([q[0]*L for q in bot], [q[1] for q in bot]); s.top, s.L, s.W = tx, L, W
+        s.peint = s.peint or c; b = s.b; tx = PC([q[0]*L for q in top], [q[1] for q in top]); bx = PC([q[0]*L for q in bot], [q[1] for q in bot]); s.top, s.L, s.W = tx, L, W
         P = np.linspace(0, 1, 10); SY, SZ = dict(rond=([.90, .97, 1, 1, .995, .975, .93, .80, .42, 0], [0, .07, .22, .45, .66, .82, .93, .985, 1.0, 1.01]), tendu=([.88, .96, .985, 1, .985, .97, .95, .86, .45, 0], [0, .08, .24, .50, .72, .86, .95, .99, 1.0, 1.008]), carre=([.93, .985, 1, 1, 1, .995, .985, .93, .5, 0], [0, .04, .12, .4, .68, .88, .955, .992, 1.0, 1.004]), van=([.92, .985, 1, 1, .99, .965, .935, .84, .45, 0], [0, .04, .12, .30, .52, .76, .90, .975, 1., 1.006]))[sec]; sy, sz = PC(P, SY), PC(P, SZ); ps = np.concatenate([np.linspace(0, .8, 26), np.linspace(.82, 1, 7)])
         wd = lambda x: (1-(1-wf)*max(0, (x-(L-nf*L))/(nf*L))**2.4) if x > 0 else (1-(1-wr)*max(0, (-x-(L-nr*L))/(nr*L))**2.4)
         xs = sorted({*[round(-L*math.cos(math.pi*i/(90*dens)), 4) for i in range(int(90*dens)+1)], *[round(wx+(wr_+arche)*q, 4) for wx, wr_, wz in whe for q in np.linspace(-1.02, 1.02, 21)]}); xs = [x for x in xs if -L <= x <= L]; G = []
@@ -64,6 +65,10 @@ class Auto:
         n = q[1] if q[1].dot(Vector(A[1])) < 0 else -q[1]; return q[0]+n*o
     def patch(s, vue, q, mt, o=.004, n=8, k=4, bomb=0.):
         """quadrilatère (4 points 2D) plaqué ; bomb = bombé du verre"""
+        if mt == 'verre': s.fen.append((vue, q, 0.))
+        if mt == 'phare' and vue == 'av' and k > 1 and n > 4:
+            u = lambda a, c: tuple((q[0][d]*(1-a)+q[1][d]*a)*(1-c)+(q[3][d]*(1-a)+q[2][d]*a)*c for d in (0, 1))
+            for a0, a1 in ((.10, .36), (.46, .72)): s.patch(vue, [u(a0, .28), u(a1, .28), u(a1, .78), u(a0, .78)], 'led', o+.014, 4, 1)
         G = []
         for i in range(k+1):
             r = []
@@ -118,6 +123,8 @@ class Auto:
     def finir(s, coll=None):
         o = s.b.build(); o['type'] = 'vehicule'; s.objs = [o]; bpy.context.scene.collection.objects.unlink(o) if coll else None; coll and coll.objects.link(o)
         for i, (me, M) in enumerate(s.roues): r = bpy.data.objects.new(f'{s.nom}_roue{i}', me); (coll or bpy.context.scene.collection).objects.link(r); r.parent = o; r.matrix_local = M; s.objs.append(r)
+        if s.cab: import carrosse; s.objs += carrosse.finition(s, o, coll or bpy.context.scene.collection)
+        elif getattr(s, 'assise', None): o['siege'] = list(s.assise); o['flanc'] = .45
         return o
 # ---------------------------------------------------------------- voitures
 FORMES = dict(
@@ -166,7 +173,9 @@ def voiture(nom, forme, c='c_rouge', L=2.25, W=.90, r=.33, jante='std', lw=.215,
         if plast:
             for x, rr, z in whe: A.trait(v, [(x+(rr+.10)*math.cos(t), z+(rr+.10)*math.sin(t)) for t in np.linspace(.12, math.pi-.12, 15)], .07, 'plast', .012)
         if bandes == 'course' or prise > 1: A.cadre(v, [(whe[1][0]+r+.10, .55), (whe[1][0]+r+.42, .62), (whe[1][0]+r+.30, .80), (whe[1][0]+r+.08, .78)], 'carbone', n=5)
-    A.cotes(cote); A.retro(cb[1]-.22 if F['cab'] else cb[1]-.05, float(A.top(cb[1]-.25))+.05, c, W*.90)
+    genre = 'sport' if sport else 'luxe' if c in ('c_noir', 'c_bordeaux') else 'std'; zb_ = float(A.top(lig[0]-.4)); hz = min(gc+.36, hh-.88) if forme != 'super' else gc+.24; hz = max(hz, gc+.22); xs = max(lig[0]-.86, lig[1]+.10); th = rng.choice(['int_noir', 'int_noir', 'int_tan', 'int_gris', 'int_beige', 'int_rouge' if sport else 'int_gris']) if not police else 'int_noir'; rf = F['cab']
+    A.cab = dict(xa=lig[0]-.005, xb=lig[1]+.005, z0=gc+.135, z1=hh-.075, W=W, yc=W*.95, ceint=zb_-.02, sol=gc+.05, bord=min(cb[1]-.30, xs+.66), x0=max(cb[0]+.12, whe[1][0]-.1) if forme != 'pickup' else cb[0]+.10, siege=(xs, W*.40, hz), theme=th, genre=genre, toit=(rf[2]*L, rf[3]*L, hh) if rf else None, arriere=portes == 4 or forme in ('compacte', 'break_', 'suv', 'mono'), police=police and police != 'banal', pont=(cb[0]+.10, cb[1]-.12, W*.74, hh-.25), hv=.24 if sport else .27, zar=zb_)
+    A.cotes(cote); [A.trait(v, [(cb[1]-.12, zt(cb[1]-.12)+.012), (cb[0]+.16, zt(cb[0]+.16)+.012)], .016, 'inox', .006) for v in 'gd'] if F['cab'] and genre != 'std' else None; [b.tube([(cb[1]+.10, y_, float(A.top(cb[1]+.10))+.012), (cb[1]-.06, y_+.34, float(A.top(cb[1]-.06))+.085)], .007, 'plast', 5) for y_ in (.42, -.18)] if F['cab'] else None; A.retro(cb[1]-.22 if F['cab'] else cb[1]-.05, float(A.top(cb[1]-.25))+.05, c, W*.90)
     # ----- capot / coffre
     xh = cb[1]+.16; [A.trait('h', [(xh, sd*W*.70), (L*.80, sd*W*.62), (L*.93, sd*W*.42)], .006) for sd in (1, -1)]; A.trait('h', [(L*.93, -W*.42), (L*.93, W*.42)], .006)
     if F['cab'] and forme in ('berline', 'coupe', 'muscle', 'retro', 'gt'): xc = F['cab'][0]*L-.08; [A.trait('h', [(xc, sd*W*.70), (-L*.95, sd*W*.72)], .006) for sd in (1, -1)]
@@ -194,7 +203,7 @@ def benne(A, x0, x1, w, z0, z1, c):
 def siege(b, x, y, z, c='cuir_black'): b.push(x, y, z, 90); b.soft(-.25, .25, -.25, .28, 0, .20, c, .4, 8); b.push(M=Matrix.Translation((0, .24, .12)) @ Matrix.Rotation(-.25, 4, 'X')); b.soft(-.24, .24, -.07, .08, 0, .58, c, .4, 8); b.soft(-.12, .12, -.05, .05, .56, .74, c, .5, 7); b.pop(); b.pop()
 def volant(b, x, y, z, r=.18): b.push(M=Matrix.Translation((x, y, z)) @ Matrix.Rotation(-1.15, 4, 'Y')); b.tube([(r*C_(t)[0], r*C_(t)[1], 0) for t in np.linspace(0, TAU, 21)], .015, 'plast', 7); [b.tube([(0, 0, -.02), (r*C_(t)[0], r*C_(t)[1], 0)], .012, 'plast', 5) for t in (0, 2.1, 4.2)]; b.cyl(0, 0, -.25, -.02, .02, 'plast', 8); b.pop()
 def interieur_ouvert(A, cb, W, c):
-    b = A.b; z = float(A.top(-.2)); x0, x1 = cb[0]+.05, cb[1]-.12; b.face([(x0, -W*.72, z+.012), (x1, -W*.72, z+.012), (x1, W*.72, z+.012), (x0, W*.72, z+.012)], 'plast'); [b.box(x0, x1, *sorted((s*W*.72, s*W*.80)), z-.02, z+.05, c, .02) for s in (1, -1)]; [siege(b, x0+.38, s*.36, z-.10, 'cuir_tan') for s in (1, -1)]; b.soft(x1-.25, x1+.05, -W*.72, W*.72, z-.05, z+.12, 'cuir_black', .4, 8); volant(b, x1-.32, .36, z+.10)
+    b = A.b; z = float(A.top(-.2)); x0, x1 = cb[0]+.05, cb[1]-.12; [b.box(x0, x1, *sorted((s*W*.72, s*W*.80)), z-.02, z+.05, c, .02) for s in (1, -1)]; A.cab.update(z1=z+.03, pont=(x0, x1, W*.72, z+.3), x0=x0, theme='int_tan')
     # pare-brise et arceaux
     G = [[(x1+.16*(1-(y/W)**2)-.36*t, y*(1-.10*t), z+.02+.34*t) for y in np.linspace(-W*.76, W*.76, 11)] for t in np.linspace(0, 1, 5)]; b.grid(G, 'glass', True); b.tube([G[0][0], G[-1][0], G[-1][5], G[-1][-1], G[0][-1]], .02, c, 8); [b.tube([(x0+.12, s*.36-.20, z), (x0+.08, s*.36-.17, z+.42), (x0+.08, s*.36+.17, z+.42), (x0+.12, s*.36+.20, z)], .022, 'inox', 8) for s in (1, -1)]
 def rampe(b, x, z, w=.60, l=.26): b.box(x-l/2, x+l/2, -w, w, z, z+.035, 'plast', .01); [b.box(x-l/2+.01, x+l/2-.01, *sorted((s*.10, s*w)), z+.035, z+.125, 'gyro_b' if s > 0 else 'gyro_r', .025) for s in (1, -1)]; b.box(x-l/2+.01, x+l/2-.01, -.10, .10, z+.035, z+.12, 'phare', .02)
@@ -220,12 +229,16 @@ def fourgon(nom, c='c_blanc', L=2.6, W=.98, H=2.15, nez=.30, r=.34, vitres=(), p
         for x in (xw0-.62, xw0-1.02): p = A.vis(v, x, nezz-.14, .012); b.soft(p.x-.10, p.x+.10, p.y-.02, p.y+.02, p.z-.02, p.z+.02, 'plast', .6, 6)
         if bandeau: [A.patch(v, [(-L*.96, z), (xf*L+.25, z), (xf*L+.25, z+h_), (-L*.96, z+h_)], mt, .003, 40, 2) for z, h_, mt in bandeau]
         if texte: A.txt(v, *(hp or (-L*.36, H*.66)), texte, .26 if len(texte) < 10 else .19, tc)
+    amb = nom.startswith('amb'); A.cab = dict(xa=xa, xb=xw0-.795, z0=gc+.10, z1=H-.145, W=W, yc=W*.96, ceint=nezz-.03, sol=gc+.16, bord=xa-.46, x0=xw0-.82 if not vitres else -.9*L, siege=(xw0-.18, W*.42, nezz-.24), theme='int_gris', genre='std', toit=(-.93*L if vitres else xw0-.8, xw0-.02, H), arriere=False, soute=__import__('carrosse').soute_ambu if amb else None, fond=-.92*L, zar=H-.1 if not amb and not vitres else nezz)
+    if vitres: A.cab['soute'] = lambda b, K: [__import__('carrosse').siege2(b, x, s*W*.45, nezz-.24, 'int_gris', 'int_noir', False, .22, .56) for x in np.arange(-.80*L, xw0-.9, .85) for s in (1, 0, -1)]
     A.cotes(cote); A.retro(xa-.05, nezz+.06, 'plast', W); A.plaque(gc+.15); A.roue4(whe, jante, .22, W-.005, jum); extra and extra(A); return A
 def bus(nom, c, L=5.6, W=1.24, H=3.0, scol=False, texte='CENTRE-VILLE', tc='neon_o'):
     A = Auto(nom); r = .48; whe = [(.62*L, r, r), (-.52*L, r, r)]; A.corps(L, W, [(-1, H-.18), (-.99, H-.04), (-.95, H), (.94, H), (.985, H-.06), (1, H-.24)], [(-1, .42), (-.97, .30), (.97, .30), (1, .42)], c, wf=.94, wr=.95, nf=.03, nr=.03, sec='carre', whe=whe, flare=.0, crease=.006, arche=.08, dens=1.3); b = A.b; n = 7; x0, x1 = -.93*L, .80*L
     A.cotes(lambda v: [A.cadre(v, [(x0+i*(x1-x0)/n+.05, 1.28), (x0+(i+1)*(x1-x0)/n-.05, 1.28), (x0+(i+1)*(x1-x0)/n-.05, H-.42), (x0+i*(x1-x0)/n+.05, H-.42)], 'verre', 'plast', .02, n=4) for i in range(n)]); [A.cadre('d', [(x, .42), (x+1.0, .42), (x+1.0, H-.42), (x, H-.42)], 'verre', 'plast', .03, n=4, k=8) for x in (.70*L, -.10*L)]; [A.trait('d', [(x+.5, .42), (x+.5, H-.42)], .05, 'plast', .012) for x in (.70*L, -.10*L)]
     A.cadre('av', [(-W*.90, 1.12), (W*.90, 1.12), (W*.88, H-.50), (-W*.88, H-.50)], 'verre', 'plast', .03, n=12, k=6); A.cadre('av', [(-W*.72, H-.40), (W*.72, H-.40), (W*.72, H-.16), (-W*.72, H-.16)], 'void', n=10); A.txt('av', 0, H-.28, texte, .15, tc); A.deux('av', [(W*.55, .62), (W*.92, .62), (W*.92, .84), (W*.55, .84)], 'phare', bomb=.02); A.patch('av', [(-W*.95, .36), (W*.95, .36), (W*.95, .54), (-W*.95, .54)], 'plast', .03, 14, 2)
     A.cadre('ar', [(-W*.75, 1.5), (W*.75, 1.5), (W*.75, H-.5), (-W*.75, H-.5)], 'verre', n=10); A.deux('ar', [(W*.78, .62), (W*.93, .62), (W*.93, 1.3), (W*.78, 1.3)], 'feu', n=3); A.cadre('ar', [(-W*.6, .60), (W*.6, .60), (W*.6, 1.2), (-W*.6, 1.2)], 'plast', n=8); b.box(-L*.5, L*.2, -W*.6, W*.6, H-.01, H+.22, 'p_white', .06); A.retro(L*.97, 1.9, 'plast', W); A.plaque(.45)
+    A.cadre('g', [(.815*L, 1.50), (.94*L, 1.50), (.94*L, H-.46), (.815*L, H-.46)], 'verre', 'plast', .02, n=4); [A.trait('g', [(x, .50), (x, H-.36)], .010) for x in (.955*L, .800*L)]
+    A.cab = dict(xa=.955*L, xb=.800*L, z0=.50, z1=H-.36, W=W, yc=W*.96, ceint=1.42, sol=.62, bord=.90*L, x0=-.92*L, siege=(.845*L, W*.50, 1.20), theme='int_gris', genre='bus', toit=None, scol=scol, zar=1.4, dz=-.1)
     if scol: A.cotes(lambda v: ([A.trait(v, [(-L*.96, z), (L*.94, z)], .05, 'p_black', .012) for z in (.80, 1.12)], A.txt(v, -.5, H-.24, 'TRANSPORT SCOLAIRE', .20, 'p_black')))
     else: A.cotes(lambda v: A.patch(v, [(-L*.96, .56), (L*.94, .56), (L*.94, .80), (-L*.96, .80)], 'c_blanc', .003, 40, 2))
     A.roue4(whe, 'steel' if scol else 'camion', .28, W, (1,)); return A
@@ -239,6 +252,7 @@ def camion(nom, c, L=3.4, W=1.10, cab=1.75, Hc=2.55, r=.46, essieux=(-.55,), cai
     C = Auto(nom); C.b = MB('tmp'); C.corps(hc, W, [(-1, Hc-.08), (-.97, Hc), (.30, Hc), (.52, Hc-.08), (.90, nezz), (.985, nezz-.12), (1, nezz-.40)], [(-1, .52), (.95, .50), (1, .60)], c, wf=.90, wr=.97, nf=.12, nr=.04, sec='carre', whe=[(hc*2*.48-hc, r, r)], flare=.015, crease=.006, arche=.09); V = lambda *q: C.patch(*q)
     C.patch('h', [(hc*.36, -W*.84), (hc*.86, -W*.88), (hc*.86, W*.88), (hc*.36, W*.84)], 'verre', .008, 8, 10); C.cotes(lambda v: (C.cadre(v, [(-hc*.62, nezz+.06), (hc*.74, nezz+.06), (hc*.44, Hc-.24), (-hc*.62, Hc-.24)], 'verre', 'plast', .02, n=8, k=6), C.trait(v, [(-hc*.78, .62), (-hc*.78, Hc-.14)], .01), C.trait(v, [(hc*.80, .95), (hc*.80, nezz)], .01), C.trait(v, [(-hc*.70, nezz-.12), (-hc*.45, nezz-.12)], .05, 'plast', .02)))
     h1 = nezz-.40; C.cadre('av', [(-W*.55, h1-.18), (W*.55, h1-.18), (W*.58, h1+.22), (-W*.58, h1+.22)], 'plast', 'inox' if not armee else 'plast', n=12); [C.trait('av', [(-W*.54, h1-.13+i*.075), (W*.54, h1-.13+i*.075)], .022, 'inox' if not armee else c, .014) for i in range(5)]; C.deux('av', [(W*.66, h1-.14), (W*.93, h1-.14), (W*.93, h1+.08), (W*.66, h1+.08)], 'phare', bomb=.02); C.patch('av', [(-W*.96, .54), (W*.96, .54), (W*.96, .76), (-W*.96, .76)], 'plast' if not armee else c, .05, 14, 2); C.retro(hc*.78, nezz+.10, 'plast', W); C.plaque(.65, True, False)
+    A.fen = [(v_, q_, xc+hc) for v_, q_, _ in C.fen]; A.peint = c; A.cab = dict(xa=xc+hc+hc*.80, xb=xc+hc-hc*.78, z0=.64, z1=Hc-.145, W=W, yc=W*.96, ceint=nezz-.02, sol=.92, bord=xc+hc+hc*.36, x0=xc+.10, siege=(xc+hc-hc*.18, W*.52, max(1.30, nezz-.08)), theme='int_gris' if not armee else 'int_noir', genre='camion', toit=(xc+.02, xc+hc*1.32, Hc), dv=.42, zar=Hc-.12)
     b.push(xc+hc, 0, 0); n0 = [b.M @ Vector(v) for v in C.b.v]; b.pop(); i0 = len(b.v); b.v += [tuple(p) for p in n0]; b.f += [tuple(i0+i for i in f) for f in C.b.f]; b.mt += [b.mi(C.b.names[k]) for k in C.b.mt]; b.uv += C.b.uv; b.sm += C.b.sm
     [b.box(-L, xc+.3, *sorted((s*.34, s*.44)), .62, .84, cadre, .01) for s in (1, -1)]; [b.box(x-.05, x+.05, -.4, .4, .66, .80, cadre) for x in np.arange(-L+.1, xc, .9)]; b.cyl(W*.72, .66, xc-1.25, xc-.35, .24, 'inox' if not armee else c, 20, axis='x'); b.box(xc-1.0, xc-.35, -W*.92, -W*.55, .50, .85, 'plast', .02); [b.cyl(z, r, -W*.7, W*.7, .06, 'plast', 10, axis='y') if False else b.cyl(x, r, -W*.75, W*.75, .06, 'plast', 10, axis='y') for x, _, z in whe[1:]]
     b.box(-L-.06, -L+.02, -W*.95, W*.95, .56, .72, 'plast', .015); [b.box(-L-.075, -L-.06, *sorted((s*W*.66, s*W*.93)), .58, .70, 'feu', .005) for s in (1, -1)]; [b.box(x-r*1.05, x+r*1.05, *sorted((s*(W-.32), s*(W-.02))), 2*r+.03, 2*r+.05, 'plast') for x, _, _ in whe[1:] for s in (1, -1)]

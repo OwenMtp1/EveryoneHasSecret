@@ -75,3 +75,17 @@ def verse(b, noms, x0, x1, y, z, k=1., pas=.0, prof=1):
         for _ in range(rng.randint(2, 4)):
             if x+w > x1: return
             [O3(b, s, x+w/2, y+j*DIMS[s][1]*k*1.1, rng.uniform(-5, 5), z, k) for j in range(prof)]; x += w
+
+# ---------- véhicules de la gamme (modeles/vehicules.blend)
+VEH, _vh = [], {}
+def vehicule(nom):
+    if not _vh:
+        with bpy.data.libraries.load(os.path.join(HERE, '..', 'modeles', 'vehicules.blend')) as (a, b): b.objects = list(a.objects)
+        for o in b.objects:
+            if o and not o.parent: _vh[o.name] = (o.data, [(q.data, q.matrix_local.copy()) for q in b.objects if q and q.parent is o])
+    return _vh[nom]
+def pose_vehicule(nom, M, c):
+    me, r = vehicule(nom); o = bpy.data.objects.new(nom, me); c.objects.link(o); o.matrix_world = M
+    for i, (d, L) in enumerate(r): q = bpy.data.objects.new(f'{nom}_roue{i}', d); c.objects.link(q); q.parent = o; q.matrix_local = L
+    return o
+def car(b, c='car_red', kind='sedan', *a): VEH.append(({'car_red': 'muscle_dakar69', 'car_black': 'suv_luxe_baron'}.get(c, 'berline_kerion'), b.M.copy()))

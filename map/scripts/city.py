@@ -123,7 +123,7 @@ def building(name, x0, x1, y0, y1, n, sty, shops=None, fh=3.3, gh=4.1, wall=None
         b.pop(); b.cyl(.25, .1, .1, gh+n*fh, .055, 'p_gray', 8); b.pop()
     roof(b, x0, x1, y0, y1, gh+n*fh, s['w'], s['t'], tank=tank); b.pop(); return b.build()
 # ================= RUES
-b = MB('chaussee', C['01_rues']); slab(b, -1500, 1500, -1500, 1500, 0, 'asphalt'); g = 'paint_line'
+b = MB('plaine', C['01_rues']); slab(b, -1500, 1500, -1500, 1500, -.012, 'asphalt'); b.build(); b = MB('chaussee', C['01_rues']); slab(b, -82, 82, -67, 67, 0, 'asphalt'); g = 'paint_line'
 def line(x0, x1, y0, y1, mt='paint_line', z=.004): slab(b, x0, x1, y0, y1, z, mt)
 for s in (1, -1):
     [line(*sorted((s*13.5, s*75)), y, y+.12, 'paint_yel') for y in (-.2, .08)]; [line(*sorted((s*x, s*(x+3))), y-.06, y+.06) for x in range(17, 74, 6) for y in (3.4, -3.4) if False]; [line(x, x+.1, *sorted((s*16, s*60)), 'paint_yel') for x in (-.15, .05)]
@@ -318,9 +318,13 @@ for i, (x, y) in enumerate(((12.5, -15), (16.5, -20), (12, -22), (26, -15), (30,
 def tuft(b):
     for i in range(500): x, y = rng.gauss(0, .55), rng.gauss(0, .55); a = rng.uniform(0, 6.28); h = rng.uniform(.05, .13); dx, dy = .007*math.cos(a), .007*math.sin(a); b.face([(x-dx, y-dy, 0), (x+dx, y+dy, 0), (x+rng.gauss(0, .025), y+rng.gauss(0, .025), h)], 'leaf' if i % 3 else 'leaf2')
 # ================= VÉHICULES
-K = {k: mk('voiture_'+k, car, V, *a) for k, a in dict(rouge=('car_red',), bleu=('car_blue', 'suv'), blanc=('car_white',), noir=('car_black', 'suv'), gris=('car_silver',), vert=('car_green',), taxi=('car_yellow', 'sedan', False, True), police=('car_black', 'suv', True), police2=('car_black', 'sedan', True)).items()}
-for k, x, y, a in (('gris', -23, 5.9, 180), ('rouge', -35, 5.8, 180), ('noir', -53, 5.9, 180), ('vert', -17, -5.9, 0), ('blanc', -29.5, -5.8, 0), ('bleu', -47, -5.9, 0), ('police', 20, 5.8, 180), ('police2', 26.2, 5.85, 180), ('gris', 47, 5.9, 180), ('bleu', 59, 5.9, 180), ('rouge', 23.2, -5.9, 0), ('noir', 35, -5.9, 0), ('vert', 53, -5.8, 0), ('taxi', -20.5, -2.6, 0), ('blanc', 17.5, 2.4, 180), ('taxi', 37, -2.4, 0), ('noir', -40, 2.4, 180), ('gris', -2.7, 21, -90), ('rouge', -2.6, 33, -90), ('taxi', 2.6, -21, 90), ('vert', 4.3, 44, 90), ('blanc', -4.3, -42, -90)): put(K[k], V, x, y, a, z=0)
-for i, k in enumerate(('police', 'police2', 'police2', None, 'police', None, 'gris')): k and put(K[k], V, 11.45+i*2.8, 33.5, 90, z=Z+.006)
+GARAGES = []
+def garer(n, x, y, a, z=0.): pose_vehicule(n, Matrix.Translation((x, y, z)) @ Matrix.Rotation(math.radians(a), 4, 'Z'), C[V]); GARAGES.append(dict(n=n, p=[x, y, z], a=round(math.radians(a), 4)))
+for n, x, y, a in (('gt_nordwind', -23, 5.9, 180), ('compacte_orsa', -35, 5.8, 180), ('suv_altaro', -53, 5.8, 180), ('grand_tourisme_imperia', -59.5, 5.8, 180), ('retro_perla', -17, -5.9, 0), ('citadine_pica', -29.5, -5.8, 0), ('pickup_corral', -47, -5.7, 0), ('fourgon_livraison', -55.5, -5.6, 0), ('police_berline', 20, 5.8, 180), ('police_suv', 26.4, 5.8, 180), ('berline_valmont', 47, 5.9, 180), ('super_kobra', 59, 5.9, 180), ('hyper_zenith', 65.5, 5.9, 180),
+                   ('gt_aurelia', 23.2, -5.9, 0), ('monospace_nomade', 35, -5.8, 0), ('lowrider_santana', 53, -5.8, 0), ('moto_sport_fury', 41.2, -6.2, 60), ('chopper_desperado', 42.4, -6.2, 60), ('moto_classique', 43.6, -6.2, 60), ('berline_kerion_taxi', -20.5, -2.6, 0), ('coupe_mirel', 17.5, 2.4, 180), ('berline_kerion_taxi', 37, -2.4, 0), ('muscle_brutus', -40, 2.4, 180), ('bus_ville', 62, -2.6, 0), ('compacte_orsa_sport', -2.7, 21, -90), ('break_tarn', -2.6, 33, -90), ('tuning_ronin', 2.6, -21, 90), ('camion_caisse', 4.0, 46, 90), ('citadine_luma', -4.3, -47, -90), ('depanneuse', -3.9, -34, -90), ('camion_glaces', 4.0, -33, 90), ('velo_ville', 12.6, -10.4, 10), ('camion_ordures', -2.7, 48, -90)): garer(n, x, y, a)
+for n, i in (('police_intercepteur', 0), ('police_berline', 1), ('police_municipale', 2), ('police_banalisee', 4), ('police_moto', 6), ('police_blinde_intervention', 7)): garer(n, 11.45+i*2.8, 33.5 if i != 7 else 41, 90, Z+.006)
+garer('police_fourgon', 20, 50, 0, Z+.006); garer('police_rurale_pickup', 28, 50, 0, Z+.006)
+for n, M_ in VEH: pose_vehicule(n, M_, C[V])
 # ================= ARRIÈRE-PLAN
 b = MB('ville_lointaine', C['09_arriere_plan']); r2 = random.Random(5)
 XS = [9+44*k for k in range(7)]; YS = [11]+[73+42*k for k in range(6)]
@@ -333,7 +337,7 @@ for X in XS+[-x-34.5 for x in XS]:
 b.build()
 pose_tout(C['11_objets']); [bpy.data.meshes.remove(m) for m in list(bpy.data.meshes) if m.users == 0]; bpy.data.orphans_purge(do_recursive=True)
 for p, w, s1, s2, col, a in LAMPES: light(*p, w, s1, s2, col); o = C['10_lumieres'].objects[-1]; o.rotation_euler[2] = math.radians(a); o.visible_glossy = max(s1, s2) < 1.5
-bpy.context.scene['vues'] = json.dumps(VUES); bpy.context.scene['cibles'] = json.dumps(CIBLES)
+bpy.context.scene['garages'] = json.dumps(GARAGES); bpy.context.scene['vues'] = json.dumps(VUES); bpy.context.scene['cibles'] = json.dumps(CIBLES)
 tris = sum(sum(len(p.vertices)-2 for p in o.data.polygons) for o in bpy.data.objects if o.type == 'MESH'); uniq = sum(sum(len(p.vertices)-2 for p in me.polygons) for me in bpy.data.meshes); print('objets', len(bpy.data.objects), 'triangles affichés', tris, 'uniques', uniq)
 out = os.path.abspath(os.path.join(HERE, '..', 'export')); os.makedirs(out, exist_ok=True); bpy.context.preferences.filepaths.save_version = 0
 bpy.ops.wm.save_as_mainfile(filepath=os.path.join(out, 'quartier_01.blend'), compress=True); bpy.ops.file.make_paths_relative(); bpy.ops.wm.save_mainfile(compress=True)

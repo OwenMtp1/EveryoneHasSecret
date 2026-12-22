@@ -1,4 +1,4 @@
-"""La gamme : 64 véhicules originaux, 7 familles. python3 gamme.py [filtre] -> modeles/vehicules.blend + export/vehicules.glb"""
+"""La gamme : 75 véhicules originaux, 7 familles. python3 gamme.py [filtre] -> modeles/vehicules.blend + export/vehicules.glb"""
 import sys, json
 from vehicules import *
 v, f, k = voiture, fourgon, camion
@@ -10,6 +10,7 @@ def arme_toit(A): b = A.b; b.cyl(-.5, 0, 1.92, 2.05, .35, 'mat_sable', 20); b.bo
 def fret(A): b = A.b; [b.push(-1.55+i*.55, (-1)**i*.25, 1.31, 8*i) and (b.box(-.22, .22, -.25, .25, 0, .40, 'carton', .01), b.pop()) for i in range(3)]
 def caisses_mil(b, L, W, xc): [b.box(x-.5, x+.5, y-.45, y+.45, 1.0, 1.7, 'mat_armee_f', .03) for x in np.arange(-L+.7, xc-.6, 1.15) for y in (-.52, .52)]
 def outils(A): b = A.b; b.box(-2.3, -.75, -.72, .72, 1.30, 1.62, 'inox', .02); [b.tube([(-2.3, y, 2.0), (.6, y, 2.0)], .022, 'p_black', 7) for y in (-.7, .7)]; [b.tube([(x, y, 1.3), (x, y, 2.0)], .022, 'p_black', 7) for x in (-2.25, -.75) for y in (-.7, .7)]
+ASSISE = dict(moto=(-.30, 0, .97), chopper=(-.34, 0, .84), police_moto=(-.30, 0, .97), velo=(-.22, 0, 1.0), quad=(-.25, 0, .92), armee_jeep=(-.33, .32, 1.08), chariot=(-.40, 0, 1.08), armee=(.3, .4, 1.5), blinde=(.3, .4, 1.5), police_blinde=(.9, .5, 1.3))
 GAMME = {
  'basiques': [('citadine_luma', lambda n: v(n, 'compacte', 'c_turquoise', 1.88, .83, .30, 'steel', .185, cal='fine', portes=2)), ('citadine_pica', lambda n: v(n, 'compacte', 'c_jaune', 1.95, .85, .31, 'std', .19, cal='basse', phare='oeil', feu='vertical')), ('compacte_orsa', lambda n: v(n, 'compacte', 'c_gris', 2.12, .89, .32, 'std', cal='fine')), ('compacte_orsa_sport', lambda n: v(n, 'compacte', 'c_blanc', 2.12, .91, .34, 'dix', .225, cal='basse', phare='fente', feu='barre', aileron=1, bandes='double', H=1.46, gc=.14)), ('berline_kerion', lambda n: v(n, 'berline', 'c_argent', 2.32, .91)), ('berline_kerion_taxi', lambda n: v(n, 'berline', 'c_jaune', 2.32, .91, jante='steel', taxi=True)), ('berline_valmont', lambda n: v(n, 'berline', 'c_noir', 2.52, .94, .36, 'turbine', .235, phare='fente', feu='barre', H=1.47)), ('berline_ancienne_dorée'.replace('é', 'e'), lambda n: v(n, 'retro', 'c_beige', 2.50, .93, .33, 'steel', phare='rect', cal='croco', feu='rect')), ('lowrider_santana', lambda n: v(n, 'retro', 'c_violet', 2.70, .97, .30, 'turbine', .18, phare='double', cal='croco', feu='rond', gc=.10, dz=-.08, portes=2, toit='c_blanc')), ('break_tarn', lambda n: v(n, 'break_', 'c_vert', 2.38, .91, barres=True, feu='vertical')), ('coupe_mirel', lambda n: v(n, 'coupe', 'c_bordeaux', 2.20, .90, .33, 'dix', portes=2, cal='fine')), ('monospace_nomade', lambda n: v(n, 'mono', 'c_bronze', 2.35, .92, .33, 'std', cal='fine', feu='vertical')), ('retro_perla', lambda n: v(n, 'retro', 'c_creme', 2.15, .86, .32, 'steel', .175, phare='rond', cal='fine', feu='rond', portes=2, toit='c_cyan'))],
  'suv_4x4': [('suv_altaro', lambda n: v(n, 'suv', 'c_blanc', 2.35, .95, .37, 'std', .235, plast=True, barres=True, feu='vertical', gc=.21)), ('suv_luxe_baron', lambda n: v(n, 'suv', 'c_noir', 2.55, 1.0, .41, 'turbine', .27, cal='barres', phare='rect', feu='barre', barres=True, gc=.22, H=1.86)), ('crossover_lynx', lambda n: v(n, 'suv', 'c_orange', 2.12, .90, .35, 'sport', cal='fine', phare='fente', plast=True, dz=-.10, H=1.70, gc=.19)), ('toutterrain_rok', lambda n: v(n, 'tt', 'c_beige', 2.20, .93, .41, 'tout', .26, phare='rond', cal='barres', feu='vertical', plast=True, pare=True, barres=True, gc=.27, portes=2)), ('pickup_corral', lambda n: v(n, 'pickup', 'c_rouge', 2.75, .98, .40, 'std', .26, phare='rect', cal='croco', feu='vertical', gc=.25, portes=2)), ('pickup_corral_xl', lambda n: v(n, 'pickup', 'c_nuit', 2.90, 1.0, .46, 'tout', .31, phare='rect', cal='barres', feu='vertical', gc=.32, dz=.14, plast=True, pare=True, portes=2, extra=fret))],
@@ -19,18 +20,20 @@ GAMME = {
  'armee': [('armee_jeep', lambda n: jeep(n)), ('armee_jeep_armee', lambda n: jeep(n, 'mat_sable', True)), ('armee_4x4_blinde', lambda n: v(n, 'tt', 'mat_sable', 2.35, 1.08, .47, 'armee', .32, phare='rect', cal='barres', feu='vertical', plast=False, gc=.40, dz=.06, H=1.90, extra=arme_toit)), ('armee_camion_bache', lambda n: k(n, 'mat_armee', 3.7, W=1.2, essieux=(-.36, -.70), r=.55, caisse=bache, armee=True)), ('armee_camion_plateau', lambda n: k(n, 'mat_sable', 3.6, W=1.2, essieux=(-.38, -.72), r=.55, caisse=plateau(True, 'mat_sable', caisses_mil), armee=True)), ('armee_citerne', lambda n: k(n, 'mat_armee', 3.9, W=1.2, essieux=(-.38, -.68), r=.55, caisse=citerne('mat_armee', 'INFLAMMABLE', 'p_yellow'), armee=True)), ('armee_blinde_8x8', lambda n: blinde(n)), ('armee_blinde_6x6', lambda n: blinde(n, 'mat_sable', 3, True, 1.30, 3.0)), ('armee_char', lambda n: char(n))],
  'deux_roues': [('moto_sport_fury', lambda n: moto(n, 'c_rouge', 'sport')), ('moto_sport_shadow', lambda n: moto(n, 'c_noir', 'sport')), ('chopper_desperado', lambda n: moto(n, 'c_bordeaux', 'chopper')), ('moto_classique', lambda n: moto(n, 'c_vert', 'classique')), ('moto_cross', lambda n: moto(n, 'c_jaune', 'cross')), ('velo_ville', lambda n: velo(n)), ('quad_dune', lambda n: quad(n))]}
 if __name__ == '__main__':
-    bpy.ops.wm.read_factory_settings(use_empty=True); fl = sys.argv[1] if len(sys.argv) > 1 else ''; y, info = 0, {}
+    bpy.ops.wm.read_factory_settings(use_empty=True); fl = next((a for a in sys.argv[1:] if not a.startswith('--')), ''); y, info = 0, {}
     for fam, L in GAMME.items():
-        c = coll(fam); x = 0; hm = 0
+        c = coll(fam); N = dict(armee=5, deux_roues=7, utilitaires=6, suv_4x4=3, police=5).get(fam, 5); pas = dict(deux_roues=1.7, utilitaires=6.2, armee=6.2).get(fam, 4.3); prof = dict(deux_roues=3, utilitaires=11, armee=9).get(fam, 6.2)
         for i, (n, fn) in enumerate(L):
             if fl and fl not in n and fl != fam: continue
-            rng.seed(n); A = fn(n); o = A.finir(c); P = [v_.co for v_ in o.data.vertices]; lo = [min(p[q] for p in P) for q in range(3)]; hi = [max(p[q] for p in P) for q in range(3)]; w = hi[1]-lo[1]
-            if i and i % 7 == 0: x = 0; y -= 10
-            o.location = (x*3.6, y, 0); o.rotation_euler[2] = math.radians(-90); x += 1; info[n] = dict(famille=fam, longueur=round(hi[0]-lo[0], 2), largeur=round(w, 2), hauteur=round(hi[2], 2), triangles=sum(len(p.vertices)-2 for q in A.objs for p in q.data.polygons), roues=len(A.roues))
-        y -= 12
+            rng.seed(n); A = fn(n)
+            for k_, a_ in ASSISE.items():
+                if n.startswith(k_) and not A.cab: A.assise = a_
+            o = A.finir(c); P = [v_.co for v_ in o.data.vertices]; lo = [min(p[q] for p in P) for q in range(3)]; hi = [max(p[q] for p in P) for q in range(3)]
+            o.location = ((i % N)*pas+(i//N % 2)*pas*.5, y-(i//N)*prof, 0); o.rotation_euler[2] = math.radians(-58); info[n] = dict(famille=fam, longueur=round(hi[0]-lo[0], 2), largeur=round(hi[1]-lo[1], 2), hauteur=round(hi[2], 2), triangles=sum(len(p.vertices)-2 for q in A.objs for p in q.data.polygons), roues=len(A.roues))
+        y -= 60
     print(len(info), 'vehicules', sum(i['triangles'] for i in info.values()))
     if not fl:
         out = os.path.abspath(os.path.join(HERE, '..', 'modeles')); json.dump(info, open(out+'/vehicules.json', 'w'), indent=1, ensure_ascii=False)
         bpy.context.preferences.filepaths.save_version = 0; bpy.ops.wm.save_as_mainfile(filepath=out+'/vehicules.blend', compress=True); bpy.ops.file.make_paths_relative(); bpy.ops.wm.save_mainfile(compress=True)
-        '--glb' in sys.argv
+        if '--glb' in sys.argv: bpy.ops.export_scene.gltf(filepath=os.path.join(HERE, '..', 'export', 'vehicules.glb'), export_format='GLB', export_image_format='JPEG', export_jpeg_quality=82, export_animations=False)
     else: bpy.ops.wm.save_as_mainfile(filepath='/tmp/veh.blend')

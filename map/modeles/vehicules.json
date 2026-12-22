@@ -2,321 +2,321 @@
  "citadine_luma": {
   "famille": "basiques",
   "longueur": 3.81,
-  "largeur": 1.91,
+  "largeur": 1.82,
   "hauteur": 1.5,
-  "triangles": 35072,
+  "triangles": 50279,
   "roues": 4
  },
  "citadine_pica": {
   "famille": "basiques",
   "longueur": 3.95,
-  "largeur": 1.95,
+  "largeur": 1.85,
   "hauteur": 1.5,
-  "triangles": 32838,
+  "triangles": 47488,
   "roues": 4
  },
  "compacte_orsa": {
   "famille": "basiques",
   "longueur": 4.29,
-  "largeur": 2.02,
+  "largeur": 1.93,
   "hauteur": 1.5,
-  "triangles": 32584,
+  "triangles": 47020,
   "roues": 4
  },
  "compacte_orsa_sport": {
   "famille": "basiques",
   "longueur": 4.3,
-  "largeur": 2.06,
+  "largeur": 1.97,
   "hauteur": 1.47,
-  "triangles": 32158,
+  "triangles": 46726,
   "roues": 4
  },
  "berline_kerion": {
   "famille": "basiques",
   "longueur": 4.69,
-  "largeur": 2.06,
+  "largeur": 1.97,
   "hauteur": 1.46,
-  "triangles": 32458,
+  "triangles": 47878,
   "roues": 4
  },
  "berline_kerion_taxi": {
   "famille": "basiques",
   "longueur": 4.69,
-  "largeur": 2.06,
+  "largeur": 1.97,
   "hauteur": 1.6,
-  "triangles": 35286,
+  "triangles": 50376,
   "roues": 4
  },
  "berline_valmont": {
   "famille": "basiques",
   "longueur": 5.09,
-  "largeur": 2.11,
+  "largeur": 2.02,
   "hauteur": 1.48,
-  "triangles": 33368,
+  "triangles": 47754,
   "roues": 4
  },
  "berline_ancienne_doree": {
   "famille": "basiques",
   "longueur": 5.05,
-  "largeur": 2.09,
+  "largeur": 2.01,
   "hauteur": 1.45,
-  "triangles": 35886,
+  "triangles": 50796,
   "roues": 4
  },
  "lowrider_santana": {
   "famille": "basiques",
   "longueur": 5.45,
-  "largeur": 2.17,
+  "largeur": 2.08,
   "hauteur": 1.37,
-  "triangles": 33248,
+  "triangles": 43853,
   "roues": 4
  },
  "break_tarn": {
   "famille": "basiques",
   "longueur": 4.82,
-  "largeur": 2.06,
+  "largeur": 1.97,
   "hauteur": 1.54,
-  "triangles": 32506,
+  "triangles": 46573,
   "roues": 4
  },
  "coupe_mirel": {
   "famille": "basiques",
   "longueur": 4.45,
-  "largeur": 2.04,
+  "largeur": 1.97,
   "hauteur": 1.35,
-  "triangles": 31546,
+  "triangles": 43937,
   "roues": 4
  },
  "monospace_nomade": {
   "famille": "basiques",
   "longueur": 4.76,
-  "largeur": 2.08,
+  "largeur": 1.99,
   "hauteur": 1.73,
-  "triangles": 32264,
+  "triangles": 47586,
   "roues": 4
  },
  "retro_perla": {
   "famille": "basiques",
   "longueur": 4.38,
-  "largeur": 1.97,
+  "largeur": 1.87,
   "hauteur": 1.45,
-  "triangles": 34668,
+  "triangles": 46702,
   "roues": 4
  },
  "suv_altaro": {
   "famille": "suv_4x4",
   "longueur": 4.75,
-  "largeur": 2.13,
+  "largeur": 2.04,
   "hauteur": 1.82,
-  "triangles": 32324,
+  "triangles": 48050,
   "roues": 4
  },
  "suv_luxe_baron": {
   "famille": "suv_4x4",
   "longueur": 5.15,
-  "largeur": 2.22,
+  "largeur": 2.14,
   "hauteur": 1.92,
-  "triangles": 33006,
+  "triangles": 48414,
   "roues": 4
  },
  "crossover_lynx": {
   "famille": "suv_4x4",
   "longueur": 4.29,
-  "largeur": 2.04,
+  "largeur": 1.95,
   "hauteur": 1.61,
-  "triangles": 32810,
+  "triangles": 47160,
   "roues": 4
  },
  "toutterrain_rok": {
   "famille": "suv_4x4",
   "longueur": 4.58,
-  "largeur": 2.09,
+  "largeur": 2.01,
   "hauteur": 1.96,
-  "triangles": 38628,
+  "triangles": 49064,
   "roues": 4
  },
  "pickup_corral": {
   "famille": "suv_4x4",
   "longueur": 5.55,
-  "largeur": 2.18,
+  "largeur": 2.1,
   "hauteur": 1.83,
-  "triangles": 32656,
+  "triangles": 44852,
   "roues": 4
  },
  "pickup_corral_xl": {
   "famille": "suv_4x4",
   "longueur": 5.98,
-  "largeur": 2.22,
+  "largeur": 2.14,
   "hauteur": 1.97,
-  "triangles": 39354,
+  "triangles": 51272,
   "roues": 4
  },
  "gt_aurelia": {
   "famille": "sport",
   "longueur": 4.61,
-  "largeur": 2.13,
+  "largeur": 2.07,
   "hauteur": 1.27,
-  "triangles": 33420,
+  "triangles": 44376,
   "roues": 4
  },
  "gt_nordwind": {
   "famille": "sport",
   "longueur": 4.73,
-  "largeur": 2.15,
+  "largeur": 2.08,
   "hauteur": 1.27,
-  "triangles": 32598,
+  "triangles": 43966,
   "roues": 4
  },
  "super_vespera": {
   "famille": "sport",
   "longueur": 4.62,
-  "largeur": 2.22,
+  "largeur": 2.16,
   "hauteur": 1.27,
-  "triangles": 32642,
+  "triangles": 45560,
   "roues": 4
  },
  "super_kobra": {
   "famille": "sport",
   "longueur": 4.53,
-  "largeur": 2.2,
+  "largeur": 2.14,
   "hauteur": 1.15,
-  "triangles": 34162,
+  "triangles": 45214,
   "roues": 4
  },
  "hyper_zenith": {
   "famille": "sport",
   "longueur": 4.77,
-  "largeur": 2.26,
+  "largeur": 2.2,
   "hauteur": 1.27,
-  "triangles": 33298,
+  "triangles": 45488,
   "roues": 4
  },
  "muscle_brutus": {
   "famille": "sport",
   "longueur": 4.96,
-  "largeur": 2.17,
+  "largeur": 2.11,
   "hauteur": 1.37,
-  "triangles": 34072,
+  "triangles": 45238,
   "roues": 4
  },
  "muscle_dakar69": {
   "famille": "sport",
   "longueur": 4.9,
-  "largeur": 2.13,
+  "largeur": 2.07,
   "hauteur": 1.37,
-  "triangles": 35858,
+  "triangles": 47188,
   "roues": 4
  },
  "muscle_moderne_titan": {
   "famille": "sport",
   "longueur": 4.86,
-  "largeur": 2.17,
+  "largeur": 2.11,
   "hauteur": 1.37,
-  "triangles": 33304,
+  "triangles": 44579,
   "roues": 4
  },
  "roadster_brise": {
   "famille": "sport",
   "longueur": 4.09,
   "largeur": 1.99,
-  "hauteur": 1.62,
-  "triangles": 32788,
+  "hauteur": 1.32,
+  "triangles": 41592,
   "roues": 4
  },
  "roadster_riviera": {
   "famille": "sport",
   "longueur": 4.55,
   "largeur": 2.09,
-  "hauteur": 1.62,
-  "triangles": 31456,
+  "hauteur": 1.31,
+  "triangles": 41287,
   "roues": 4
  },
  "tuning_ronin": {
   "famille": "sport",
   "longueur": 4.47,
-  "largeur": 2.08,
+  "largeur": 2.04,
   "hauteur": 1.35,
-  "triangles": 33736,
+  "triangles": 44499,
   "roues": 4
  },
  "rallye_borealis": {
   "famille": "sport",
   "longueur": 4.47,
-  "largeur": 2.06,
+  "largeur": 1.97,
   "hauteur": 1.46,
-  "triangles": 33558,
+  "triangles": 47516,
   "roues": 4
  },
  "drift_kaze": {
   "famille": "sport",
   "longueur": 4.54,
-  "largeur": 2.06,
+  "largeur": 2.01,
   "hauteur": 1.35,
-  "triangles": 31930,
+  "triangles": 43849,
   "roues": 4
  },
  "grand_tourisme_imperia": {
   "famille": "sport",
   "longueur": 5.15,
-  "largeur": 2.18,
+  "largeur": 2.12,
   "hauteur": 1.38,
-  "triangles": 33274,
+  "triangles": 44115,
   "roues": 4
  },
  "fourgon_atlas": {
   "famille": "utilitaires",
   "longueur": 5.25,
-  "largeur": 2.38,
+  "largeur": 2.37,
   "hauteur": 2.16,
-  "triangles": 32146,
+  "triangles": 43395,
   "roues": 4
  },
  "fourgon_livraison": {
   "famille": "utilitaires",
   "longueur": 5.75,
-  "largeur": 2.38,
+  "largeur": 2.37,
   "hauteur": 2.46,
-  "triangles": 37186,
+  "triangles": 48168,
   "roues": 4
  },
  "fourgonnette_artisan": {
   "famille": "utilitaires",
   "longueur": 4.45,
-  "largeur": 2.22,
+  "largeur": 2.21,
   "hauteur": 1.89,
-  "triangles": 34404,
+  "triangles": 45704,
   "roues": 4
  },
  "minibus_navette": {
   "famille": "utilitaires",
   "longueur": 5.45,
-  "largeur": 2.38,
+  "largeur": 2.37,
   "hauteur": 2.21,
-  "triangles": 32880,
+  "triangles": 70580,
   "roues": 4
  },
  "ambulance": {
   "famille": "utilitaires",
   "longueur": 5.75,
-  "largeur": 2.38,
+  "largeur": 2.37,
   "hauteur": 2.44,
-  "triangles": 33222,
+  "triangles": 44876,
   "roues": 4
  },
  "camion_glaces": {
   "famille": "utilitaires",
   "longueur": 5.05,
-  "largeur": 2.51,
+  "largeur": 2.5,
   "hauteur": 3.14,
-  "triangles": 35766,
+  "triangles": 46726,
   "roues": 4
  },
  "fourgon_echelle": {
   "famille": "utilitaires",
   "longueur": 5.25,
-  "largeur": 2.38,
+  "largeur": 2.37,
   "hauteur": 2.28,
-  "triangles": 33180,
+  "triangles": 44429,
   "roues": 4
  },
  "camion_caisse": {
@@ -324,7 +324,7 @@
   "longueur": 6.93,
   "largeur": 2.62,
   "hauteur": 3.31,
-  "triangles": 44720,
+  "triangles": 55814,
   "roues": 6
  },
  "camion_plateau": {
@@ -332,7 +332,7 @@
   "longueur": 6.73,
   "largeur": 2.62,
   "hauteur": 2.56,
-  "triangles": 42600,
+  "triangles": 53694,
   "roues": 6
  },
  "camion_benne": {
@@ -340,7 +340,7 @@
   "longueur": 7.13,
   "largeur": 2.62,
   "hauteur": 2.56,
-  "triangles": 59780,
+  "triangles": 70881,
   "roues": 10
  },
  "camion_ordures": {
@@ -348,7 +348,7 @@
   "longueur": 8.35,
   "largeur": 2.62,
   "hauteur": 3.12,
-  "triangles": 59038,
+  "triangles": 70171,
   "roues": 10
  },
  "camion_citerne": {
@@ -356,7 +356,7 @@
   "longueur": 8.33,
   "largeur": 2.62,
   "hauteur": 2.62,
-  "triangles": 61296,
+  "triangles": 72429,
   "roues": 10
  },
  "depanneuse": {
@@ -364,7 +364,7 @@
   "longueur": 7.0,
   "largeur": 2.62,
   "hauteur": 2.68,
-  "triangles": 42352,
+  "triangles": 53446,
   "roues": 6
  },
  "camion_pompiers": {
@@ -372,7 +372,7 @@
   "longueur": 8.35,
   "largeur": 2.78,
   "hauteur": 3.06,
-  "triangles": 45076,
+  "triangles": 56125,
   "roues": 6
  },
  "bus_ville": {
@@ -380,7 +380,7 @@
   "longueur": 11.25,
   "largeur": 2.9,
   "hauteur": 3.22,
-  "triangles": 50616,
+  "triangles": 137604,
   "roues": 6
  },
  "bus_scolaire": {
@@ -388,7 +388,7 @@
   "longueur": 10.45,
   "largeur": 2.9,
   "hauteur": 3.22,
-  "triangles": 47184,
+  "triangles": 134030,
   "roues": 6
  },
  "chariot_elevateur": {
@@ -402,57 +402,57 @@
  "police_berline": {
   "famille": "police",
   "longueur": 4.94,
-  "largeur": 2.09,
+  "largeur": 2.01,
   "hauteur": 1.9,
-  "triangles": 41298,
+  "triangles": 56652,
   "roues": 4
  },
  "police_suv": {
   "famille": "police",
   "longueur": 4.98,
-  "largeur": 2.15,
+  "largeur": 2.06,
   "hauteur": 2.21,
-  "triangles": 41244,
+  "triangles": 56874,
   "roues": 4
  },
  "police_intercepteur": {
   "famille": "police",
   "longueur": 4.89,
-  "largeur": 2.17,
+  "largeur": 2.11,
   "hauteur": 1.81,
-  "triangles": 38588,
+  "triangles": 50100,
   "roues": 4
  },
  "police_municipale": {
   "famille": "police",
   "longueur": 4.15,
-  "largeur": 1.99,
+  "largeur": 1.89,
   "hauteur": 1.95,
-  "triangles": 37504,
+  "triangles": 52900,
   "roues": 4
  },
  "police_rurale_pickup": {
   "famille": "police",
   "longueur": 5.78,
-  "largeur": 2.18,
+  "largeur": 2.1,
   "hauteur": 2.27,
-  "triangles": 42894,
+  "triangles": 55112,
   "roues": 4
  },
  "police_banalisee": {
   "famille": "police",
   "longueur": 4.81,
-  "largeur": 2.09,
+  "largeur": 2.01,
   "hauteur": 1.46,
-  "triangles": 35268,
+  "triangles": 50060,
   "roues": 4
  },
  "police_fourgon": {
   "famille": "police",
   "longueur": 5.75,
-  "largeur": 2.38,
+  "largeur": 2.37,
   "hauteur": 2.53,
-  "triangles": 34888,
+  "triangles": 72068,
   "roues": 4
  },
  "police_blinde_intervention": {
@@ -490,9 +490,9 @@
  "armee_4x4_blinde": {
   "famille": "armee",
   "longueur": 4.76,
-  "largeur": 2.36,
+  "largeur": 2.3,
   "hauteur": 2.35,
-  "triangles": 40884,
+  "triangles": 56424,
   "roues": 4
  },
  "armee_camion_bache": {
@@ -500,7 +500,7 @@
   "longueur": 7.53,
   "largeur": 2.82,
   "hauteur": 2.9,
-  "triangles": 44750,
+  "triangles": 55939,
   "roues": 6
  },
  "armee_camion_plateau": {
@@ -508,7 +508,7 @@
   "longueur": 7.33,
   "largeur": 2.82,
   "hauteur": 2.56,
-  "triangles": 43512,
+  "triangles": 54701,
   "roues": 6
  },
  "armee_citerne": {
@@ -516,7 +516,7 @@
   "longueur": 7.93,
   "largeur": 2.82,
   "hauteur": 2.62,
-  "triangles": 44552,
+  "triangles": 55741,
   "roues": 6
  },
  "armee_blinde_8x8": {

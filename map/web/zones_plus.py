@@ -1,0 +1,5 @@
+"""Repères de carte, trajets de piétons et de voitures par zone (coordonnées Blender)."""
+P = lambda t, nom, *p: dict(t=t, nom=nom, p=p)
+PLUS = dict(q1=dict(quartier=dict(nom='Centre-ville', p=[0, 40]), blips=[
+    P('police', 'Commissariat central', 22, 13.5, .15), P('commerce', 'Supérette', -20.6, -17.4, .15), P('logement', 'Appartement', -13.5, 15.6, 4.15), P('commerce', 'Barbier', -24, 15, .15), P('lieu', 'Banque', 66.7, 14.6, .15), P('resto', 'Café', -31.6, 16.5, .15), P('logement', 'Hôtel', -47, 17.8, .15), P('commerce', 'Laverie', -13.4, 53, .15), P('commerce', 'Tatoueur', -13.6, 36.2, .15), P('loisir', 'Salle de boxe', -55.5, -17, .15), P('garage', 'Garage', -12, -35.8, .15), P('resto', 'Bar', 40, -17, .15), P('commerce', 'Disquaire', 50.1, -15.4, .15)],
+    routes=[dict(t='pied', l=[[-8, 8.6], [-74, 8.6], [-74, 9.2], [-8, 9.2]]), dict(t='pied', l=[[8, -8.7], [74, -8.7], [74, -9.3], [8, -9.3]]), dict(t='pied', l=[[-8, -8.8], [-74, -8.8], [-74, -9.4], [-8, -9.4]]), dict(t='pied', l=[[8, 8.8], [74, 8.8], [74, 9.3], [8, 9.3]]), dict(t='pied', l=[[-7.0, 12], [-7.0, 58], [-7.4, 58], [-7.4, 12]])]))
