@@ -1,5 +1,5 @@
 """Les lieux visitables. Repère d'une pièce : x = vers la droite en entrant, y = profondeur, porte en (L/2, 0)."""
-from props2 import *
+from deco import *
 CIBLES, VUES, LAMPES = {}, {}, []
 # lumière d'ambiance en W/m² selon le mur (évite les noirs bouchés)
 FOND = dict(w_bar=.9, w_barber=1.3, w_tattoo=1.5, w_garage=1.3, w_boxe=1.7, w_hotel=1.9, w_diner=.6, w_disc=.6, w_laundry=.4, acier=3.)
@@ -29,7 +29,6 @@ def porte(b, txt=None, c='wood', w=.9): b.box(-w/2-.07, w/2+.07, -.05, 0, 0, 2.1
 def comptoir(b, w, d=.6, h=1.05, face='wood', top='wood', pan=True, foot=True):
     b.box(-w/2, w/2, -d/2+.06, d/2, 0, h-.05, face, .008); b.box(-w/2-.04, w/2+.04, -d/2-.06, d/2+.02, h-.05, h, top, .014); n = max(2, round(w/.7)); pan and [b.box(-w/2+(i+.09)*w/n, -w/2+(i+.91)*w/n, -d/2+.045, -d/2+.06, .16, h-.16, face, .008) for i in range(n)]; b.box(-w/2, w/2, -d/2+.03, -d/2+.06, 0, .1, 'p_black')
     if foot: b.tube([(-w/2+.05, -d/2-.10, .2), (w/2-.05, -d/2-.10, .2)], .02, 'laiton', 8); [b.tube([(x, -d/2+.05, .2), (x, -d/2-.10, .2)], .012, 'laiton', 6) for x in np.linspace(-w/2+.2, w/2-.2, max(2, int(w/1.4)))]
-def tablo(b, w, h, z, cell, frame='wood', mt='affiches'): poster(b, w, h, z, cell, frame, 0, mt)
 def table_ronde(b, h=.75, r=.38, t='wood'): b.cyl(0, 0, h-.03, h, r, t, 28); b.cyl(0, 0, .03, h-.03, .035, 'p_black', 12); lathe(b, [(.24, 0), (.24, .015), (.06, .05)], 'p_black', 22)
 # =============================================================== CAFÉ MIRADOR (diner)
 def cafe(b, L):
@@ -126,7 +125,7 @@ def laverie(b, L):
     P(b, 3.1, 7.9, 20, panier, 'p_blue'); P(b, 3.0, 3.3, 0, panier, 'p_yellow'); P(b, 6., 6.2, 0, panier, 'p_red'); P(b, 6.7, .9, 0, poubelle); P(b, 2.6, D, 0, porte, 'PRIVÉ', 'p_blue'); P(b, 4.7, D, 0, tablo, .9, .9, 1.8, 11, 'wood'); P(b, 2.6, D, 0, sortie); P(b, 6., D, 0, horloge, 2.4, .2); P(b, 1.2, D-.35, 0, plant, 1.)
     tuyau(b, [(x0+.15, .6, 2.75), (x0+.15, D-.2, 2.75)]); tuyau(b, [(x0+.27, .6, 2.85), (x0+.27, D-.2, 2.85)], .02, 'acier'); gaine(b, [(4.4, D-.05, H-.35), (4.4, 1.2, H-.35)], .19)
     for i, (x, y) in enumerate(((2.3, 2.4), (2.3, 5.), (2.3, 7.6), (6.1, 2.4), (6.1, 5.), (6.1, 7.6))): b.box(x-.09, x+.09, y-.65, y+.65, H-.09, H-.02, 'p_white', .01); b.box(x-.06, x+.06, y-.62, y+.62, H-.10, H-.085, 'lamp_c' if i != 4 else 'papier'); i != 4 and rl(b, x, y, H-.13, 26, .15, FR, 1.2)
-    b.flat(2.4, 5.2, 1.7, 1.2, .012, 'd_flaque'); P(b, 2.3, 5.9, 25, lambda b: (b.box(-.15, .15, -.02, 0, 0, .62, 'p_yellow', .005), b.push(M=Matrix.Rotation(-.45, 4, 'X') @ Matrix.Translation((0, .28, .0))), b.box(-.15, .15, 0, .02, 0, .62, 'p_yellow', .005), b.pop(), b.text('GLISSANT', 0, .4, -.024, .055, 'p_black', .003)))
+    b.flat(2.4, 5.2, 1.7, 1.2, .012, 'd_flaque')
     cible(b, 'laverie', 2.4, 4.4); vue(b, '26_laverie', (x1-.6, 1.55, 1.75), (1.9, 6.3, 1.0), 19, .55)
 # =============================================================== GARAGE
 def garage(b, L):
@@ -167,7 +166,7 @@ def banque(b, L):
     for i, x in enumerate((3.4, 4.9, 6.4)): [P(b, x, y, 0, potelet) for y in (4.6, 6.0)]; cordon(b, (x, 4.6), (x, 6.0))
     P(b, x0+.6, 3.4, 90, chesterfield, 1.9, 'cuir_black'); P(b, x1-.55, 3.2, -90, atm); P(b, x1-.55, 4.0, -90, atm); P(b, x1-.7, 5.6, 0, plant, 1.6); P(b, x0+.6, 1.3, 0, plant, 1.6); P(b, x0+.6, 5.4, 0, plant, 1.5); b.push(5.2, 3.); b.box(-.7, .7, -.25, .25, 1.02, 1.07, 'marbre_n', .01); b.box(-.1, .1, -.1, .1, 0, 1.02, 'laiton', .01); papiers(b, -.3, 0, 1.07, 3); b.cyl(.4, 0, 1.07, 1.17, .04, 'laiton', 12); b.pop()
     P(b, x0, 3.4, 90, tablo, 1.2, 1.2, 2.1, 13, 'laiton'); P(b, x1, 1.9, -90, tablo, .9, .9, 1.9, 8, 'laiton'); [P(b, x, 4., 0, lustre, H, 2.65) for x in (3.4, 7.)]; [rl(b, x, 4., 2.5, 60, .8) for x in (3.4, 7.)]; rl(b, 4.5, 8.7, H-.05, 55, 6, NE, .4); [b.box(1.+i*1.8, 2.+i*1.8, 8.6, 8.8, H-.03, H, 'lampe_ch') for i in range(5)]; [P(b, x, D, 0, camera, 3.) for x in (1.2, 8.)]; P(b, x1, 8.9, -90, casiers, 3, 'p_gray')
-    cible(b, 'banque : hall', 4.2, 3.6); cible(b, 'banque : coffre', cx, V0+1.6, 0); vue(b, '29_banque', (8.6, .8, 1.75), (3.6, 9.5, 1.45), 18, .5); vue(b, '30_banque_coffre', (6.6, 8.35, 1.7), (3.6, 13.5, 1.15), 18, .55); vue(b, '31_coffre', (cx-.7, V0+.5, 1.7), (cx+.5, V1, 1.0), 17, .6)
+    cible(b, 'banque : hall', 4.2, 3.6); cible(b, 'banque : coffre', cx, V0+1.6, 0); vue(b, '29_banque', (8.6, .8, 1.75), (3.6, 9.5, 1.45), 18, .5); vue(b, '30_banque_coffre', (6.6, 8.35, 1.7), (3.6, 13.5, 1.15), 18, .55); vue(b, '31_coffre', (cx-.7, V0+.5, 1.7), (cx+.5, V1, 1.0), 17, 1.25)
 # =============================================================== BOXE CLUB
 def boxe(b, L):
     D, H = 15, 3.75; x0, x1 = .35, L-.35; piece(b, x0, x1, .3, D, H, 'w_boxe', 'plancher_use', 'tole', L, 'p_black', n=14); [b.box(x0, x1, y-.09, y+.09, H-.3, H, 'rouille', .012) for y in np.arange(1.7, D, 2.2)]
@@ -192,7 +191,7 @@ def hotel(b, L):
     b.box(.9, 1.2, -.05, .2, 1.11, 1.2, 'p_black', .03); b.tube([(.93, .07, 1.23), (1.17, .07, 1.23)], .025, 'p_black', 8); [papiers(b, -1.1, -.1, 1.11, 3)]; b.pop(); P(b, 4.4, 10.4, 180, office_chair, 'cuir_brown'); P(b, 5., D, 0, casier_cles, 3.2); P(b, 5., D, 0, lambda b: b.text('AURORA', 0, 2.6, -.05, .46, 'laiton', .06)); rl(b, 5., D-.5, 3.1, 24, 2.6, CH, .2); P(b, 7.6, D, 0, horloge, 2.5, .22); P(b, 7.9, D, 0, porte, 'DIRECTION')
     P(b, x0, 8., 90, ascenseur); rl(b, x0+.8, 8., 3., 14); P(b, x0, 10.6, 90, porte, 'ESCALIER'); P(b, 1.4, 6.6+.0, 90, bagagiste) if False else P(b, 2.1, 9.7, 70, bagagiste); [P(b, 2.9, 10.6+i*.35, 10, valise, c, h) for i, (c, h) in enumerate((('cuir_tan', .5), ('cuir_red', .42)))]
     P(b, 1.75, 4.4, 90, chesterfield, 2.1); P(b, 5.6, 4.4, -90, chesterfield, 2.1); P(b, 3.7, 4.4, 90, table, 1.2, .7, .45, 'wood', 'laiton'); papiers(b, 3.6, 4.2, .45, 4); P(b, 3.75, 4.7, 0, lathe, [(0, 0), (.06, 0), (.09, .1), (.04, .2), (.05, .24)], 'v_bleu', 16, z=.45); [b.tube([(3.75, 4.7, .65), (3.75+rng.gauss(0, .12), 4.7+rng.gauss(0, .12), 1.0+rng.uniform(-.08, .08))], .004, 'leaf', 4) or ball(b, 3.75+rng.gauss(0, .12), 4.7+rng.gauss(0, .12), 1.02+rng.uniform(-.05, .08), .035, 'fab_r', 6) for _ in range(9)]
-    P(b, x1-.6, 2.6, -90, chesterfield, 1.5, 'cuir_green'); P(b, x1-.45, 4.2, 0, plant, 1.7); P(b, x0+.55, 2.0, 0, plant, 1.7); P(b, x1, 2.6, -90, tablo, 1., 1., 2.1, 13, 'laiton'); P(b, x1, 6.0, -90, tablo, 1.3, 1.3, 2.1, 5, 'laiton'); P(b, x0, 4.4, 90, tablo, 1.4, 1.4, 2.2, 13, 'laiton'); P(b, x1-.25, 7.6, -90, distributeur, 'cuir_black') if False else P(b, x1-.32, 6., -90, lambda b: (table(b, 1.3, .42, .85, 'marbre_n', 'laiton'), lathe(b, [(.08, 0), (.04, .05), (.07, .2), (.02, .3)], 'ceramic', 16, 0, 0, .85), lathe(b, [(.17, .28), (.1, .5)], 'fab_w', 20, 0, 0, .85), ball(b, 0, 0, 1.24, .04, 'lampe_ch')))
+    P(b, x1-.6, 2.6, -90, chesterfield, 1., 'cuir_green'); P(b, x1-.45, 4.2, 0, plant, 1.7); P(b, x0+.55, 2.0, 0, plant, 1.7); P(b, x1, 2.6, -90, tablo, 1., 1., 2.1, 13, 'laiton'); P(b, x1, 6.0, -90, tablo, 1.3, 1.3, 2.1, 5, 'laiton'); P(b, x0, 4.4, 90, tablo, 1.4, 1.4, 2.2, 13, 'laiton'); P(b, x1-.25, 7.6, -90, distributeur, 'cuir_black') if False else P(b, x1-.32, 6., -90, lambda b: (table(b, 1.3, .42, .85, 'marbre_n', 'laiton'), lathe(b, [(.08, 0), (.04, .05), (.07, .2), (.02, .3)], 'ceramic', 16, 0, 0, .85), lathe(b, [(.17, .28), (.1, .5)], 'fab_w', 20, 0, 0, .85), ball(b, 0, 0, 1.24, .04, 'lampe_ch')))
     rl(b, x1-.4, 6., 1.4, 8); P(b, 3.7, 4.4, 0, lustre, H, 2.55); rl(b, 3.7, 4.4, 2.45, 62, .8); [(b.box(X+s*.0-.02, X+.02, y-.05, y+.05, 1.85, 2.05, 'laiton', .01), ball(b, X+s*.1, y, 2.1, .05, 'lampe_ch'), rl(b, X+s*.2, y, 2.15, 6, .15)) for X, s in ((x0, 1), (x1, -1)) for y in (1.2, 3.2, 5.6)]
     cible(b, 'hôtel', 6.6, 6.8); vue(b, '34_hotel', (7.6, 1., 1.75), (3.9, 9.2, 1.3), 18, .95)
 # =============================================================== DISQUAIRE
@@ -285,3 +284,6 @@ def plus_appartement(b):
     Q(-11.0, 21.12, 0, porteman, .8); b.soft(-10.95, -10.6, 18.95, 19.3, .03, .1, 'fab_w', .8, 7); [bottle(b, -13.15+i*.08, 21.0, .86, .15, t, 0) for i, t in enumerate(('p_blue', 'p_red', 'v_vert'))]; lathe(b, [(.03, 0), (.035, .09)], 'v_clair', 12, -13.7, 20.95, .86); Q(-11.55, 20.95, 0, lathe, [(.02, 0), (.055, 0), (.055, .11), (.02, .11)], 'papier', 14, z=.0)
     [rl(b, -15.2+.0, y, H-.05, 9, .3) for y in (19.6,)]; Q(-9.32, 19.6, -90, poster, .4, .4, 1.7, 13) if False else None
     Zp = 4.15; VUES['08_appartement_salon'] = ((-9.85, 17.2, Zp+1.75), (-14.8, 12.3, Zp+.85), 18, 1.35); VUES['09_appartement_cuisine'] = ((-15.45, 11.7, Zp+1.75), (-10.6, 17.4, Zp+.95), 18, 1.35); VUES['10_appartement_chambre'] = ((-15.5, 21.7, Zp+1.75), (-11.2, 25.9, Zp+.75), 18, 1.5); VUES['14_salle_de_bain'] = ((-9.6, 18.55, Zp+1.75), (-13.3, 20.9, Zp+.95), 18, 1.)
+
+cafe, bar, barbier, tatoueur, laverie, garage, banque, boxe, hotel, disquaire = [avec(f, d) for f, d in ((cafe, d_cafe), (bar, d_bar), (barbier, d_barbier), (tatoueur, d_tatoueur), (laverie, d_laverie), (garage, d_garage), (banque, d_banque), (boxe, d_boxe), (hotel, d_hotel), (disquaire, d_disquaire))]
+plus_commissariat, plus_superette, plus_appartement = avec(plus_commissariat, d_commissariat), avec(plus_superette, d_superette), avec(plus_appartement, d_appartement)

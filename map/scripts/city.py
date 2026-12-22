@@ -3,7 +3,7 @@ import sys
 from lieux import *
 import json
 bpy.ops.wm.read_factory_settings(use_empty=True)
-C = {n: coll(n) for n in ('01_rues', '02_commissariat', '03_superette', '04_immeuble_appartement', '05_immeubles', '06_mobilier_urbain', '07_vehicules', '08_vegetation', '09_arriere_plan', '10_lumieres')}
+C = {n: coll(n) for n in ('01_rues', '02_commissariat', '03_superette', '04_immeuble_appartement', '05_immeubles', '06_mobilier_urbain', '07_vehicules', '08_vegetation', '09_arriere_plan', '10_lumieres', '11_objets')}
 Z = .15  # niveau trottoir
 SIDES = lambda x0, x1, y0, y1: dict(S=(x1, y0, 180, x1-x0), N=(x0, y1, 0, x1-x0), E=(x1, y1, -90, y1-y0), W=(x0, y0, 90, y1-y0))
 def light(x, y, z, w, sx, sy, col=(1, .93, .82)):
@@ -131,7 +131,7 @@ for s in (1, -1):
     for t in (1, -1): [line(s*x-.05, s*x+.05, *sorted((t*4.8, t*7))) for x in np.arange(20, 72, 6.)]
 for i in range(26): b.flat(rng.uniform(-70, 70), rng.uniform(-6, 6), *[rng.uniform(1.2, 3)]*2, .006+i*.0001, rng.choice(['d_oil', 'd_oil', 'd_crack', 'd_crack']), rng.uniform(0, 360))
 for i in range(12): b.flat(rng.uniform(-4.5, 4.5), rng.choice([-1, 1])*rng.uniform(16, 58), *[rng.uniform(1.2, 2.6)]*2, .009+i*.0001, rng.choice(['d_oil', 'd_crack']), rng.uniform(0, 360))
-for x, y in ((-6, 2), (24, -2.2), (2, 25), (-38, 2.1), (-2, -30), (50, 1.8), (1, 1)): b.flat(x, y, .75, .75, .012, 'd_manhole')
+for x, y in ((-6, 2), (24, -2.2), (2, 25), (-38, 2.1), (-2, -30), (50, 1.8), (1, 1)): None
 def block(x0, x1, y0, y1, r=3.2, w=.18):
     c = [(x1-r, y1-r, 0), (x0+r, y1-r, 90), (x0+r, y0+r, 180), (x1-r, y0+r, 270)]; ring = lambda o, z: [(cx+(r+o)*math.cos(math.radians(a+k*11.25)), cy+(r+o)*math.sin(math.radians(a+k*11.25)), z) for cx, cy, a in c for k in range(9)]
     A, B_, D2, E_ = ring(-w, Z), ring(-.02, Z), ring(0, Z-.02), ring(0, 0); n = len(A); b.face(A, 'sidewalk')
@@ -221,7 +221,7 @@ def superette():
     for i in range(4): z = .9+i*.36; b.box(-1.6, 1.6, -.15, .2, z, z+.025, 'wood'); prod(b, -1.55, 1.55, -.14, z+.025, .28, .18)
     b.box(-1.6, 1.6, -.2, .22, 0, .88, 'wood', .01); b.pop()
     for i, t in enumerate(('p_red', 'p_yellow', 'leaf', 'fab_y', 'car_red', 'leaf2')):  # étal de fruits
-        x = -23.9+(i % 3)*.95; y = -12.55-(i//3)*.75; z = .62+(i//3)*.2; b.box(x, x+.9, y-.34, y+.34, z-.22, z, 'wood_l', .01); b.box(x+.05, x+.85, y-.3, y+.3, 0, z-.2, 'wood'); [b.soft(x+.1+u*.105, x+.2+u*.105, y-.27+v*.11, y-.17+v*.11, z-.03+rng.uniform(0, .03), z+.075, t, 1, 5) for u in range(7) for v in range(5)]
+        x = -23.9+(i % 3)*.95; y = -12.55-(i//3)*.75; z = .62+(i//3)*.2; b.box(x, x+.9, y-.34, y+.34, z-.22, z, 'wood_l', .01); b.box(x+.05, x+.85, y-.3, y+.3, 0, z-.2, 'wood'); tas(b, FRUITS[i % 3], x+.45, y, z+.0, 7, 5, .112, .118, .98)
     for i in range(5): b.push(-15.2, -11.9+i*.0, .0+i*.14); b.tube([(-.2, -.14, .2), (.2, -.14, .2), (.2, .14, .2), (-.2, .14, .2), (-.2, -.14, .2)], .012, 'p_red', 6); b.box(-.19, .19, -.13, .13, .05, .19, 'p_red', .02); b.pop()
     for i in range(16): w = rng.uniform(.3, .5); x, y = -13.6+(i % 6)*.72, -24.3+(i//6)*.0+(.62 if i % 2 else 0); z = (i//6)*.42; b.box(x-w/2, x+w/2, y-.2, y+.2, z, z+.4, 'wood_l', .01)
     for x, t in ((-22, 'BOISSONS'), (-19.2, 'ÉPICERIE'), (-16.4, 'HYGIÈNE')):
@@ -295,18 +295,17 @@ for p, q, r in (((9.4, 39), (9.4, 60), 0), ((9.4, 60), (35, 60), 0), ((35, 60), 
 b.pop(); b.build()
 # ================= MOBILIER URBAIN
 def mk(name, fn, c, *a, **k): b = MB(name, C[c]); fn(b, *a, **k); o = b.build(); C[c].objects.unlink(o); bpy.data.collections.get('_src') or None; return o
-def put(o, c, x, y, a=0, k=1., z=Z): p = bpy.data.objects.new(o.name, o.data); C[c].objects.link(p); p.location = (x, y, z); p.rotation_euler[2] = math.radians(a); p.scale = (k,)*3; return p
+def put(o, c, x, y, a=0, k=1., z=Z): p = bpy.data.objects.new(o.name, getattr(o, 'data', o)); C[c].objects.link(p); p.location = (x, y, z); p.rotation_euler[2] = math.radians(a); p.scale = (k,)*3; return p
 U, V, T = '06_mobilier_urbain', '07_vehicules', '08_vegetation'
 sl = mk('lampadaire', streetlight, U)
 for x in (-68, -50, -32, -14.5, 14.5, 32, 50, 68): put(sl, U, x, 7.6); put(sl, U, x+(0 if abs(x) < 20 else 6), -7.6, 180)
 for y in (24, 42, 57): put(sl, U, -6.1, y, 90); put(sl, U, 6.1, -y, -90); put(sl, U, 6.1, y, -90); put(sl, U, -6.1, -y, 90)
 sg = [mk('feu_%d' % i, signal, U, i) for i in (0, 2)]; put(sg[1], U, 8.6, 7.7, 0); put(sg[1], U, -8.6, -7.7, 180); put(sg[0], U, -6.2, 9.8, 90); put(sg[0], U, 6.2, -9.8, -90)
 O = {n: mk(n, f, U, *a) for n, f, a in (('borne_incendie', hydrant, ()), ('poubelle', bin_, ()), ('benne', dumpster, ()), ('journaux_bleu', newsbox, ()), ('journaux_rouge', newsbox, ('p_red',)), ('abribus', busstop, ()), ('banc', bench, ()))}
+O['borne_incendie'], O['poubelle'] = maille('fire_hydrant_0'), maille('metal_trash_can_0')
 for n, x, y, a in (('borne_incendie', 12, 7.7, 180), ('borne_incendie', -30, -7.7, 0), ('borne_incendie', 42, -7.7, 0), ('poubelle', -11, 8, 0), ('poubelle', 17, 8, 0), ('poubelle', -12, -8, 0), ('poubelle', 28, -8.2, 0), ('poubelle', -48, 8, 0), ('poubelle', 18.9, -24.4, 0), ('benne', -28.6, 29.5, 90), ('benne', -20, 29.4, 0), ('benne', -20, -28, 0), ('benne', 41, 32.5, 0), ('journaux_bleu', -22.5, 7.9, 180), ('journaux_rouge', -21.9, 7.9, 180), ('journaux_bleu', 38, -8, 0), ('abribus', -38, -8.6, 180), ('abribus', 42, 8.6, 0), ('banc', -34.2, 9.9, 0), ('banc', 11.5, 10.2, 0), ('banc', -14, -10.1, 180) if False else ('banc', 57, 10., 0)): put(O[n], U, x, y, a)
+rue(None, lambda s, x, y, a=0, k=1., z=0.: put(maille(s), C['11_objets'] and '11_objets', x, y, a, k, Z+z))
 # terrasse du café
-b = MB('terrasse', C[U]); b.push(0, 0, Z)
-for i in range(3): b.push(-41.6+i*2.3, 9.1); b.cyl(0, 0, .72, .75, .36, 'metal', 28); b.cyl(0, 0, 0, .72, .03, 'p_black', 10); b.cyl(0, 0, 0, .03, .24, 'p_black', 20); [(b.push(x, 0, 0, a), chair(b, 'p_black'), b.pop()) for x, a in ((-.65, 90), (.65, -90))]; b.cyl(0, 0, .75, 2.4, .022, 'wood', 8); b.cyl(0, 0, 2.2, 2.65, 1.15, 'fab_y', 8, .03, cap=False); b.cyl(.15, .1, .75, .83, .035, 'ceramic', 12); b.pop()
-b.pop(); b.build()
 # grilles et arbres
 tr = [mk('arbre_%d' % i, tree, T, i+3, h, n, l) for i, (h, n, l) in enumerate(((7.2, 11000, 'leaf'), (8.2, 13000, 'leaf2'), (6.4, 9000, 'leaf')))]
 def pit(b): b.box(-.65, .65, -.65, .65, 0, .015, 'dirt'); [b.box(-.7+(1.34 if i == 1 else 0), (.7 if i != 0 else -.64), -.7, .7, 0, .03, 'p_black') for i in (0, 1)]; [b.box(-.7, .7, y, y+.06, 0, .03, 'p_black') for y in (-.7, .64)]
@@ -318,10 +317,6 @@ for i, (x, s) in enumerate([(x, s) for x in (-62, -56, -44, -26, -19.5, 21, 26.5
 for i, (x, y) in enumerate(((12.5, -15), (16.5, -20), (12, -22), (26, -15), (30, -20), (29.5, -14), (13, -32), (17, -37), (12, -39), (26, -33), (30, -31), (27, -39), (31, -38), (25.5, -21))): put(tr[(i*2) % 3], T, x, y, i*53, rng.uniform(.85, 1.2))
 def tuft(b):
     for i in range(500): x, y = rng.gauss(0, .55), rng.gauss(0, .55); a = rng.uniform(0, 6.28); h = rng.uniform(.05, .13); dx, dy = .007*math.cos(a), .007*math.sin(a); b.face([(x-dx, y-dy, 0), (x+dx, y+dy, 0), (x+rng.gauss(0, .025), y+rng.gauss(0, .025), h)], 'leaf' if i % 3 else 'leaf2')
-tf = mk('herbe', tuft, T); n = 0
-while n < 420:
-    x, y = rng.uniform(10.2, 32.3), rng.uniform(-41.2, -12.2)
-    if abs(x-21.1) > 2.1 and abs(y+26.7) > 2.1 and math.hypot(x-21.1, y+26.7) > 5.9: put(tf, T, x, y, rng.uniform(0, 360), rng.uniform(.8, 1.2), Z+.006); n += 1
 # ================= VÉHICULES
 K = {k: mk('voiture_'+k, car, V, *a) for k, a in dict(rouge=('car_red',), bleu=('car_blue', 'suv'), blanc=('car_white',), noir=('car_black', 'suv'), gris=('car_silver',), vert=('car_green',), taxi=('car_yellow', 'sedan', False, True), police=('car_black', 'suv', True), police2=('car_black', 'sedan', True)).items()}
 for k, x, y, a in (('gris', -23, 5.9, 180), ('rouge', -35, 5.8, 180), ('noir', -53, 5.9, 180), ('vert', -17, -5.9, 0), ('blanc', -29.5, -5.8, 0), ('bleu', -47, -5.9, 0), ('police', 20, 5.8, 180), ('police2', 26.2, 5.85, 180), ('gris', 47, 5.9, 180), ('bleu', 59, 5.9, 180), ('rouge', 23.2, -5.9, 0), ('noir', 35, -5.9, 0), ('vert', 53, -5.8, 0), ('taxi', -20.5, -2.6, 0), ('blanc', 17.5, 2.4, 180), ('taxi', 37, -2.4, 0), ('noir', -40, 2.4, 180), ('gris', -2.7, 21, -90), ('rouge', -2.6, 33, -90), ('taxi', 2.6, -21, 90), ('vert', 4.3, 44, 90), ('blanc', -4.3, -42, -90)): put(K[k], V, x, y, a, z=0)
@@ -336,6 +331,7 @@ for X in XS+[-x-34.5 for x in XS]:
         for dx, dy in ((0, 0), (18, 0), (0, 17), (18, 17)):
             x, y = X+dx, Y+dy; h = r2.choice([4, 5, 6, 8, 10, 14])*3.33*(1.6 if math.hypot(X, Y) > 170 and r2.random() < .4 else 1); f = r2.choice('aabcc'); b.box(x, x+16.5, y, y+15.5, 0, h, 'facade_'+f, 0, 'z', 'gravel'); b.box(x-.2, x+16.7, y-.2, y+15.7, h, h+.8, 'concrete', 0, 'z', 'gravel'); r2.random() < .5 and b.box(x+5, x+9, y+5, y+9, h+.8, h+3.5, 'concrete')
 b.build()
+pose_tout(C['11_objets']); [bpy.data.meshes.remove(m) for m in list(bpy.data.meshes) if m.users == 0]; bpy.data.orphans_purge(do_recursive=True)
 for p, w, s1, s2, col, a in LAMPES: light(*p, w, s1, s2, col); o = C['10_lumieres'].objects[-1]; o.rotation_euler[2] = math.radians(a); o.visible_glossy = max(s1, s2) < 1.5
 bpy.context.scene['vues'] = json.dumps(VUES); bpy.context.scene['cibles'] = json.dumps(CIBLES)
 tris = sum(sum(len(p.vertices)-2 for p in o.data.polygons) for o in bpy.data.objects if o.type == 'MESH'); uniq = sum(sum(len(p.vertices)-2 for p in me.polygons) for me in bpy.data.meshes); print('objets', len(bpy.data.objects), 'triangles affichés', tris, 'uniques', uniq)

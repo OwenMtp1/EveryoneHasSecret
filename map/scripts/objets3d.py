@@ -1,0 +1,77 @@
+"""Objets réalistes (Poly Haven, CC0) : remplace les versions simplifiées de props.py / props2.py."""
+from props2 import *
+import json
+import props as _p, props2 as _p2
+_SZ = json.load(open(os.path.join(TEX, 'tailles.json'))); m('brick_white', 'brick_white')
+for _d in D.values():
+    if _d['tex'] in _SZ: _d['size'] = _SZ[_d['tex']]
+DIMS = json.load(open(os.path.join(HERE, '..', 'modeles', 'objets.json'))); INST, _me = [], {}
+def maille(slug):
+    if not _me:
+        with bpy.data.libraries.load(os.path.join(HERE, '..', 'modeles', 'objets.blend')) as (a, b): b.meshes = [n for n in a.meshes if n in DIMS]; noms = list(b.meshes)
+        for n, me in zip(noms, b.meshes): _me[n] = me; me.use_fake_user = False
+    return _me[slug]
+def O3(b, slug, x=0, y=0, a=0, z=0, k=1., rx=0, ry=0):
+    """pose un objet ; k = échelle ou (kx,ky,kz)"""
+    assert slug in DIMS, slug; k = k if isinstance(k, tuple) else (k, k, k)
+    INST.append((slug, b.M @ Matrix.Translation((x, y, z)) @ Matrix.Rotation(math.radians(a), 4, 'Z') @ Matrix.Rotation(math.radians(rx), 4, 'X') @ Matrix.Rotation(math.radians(ry), 4, 'Y') @ Matrix.Diagonal((*k, 1))))
+def pose_tout(c):
+    for s, M in INST: o = bpy.data.objects.new(s, maille(s)); c.objects.link(o); o.matrix_world = M
+# ---------- remplacements
+def chair(b, c='wood'): O3(b, 'painted_wooden_chair_01' if c == 'wood_l' else 'dining_chair_02' if c == 'wood' else 'SchoolChair_01', a=0)
+def sofa(b, w=2.1, c='fab_g'): O3(b, 'sofa_03', k=w/2.4) if c == 'cuir_brown' else O3(b, 'sofa_02', k=w/1.75) if c == 'p_brown' else O3(b, 'Sofa_01', k=w/1.57)
+def chesterfield(b, w=2., c='cuir_brown'): O3(b, 'sofa_03', k=w/2.45) if c == 'cuir_brown' else O3(b, 'ArmChair_01', k=1.05) if c == 'cuir_green' else O3(b, 'sofa_02', k=w/1.81)
+def tabouret(b, c='cuir_red', h=.76):
+    if h < .6: O3(b, 'metal_stool_02', k=h/.46)
+    elif c == 'cuir_red': _p2.tabouret(b, c, h)
+    else: O3(b, 'metal_stool_01' if c == 'cuir_black' else 'bar_chair_round_01', a=rng.uniform(-30, 30)-90, k=h/(.80 if c == 'cuir_black' else .72))
+def fauteuil_barbier(b, c=None): O3(b, 'BarberShopChair_01')
+def caisse(b, z): O3(b, 'CashRegister_01', z=z, k=.72)
+def ventilo(b, H, r=.65): O3(b, 'ceiling_fan', z=H, a=rng.uniform(0, 72)); ball(b, 0, 0, H-.50, .055, 'lampe_ch')
+def suspension(b, H, z, c='p_black', r=.2, k=0):
+    if c in ('rouille', 'p_green') or r >= .26: q = r*2.1/.55; O3(b, 'hanging_industrial_lamp', z=z+1.35*q, k=q, a=rng.uniform(0, 90)); ball(b, 0, 0, z+.10, .06, 'lampe_ch'); z+1.35*q < H and b.tube([(0, 0, z+1.3*q), (0, 0, H)], .006, 'p_black', 5)
+    elif k == 1: O3(b, 'modern_ceiling_lamp_01', z=z+.72, k=.75); ball(b, 0, 0, z+.12, .06, 'lampe_ch'); b.tube([(0, 0, z+.70), (0, 0, H)], .005, 'p_black', 5)
+    else: _p2.suspension(b, H, z, c, r, k)
+def lustre(b, H, z=2.35): q = (H-z+.35)/.80; O3(b, 'Chandelier_01', z=H, k=min(q, 1.7)); [ball(b, .30*min(q, 1.7)*C_(TAU*i/6+.5)[0], .30*min(q, 1.7)*C_(TAU*i/6+.5)[1], H-.47*min(q, 1.7), .03, 'lampe_ch', 6) for i in range(6)]
+def extincteur(b): O3(b, 'korean_fire_extinguisher_01', 0, -.22, k=.95); b.box(-.1, .1, -.008, 0, 1.45, 1.65, 'p_red')
+def camera(b, z=2.8): O3(b, 'security_camera_02', z=z)
+def horloge(b, z=2.4, r=.17): O3(b, 'wall_clock', z=z, k=r*2.2/.32)
+def flechettes(b, z=1.73): b.box(-.36, .36, -.03, 0, z-.36, z+.36, 'cuir_brown', .01); O3(b, 'dartboard', y=-.03, z=z)
+def poubelle(b): O3(b, 'metal_trash_can_%d' % rng.randrange(2), k=.68, a=rng.uniform(-20, 20))
+def sacpoubelle(b, s=1.): O3(b, 'trashbag', k=s*1.05, a=rng.uniform(0, 360))
+def plant(b, h=1.1):
+    if h >= 1.45: lathe(b, [(0, 0), (.19, 0), (.24, .38), (.25, .40), (.225, .40), (.21, .34), (0, .34)], 'p_cream', 28); O3(b, 'pachira_aquatica_01_3', z=.32, k=(h-.32)/1.75, a=rng.uniform(0, 360))
+    elif h >= 1.25: O3(b, 'potted_plant_01', k=h/1.35, a=rng.uniform(0, 360))
+    else: O3(b, 'potted_plant_02', k=h/.95, a=rng.uniform(0, 360))
+def carton(b, w=.5, d=.4, h=.35, ouvert=False): _p2.carton(b, w, d, h, True) if ouvert else O3(b, 'cardboard_box_01', k=(d/.52, w/.39*.75, h/.34) if False else (w/.40, d/.52, h/.34))
+def pneus(b, n=4, r=.33): [O3(b, 'old_tyre', rng.gauss(0, .02), rng.gauss(0, .02), rng.uniform(0, 360), .15*(n > 0)-.09+i*.172*r/.3+.0, r/.3, rx=90) for i in range(n)]
+def bidon(b, c='p_blue'): O3(b, {'p_blue': 'barrel_03', 'p_red': 'Barrel_01'}.get(c, 'Barrel_02'), a=rng.uniform(0, 360))
+def servante(b, c='p_red', w=.75, h=.95):
+    if c == 'p_blue': O3(b, 'tool_cart'); O3(b, 'metal_toolbox', -.25, 0, 10, .90); return
+    _p2.servante(b, c, w, h); O3(b, 'metal_tool_chest', 0, 0, 0, h+.02, w/.72)
+def compresseur(b): O3(b, 'old_military_compressor', a=90)
+def valise(b, c='cuir_tan', h=.5): O3(b, 'vintage_suitcase_%d' % (c != 'cuir_tan'), k=h/.55)
+def ac(b): O3(b, 'exterior_aircon_unit_%d' % rng.randrange(2), 0, -.17, 0, -.38, .85)
+def bottles(b, x0, x1, y, z, gap=.088, d=0):
+    x = x0+.05
+    while x < x1-.04:
+        if rng.random() < .22: O3(b, 'wine_bottles_01_%d' % rng.randrange(4), x, y, rng.uniform(-20, 20), z)
+        elif rng.random() > .07: bottle(b, x, y+rng.uniform(-.01, .01), z, rng.uniform(.25, .34))
+        x += gap+rng.uniform(0, .012)
+def tablo(b, w, h, z, cell, frame='wood', mt='affiches'):
+    if cell == 13 and w > .6: O3(b, 'fancy_picture_frame_01', z=z, k=(w*1.15/.60, 1.3, w*.85/.46))
+    elif cell == 5 and w > .9: O3(b, 'fancy_picture_frame_02', z=z, k=w/.70)
+    else: poster(b, w, h, z, cell, frame, 0, mt)
+def desk_set(b, w=1.5, cell=0):
+    O3(b, 'metal_office_desk', k=(w/2, .76/.95, .74/.79))
+    if cell == 7: O3(b, 'classic_laptop', -.12, .02, 8, .742, .62)
+    else: b.push(-.15, .05); monitor(b, .74, cell); b.box(-.22, .22, -.28, -.14, .74, .76, 'plastic_k', .005); b.pop(); b.soft(.2, .26, -.24, -.14, .74, .775, 'plastic_k', .8, 5)
+    O3(b, 'binder_notebook_%d' % rng.randrange(2), .52, -.1, rng.uniform(-20, 20), .742); O3(b, 'office_notepads_%d' % rng.choice([0, 1, 4]), -.55, -.16, rng.uniform(-20, 20), .742); O3(b, 'office_notepads_8', .33, .12, 15, .742); O3(b, 'stationery_supplies_1', -.62, .2, 0, .742)
+def verse(b, noms, x0, x1, y, z, k=1., pas=.0, prof=1):
+    """aligne de vrais produits sur une étagère"""
+    x = x0
+    while True:
+        s = rng.choice(noms); w = DIMS[s][0]*k+.012+pas
+        for _ in range(rng.randint(2, 4)):
+            if x+w > x1: return
+            [O3(b, s, x+w/2, y+j*DIMS[s][1]*k*1.1, rng.uniform(-5, 5), z, k) for j in range(prof)]; x += w

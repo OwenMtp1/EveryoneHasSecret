@@ -5,7 +5,7 @@ from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 bpy.ops.wm.open_mainfile(filepath=sys.argv[1]); V, F = [], []
 for o in bpy.data.objects:
-    if o.type == 'MESH' and o.users_collection and o.users_collection[0].name[:2] in ('01', '02', '03', '04', '05', '06'):
+    if o.type == 'MESH' and o.users_collection and o.users_collection[0].name[:2] in ('01', '02', '03', '04', '05', '06', '11'):
         n = len(V); V += [o.matrix_world @ v.co for v in o.data.vertices]; F += [tuple(n+i for i in p.vertices) for p in o.data.polygons]
 T = BVHTree.FromPolygons(V, F); g = .15; D = [Vector((math.cos(a), math.sin(a), 0)) for a in [i*math.pi/6 for i in range(12)]]; dn = Vector((0, 0, -1))
 def free(x, y, z):
