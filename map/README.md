@@ -44,3 +44,10 @@ Les scripts attendent `bpy`, `numpy`, `scipy`, `pillow`, et `@gltf-transform` po
 - `web/reseau.py` calcule le réseau routier (carrefours, voies, trottoirs) à partir de `scripts/zones/plan.py` et l'écrit dans `web/data/reseau.json`. À relancer après un nouvel export de `q1` ou un changement de routes (il retire aussi les anciens feux fixes du centre).
 - `web/trafic.js` fait rouler les voitures : 42 véhicules avec conducteur sur ordinateur, 9 sur téléphone, recyclés autour du joueur. Feux tricolores animés, distances de sécurité, priorités aux carrefours, clignotants, feux stop, phares la nuit.
 - Passants : 30 sur ordinateur, 8 sur téléphone (marche, course, téléphone, discussions à deux), dans `web/jeu.js`.
+
+## Tous les étages
+- `scripts/zones/plateau.py` remplit une enveloppe existante : pièces meublées, couloirs, escalier, ascenseur, dalles (`plateau`), ou une mezzanine (`mezz` dans `quartiers.py`).
+- Zones ajoutées : `q13` (étages du centre-ville, 45 étages), `q14` (étage du terminal), `q15` (mezzanines du port et cabines du cargo). Commande : `python3 zones/quartiers.py q13`, puis export habituel. Elles utilisent les pièces de `q5`.
+- Tours Hélice (34 étages) et Panorama (23 étages) ouvertes dans `q6` ; bureaux en mezzanine dans les entrepôts de `q9` ; tour de contrôle et miradors accessibles.
+- Restent des volumes d'un seul tenant, sans étage à remplir : hangars, gare, cathédrale, halle, grange, tribunes, silos.
+- Après un export de `q1`, relancer `web/reseau.py`.

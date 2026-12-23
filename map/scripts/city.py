@@ -9,6 +9,17 @@ SIDES = lambda x0, x1, y0, y1: dict(S=(x1, y0, 180, x1-x0), N=(x0, y1, 0, x1-x0)
 def light(x, y, z, w, sx, sy, col=(1, .93, .82)):
     l = bpy.data.lights.new('plafonnier', 'AREA'); l.shape = 'RECTANGLE'; l.size, l.size_y, l.energy, l.color = sx, sy, w, col; o = bpy.data.objects.new('plafonnier', l); C['10_lumieres'].objects.link(o); o.location = (x, y, z)
 MUR = {cafe: 'w_diner', bar: 'w_bar', barbier: 'w_barber', tatoueur: 'w_tattoo', laverie: 'w_laundry', banque: 'w_banque', boxe: 'w_boxe', hotel: 'w_hotel', disquaire: 'w_disc'}
+for _n, _c in (('mur_blanc', 'e9e6de'), ('mur_creme', 'ece2cd')): m(_n, 'mur_lisse', _c, 3.)
+def vide(b, L): pass  # vitrine ouverte : la boutique et le hall sont dans zones/quartiers.py (q13)
+MUR[vide] = 'mur_blanc'
+def decoupe(x0, x1, y0, y1, t):
+    """rectangle moins un trou (x0, x1, y0, y1)"""
+    return [q for q in ((x0, x1, y0, t[2]), (x0, x1, t[3], y1), (x0, t[0], t[2], t[3]), (t[1], x1, t[2], t[3])) if q[1]-q[0] > .02 and q[3]-q[2] > .02]
+def baies(k, x0, x1, y0, y1, L, s, plat):
+    """positions des fenêtres d'un étage ouvert : deux par pièce en façade, couloirs seulement en pignon. -> liste (u, factice)"""
+    if k in plat['face']+dict(S='N', N='S', E='W', W='E')[plat['face']]: w = (L-.6)/plat['n']; return [(.3+(i+q)*w, False) for i in range(plat['n']) for q in ((.5,) if s['ww'] > 2 else (.27, .73))]
+    f = plat['face']; q = [(a, c) for a, c in plat['bandes']] if (f, k) in (('S', 'W'), ('N', 'E'), ('E', 'S'), ('W', 'N')) else [(L-c, L-a) for a, c in plat['bandes']]; h = s['ww']/2
+    v = [((a+c)/2, False) for a, c in q if c-a < 4.4]+[(a+(c-a)*t, False) for a, c in q if c-a >= 4.4 for t in ((.27, .73) if s['ww'] < 2 else (.5,))]; nb = max(1, round((L-.8)/s['bay'])); return v+[(u, True) for u in [(j+.5)*L/nb for j in range(nb)] if all(u+h < a-.1 or u-h > c+.1 for a, c in q)]
 # ---------- éléments de façade (repère u, n, z)
 def window(b, u0, u1, z0, z1, fr='p_white', sash=True, sill='concrete', fake=True, lintel=None, nv=1):
     f = .055; [b.box(u, u+f, -.17, -.10, z0, z1, fr, .006) for u in (u0, u1-f)]; [b.box(u0+f, u1-f, -.17, -.10, z, z+f, fr, .006) for z in (z0, z1-f)]
@@ -90,17 +101,17 @@ def roof(b, x0, x1, y0, y1, H, wallm, trim, extras=True, tank=False):
         if tank: b.push(x0+3.2, y1-3.2, H); watertank(b); b.pop()
 STY = dict(  # mur, encadrement, menuiserie, travée, l×h fenêtre, allège, guillotine, vantaux
     brick=dict(w='brick_red', t='concrete', f='p_white', bay=2.9, ww=1.15, wh=1.75, zs=.75, sash=True, nv=1), modern=dict(w='concrete_d', t='concrete_d', f='p_black', bay=3.1, ww=2.75, wh=2.1, zs=.7, sash=False, nv=3), stone=dict(w='stone', t='concrete', f='p_black', bay=3., ww=1.25, wh=2., zs=.55, sash=False, nv=2), stucco=dict(w='stucco', t='stucco', f='wood', bay=3.3, ww=1.3, wh=1.6, zs=.85, sash=False, nv=2))
-def upper(b, L, n, fh, s, fake=lambda u, i: True, inner=lambda i: None, acs=.1, start=0):
+def upper(b, L, n, fh, s, fake=lambda u, i: True, inner=lambda i: None, acs=.1, start=0, fen=None):
     nb = max(1, round((L-.8)/s['bay'])); q = L/nb
     for i in range(start, n):
-        b.push(0, 0, i*fh); us = [(j+.5)*q for j in range(nb)]; ops = [(u-s['ww']/2, u+s['ww']/2, s['zs'], s['zs']+s['wh']) for u in us]; b.wall(L, fh, s['w'], inner(i), .3, ops, cap=False, reveal=s['t'] if s['w'] != 'concrete_d' else None)
+        b.push(0, 0, i*fh); us = [(j+.5)*q for j in range(nb)]; pl = fen(i) if fen else None; us = [u for u, _ in pl] if pl else us; fx = dict(pl) if pl else {}; ops = [(u-s['ww']/2, u+s['ww']/2, s['zs'], s['zs']+s['wh']) for u in us]; b.wall(L, fh, s['w'], inner(i), .3, ops, cap=False, reveal=s['t'] if s['w'] != 'concrete_d' else None)
         for u, o in zip(us, ops):
-            fk = fake(u, i); window(b, *o, s['f'], s['sash'], s['t'], fk, s['t'] if s['sash'] or s['w'] == 'stone' else None, s['nv'])
+            fk = fx.get(u, fake(u, i)); window(b, *o, s['f'], s['sash'], s['t'], fk, s['t'] if s['sash'] or s['w'] == 'stone' else None, s['nv'])
             if fk and rng.random() < acs: b.push(u, .02, o[2], 180); ac(b); b.pop()
             if rng.random() < .55: b.push(u, .012, 0, 180); b.card(-.75, .75, o[2]-1.0, o[2]-.09, 0, 'd_grime'); b.pop()
             if s['w'].startswith('stucco') and i and rng.random() < .3: b.box(u-1.1, u+1.1, 0, .9, -.05, .08, 'concrete', .02); b.tube([(u-1.05, 0, 1.05), (u-1.05, .86, 1.05), (u+1.05, .86, 1.05), (u+1.05, 0, 1.05)], .02, 'p_black', 6); [b.box(x-.008, x+.008, .85, .87, .08, 1.05, 'p_black') for x in np.arange(u-1.05, u+1.06, .13)]
         b.pop()
-def building(name, x0, x1, y0, y1, n, sty, shops=None, fh=3.3, gh=4.1, wall=None, tank=False, fesc=None, blind='', acs=.1, props=None, awn='fab_r', tint='p_black'):
+def building(name, x0, x1, y0, y1, n, sty, shops=None, fh=3.3, gh=4.1, wall=None, tank=False, fesc=None, blind='', acs=.1, props=None, awn='fab_r', tint='p_black', plat=None, portes={}):
     s = dict(STY[sty]); s['w'] = wall or s['w']; b = MB(name, C['05_immeubles']); b.push(0, 0, Z); shops = shops or {}
     for k, (x, y, a, L) in SIDES(x0, x1, y0, y1).items():
         b.push(x, y, 0, a)
@@ -114,11 +125,11 @@ def building(name, x0, x1, y0, y1, n, sty, shops=None, fh=3.3, gh=4.1, wall=None
                 if fn: fn is not garage and glassdoor(b, q*.5-.56, 1.12, 2.18, 92, tn); b.push(q, 0, 0, 180); fn(b, q); b.pop()
                 b.pop()
         else:
-            nb = max(1, round(L/5)); q = L/nb; ops = [((j+.5)*q-.8, (j+.5)*q+.8, 1.1, 2.9) for j in range(nb)]; b.wall(L, gh, s['w'], None, .3, ops, cap=False); [window(b, *o, s['f'], False, s['t'], True, None, 2) for o in ops]
-            if rng.random() < .8: b.push(L*.5+q*.5 if nb % 2 else L*.5, 0, 0); b.box(-.55, .55, -.05, .03, 0, 2.2, 'p_gray', .01); b.box(-.6, .6, 0, .05, 2.2, 2.28, 'p_black'); b.pop()
-        b.box(0, L, 0, .12, gh-.16, gh+.04, s['t'], .02); b.push(0, 0, gh); upper(b, L, n, fh, s, acs=acs)
+            nb = max(1, round(L/5)); q = L/nb; pq = portes.get(k, ()); ops = [((j+.5)*q-.8, (j+.5)*q+.8, 1.1, 2.9) for j in range(nb)]; ops = [o for o in ops if all(o[1] < p-.1 or o[0] > p+1.4 for p in pq)]; b.wall(L, gh, s['w'], 'mur_blanc' if plat else None, .3, ops+[(p, p+1.3, 0, 2.4) for p in pq], cap=False); arr = plat and k == dict(S='N', N='S', E='W', W='E')[plat['face']]; [window(b, *o, s['f'], False, s['t'], not plat, None, 2) for o in ops]; [(glassdoor(b, p+.02, 1.26, 2.3, 95, 'p_black'), b.box(p-.3, p+1.6, 0, 1., 2.55, 2.68, 'p_black', .02), b.box(p-.1, p+1.4, .2, .9, 2.535, 2.55, 'lamp_c')) for p in pq]
+            if rng.random() < .8 and not pq: b.push(L*.5+q*.5 if nb % 2 else L*.5, 0, 0); b.box(-.55, .55, -.05, .03, 0, 2.2, 'p_gray', .01); b.box(-.6, .6, 0, .05, 2.2, 2.28, 'p_black'); b.pop()
+        b.box(0, L, 0, .12, gh-.16, gh+.04, s['t'], .02); b.push(0, 0, gh); upper(b, L, n, fh, s, inner=(lambda i: 'mur_blanc') if plat else (lambda i: None), acs=acs, fen=(lambda i, k=k, L=L: baies(k, x0, x1, y0, y1, L, s, plat)) if plat else None)
         if sty in ('brick', 'stone'): b.box(-.2, L+.2, 0, .32, n*fh-.35, n*fh+.02, s['t'], .04); [b.box(u-.07, u+.07, 0, .26, n*fh-.62, n*fh-.35, s['t'], .02) for u in np.arange(.4, L, .8)]
-        if sty == 'modern': [b.box(j*L/round(L/3.1)-.12, j*L/round(L/3.1)+.12, 0, .28, -.1, n*fh, 'p_black', .01) for j in range(round(L/3.1)+1)]
+        if sty == 'modern': jj = [.3+j*(L-.6)/plat['n'] for j in range(plat['n']+1)] if plat and k in 'SN' else [j*L/round(L/3.1) for j in range(round(L/3.1)+1)]; [b.box(j-.12, j+.12, 0, .28, -.1, n*fh, 'p_black', .01) for j in jj if not (plat and k not in 'SN' and any(abs(j-u) < 1.6 for u, f_ in baies(k, x0, x1, y0, y1, L, s, plat) if not f_))]
         if fesc == k: fire_escape(b, L*.5, 0, fh, n)
         b.pop(); b.cyl(.25, .1, .1, gh+n*fh, .055, 'p_gray', 8); b.pop()
     roof(b, x0, x1, y0, y1, gh+n*fh, s['w'], s['t'], tank=tank); b.pop(); return b.build()
@@ -141,7 +152,7 @@ for sx in (1, -1):
 b.build()
 # ================= COMMISSARIAT  x 9..35  y 11..29
 def commissariat():
-    x0, x1, y0, y1, gh, fh = 9, 35, 11, 29, 4.2, 3.5; b = MB('commissariat', C['02_commissariat']); b.push(0, 0, Z); s = dict(STY['stone'], bay=3.25, ww=1.7, wh=1.9, w='stone'); pb = 'w_police'
+    x0, x1, y0, y1, gh, fh = 9, 35, 11, 29, 4.2, 3.4; b = MB('commissariat', C['02_commissariat']); b.push(0, 0, Z); s = dict(STY['stone'], bay=3.25, ww=1.5, wh=1.9, w='stone'); pb = 'w_police'
     for k, (x, y, a, L) in SIDES(x0, x1, y0, y1).items():
         b.push(x, y, 0, a)
         if k == 'S': wn = [(u-1.1, u+1.1, .9, 3.) for u in (1.9, 5.6, 19.9, 23.8)]+[(u-1., u+1., .5, 3.) for u in (9.6, 16.4)]; ops = wn+[(11.9, 14.1, 0, 2.6)]
@@ -150,7 +161,7 @@ def commissariat():
         else: wn = [(u-.7, u+.7, 2.2, 3.) for u in (2., 5.2, 8.4, 18.5, 23.5)]; ops = wn
         b.wall(L, gh, 'stone', 'w_police', .3, ops, cap=False); [window(b, *o, 'p_black', False, 'concrete', False, 'concrete' if k != 'N' else None, 2) for o in wn]
         b.box(0, L, 0, .06, 0, .55, 'concrete_d', .02) if k in 'NW' else [b.box(p, q, 0, .06, 0, .5, 'concrete_d', .02) for p, q in (((0, 11.8), (14.2, 26)) if k == 'S' else ((0, 8.3), (9.7, 18)))]
-        b.box(0, L, 0, .14, gh-.2, gh+.05, 'concrete', .02); b.push(0, 0, gh); upper(b, L, 1, fh, s, acs=0); b.box(-.25, L+.25, 0, .38, fh-.3, fh+.02, 'concrete', .04); b.pop()
+        b.box(0, L, 0, .14, gh-.2, gh+.05, 'concrete', .02); b.push(0, 0, gh); upper(b, L, 1, fh, s, inner=lambda i: 'mur_blanc', acs=0, fen=lambda i, k=k, L=L: baies(k, x0, x1, y0, y1, L, dict(s, ww=1.5), dict(face='S', n=6, bandes=[(5.7, 12.3)]))); b.box(-.25, L+.25, 0, .38, fh-.3, fh+.02, 'concrete', .04); b.pop()
         if k == 'S':
             glassdoor(b, 11.92, 1.08, 2.5, 88); glassdoor(b, 13., 1.08, 2.5, 88, hinge=1); b.box(10.9, 15.1, 0, 2.2, 3.1, 3.35, 'concrete', .03); b.box(11., 15., .1, 2.1, 3.085, 3.1, 'lamp_c'); [b.cyl(u, 1.85, 0, 3.1, .16, 'concrete', 20) for u in (11.2, 14.8)]
             b.box(10.9, 15.1, 2.2, 2.26, 3.05, 3.85, 'p_blue', .02); b.push(13, 2.27, 0, 180); b.text('POLICE', 0, 3.45, -.01, .62, 'sign_w', .05); b.pop(); b.push(13, .02, gh, 180); b.text('COMMISSARIAT DU 1er DISTRICT', 0, -.52, -.03, .36, 'p_black', .04); b.pop()
@@ -159,7 +170,7 @@ def commissariat():
         if k == 'E': b.push(8.45, -.13, 0, -100); b.box(0, 1.1, -.025, .025, .01, 2.15, 'p_gray', .006); b.pop(); b.push(9, .02, 0, 180); b.text('PERSONNEL', 0, 2.42, -.01, .17, 'p_black', .01); b.pop()
         b.pop()
     H = 3.3; F = lambda *a: slab(b, *a); a, c, d, e = x0+.3, x1-.3, y0+.3, y1-.3
-    F(a, 17, d, 19, .004, 'carpet'); F(17, 27, y0, 19, .004, 'terrazzo'); F(27, c, d, 19, .004, 'plancher_use'); F(a, x1, 19, 21, .004, 'lino_old'); F(a, 19, 21, e, .004, 'beton_huile'); F(19, 24.5, 21, e, .004, 'beton_huile'); F(24.5, c, 21, e, .004, 'lino_old'); ceil(b, a, c, d, e, H, 'plafond_use')
+    F(a, 17, d, 19, .004, 'carpet'); F(17, 27, y0, 19, .004, 'terrazzo'); F(27, c, d, 19, .004, 'plancher_use'); F(a, x1, 19, 21, .004, 'lino_old'); F(a, 19, 21, e, .004, 'beton_huile'); F(19, 24.5, 21, e, .004, 'beton_huile'); F(24.5, c, 21, e, .004, 'lino_old'); [ceil(b, *q, H, 'plafond_use') for q in decoupe(a, c, d, e, (26., 28.72, 24.8, e))]
     door = lambda u, w=1.: (u, u+w, 0, 2.15)
     part(b, 17, d, 17, 19, H, 'w_police', 'w_police', [door(5.6), (1., 4.6, 1., 2.4)], side=1); part(b, 27, d, 27, 19, H, 'w_police', 'w_police', [(1., 4., 1., 2.4)])
     part(b, a, 19, c, 19, H, 'w_police', 'w_police', [door(3.), door(12.9, 1.1), door(20.)], side=-1); part(b, a, 21, c, 21, H, 'w_police', 'w_police', [door(8.2, 1.1), door(11.), (12.6, 14.6, 1., 2.2), door(17.2), door(23.)], leaf='p_gray')
@@ -196,22 +207,21 @@ def commissariat():
     b.push(21.7, 25.2); table(b, 1.7, .85, .75, 'metal', 'p_black'); b.box(-.2, .2, -.12, .12, .75, .79, 'plastic_k', .01); b.pop(); [(b.push(x, y, 0, r), chair(b, 'p_gray'), b.pop()) for x, y, r in ((21.7, 26.2, 0), (21.3, 24.2, 180), (22.2, 24.2, 170))]; b.tube([(21.7, 25.2, H), (21.7, 25.2, 2.2)], .008, 'p_black', 6); b.cyl(21.7, 25.2, 2.05, 2.2, .26, 'p_black', 24, .06, cap=False); b.cyl(21.7, 25.2, 2.08, 2.1, .16, 'lamp', 16); light(21.7, 25.2, 2.15, 60, .3, .3)
     # vestiaire
     for y in (22.2, 24.6, 27.): b.push(24.86, y, 0, 90); [(b.box(-.9+i*.45, -.46+i*.45, -.25, .25, .05, 2., 'p_blue', .008), [b.box(-.78+i*.45, -.58+i*.45, -.256, -.25, 1.7+j*.05, 1.72+j*.05, 'void') for j in range(3)], b.box(-.54+i*.45, -.51+i*.45, -.27, -.25, 1.05, 1.2, 'chrome')) for i in range(4)]; b.pop()
-    b.push(27.6, 25., 0, 90); b.box(-1.6, 1.6, -.2, .2, .42, .47, 'wood_l', .01); [b.box(x-.03, x+.03, -.15, .15, 0, .42, 'p_black') for x in (-1.3, 0, 1.3)]; b.pop(); [(b.push(29.85, y, 0, -90), cabinet(b, .9, 1.9, .5, 5, 'p_green'), b.pop()) for y in (23, 24, 26, 27)]; ceiling_panels(b, 24.5, 30.2, 21, e, H, 2, 2, 50)
+    ceiling_panels(b, 24.5, 30.2, 21, 23.2, H, 2, 1, 50)
     # salle de pause
     b.push(32.4, e); kitchen(b, 3.4); b.pop(); b.push(32.9, 24.4); table(b, 1.3, .8, .75, 'wood_l', 'p_black'); b.pop(); [(b.push(x, y, 0, r), chair(b, 'p_white'), b.pop()) for x, y, r in ((32.6, 25.1, 0), (33.2, 23.7, 180))]; b.push(30.75, 23.2, 0, 90); b.box(-.45, .45, -.4, .4, 0, 1.9, 'p_red', .02); b.card(-.38, .38, .7, 1.75, -.402, 'screen', 5); b.pop(); ceiling_panels(b, 30.2, c, 21, e, H, 1, 2, 50)
     plus_commissariat(b); roof(b, x0, x1, y0, y1, gh+fh, 'stone', 'concrete'); b.pop(); b.build()
 commissariat()
 # ================= SUPÉRETTE  x -25..-9  y -25..-11
 def superette():
-    x0, x1, y0, y1, gh, fh = -25, -9, -25, -11, 4.1, 3.2; b = MB('superette', C['03_superette']); b.push(0, 0, Z); s = dict(STY['brick'], w='brick_tan'); H = 3.35
+    x0, x1, y0, y1, gh, fh = -25, -9, -25, -11, 4.1, 3.4; b = MB('superette', C['03_superette']); b.push(0, 0, Z); s = dict(STY['brick'], w='brick_tan'); H = 3.35
     for k, (x, y, a, L) in SIDES(x0, x1, y0, y1).items():
         b.push(x, y, 0, a)
         if k == 'N': shopfront(b, L, gh, 'ÉPICERIE DU CARREFOUR', 'p_green', 12.6, 'fab_b', False, inner='w_shop', wallm='brick_tan'); glassdoor(b, 12.04, 1.12, 2.18, 92, 'p_green'); b.push(9.4, -.12, 0, 180); b.card(-.45, .45, .8, 1.7, -.012, 'posters', 5); b.pop(); b.push(3.4, -.12, 0, 180); b.card(-.45, .45, .8, 1.7, -.012, 'posters', 5); b.pop()
         elif k == 'E': o = [(1., 5., .6, 3.)]; b.wall(L, gh, 'brick_tan', 'w_shop', .3, o, cap=False); window(b, *o[0], 'p_green', False, 'concrete', False, None, 3); b.push(9.6, .015, 0, 180); b.card(-2.6, 2.6, .5, 3.1, 0, 'd_graffiti'); b.pop()
         else: b.wall(L, gh, 'brick_tan', 'w_shop', .3, cap=False)
-        b.box(0, L, 0, .12, gh-.1, gh+.06, 'concrete', .02); b.push(0, 0, gh); upper(b, L, 2, fh, s) if k != 'W' else b.wall(L, 2*fh, 'brick_tan', None, .3, cap=False); b.box(-.2, L+.2, 0, .3, 2*fh-.3, 2*fh+.02, 'concrete', .04); b.pop(); b.pop()
-    a, c, d, e = x0+.3, x1-.3, y0+.3, y1-.3; slab(b, a, c, d, y1, .004, 'damier_rouge'); ceil(b, a, c, d, e, H, 'plafond_use')
-    part(b, -14.6, d, -14.6, -21.2, H, 'w_shop', 'w_shop'); part(b, -14.6, -21.2, c, -21.2, H, 'w_shop', 'w_shop', [(1., 2., 0, 2.15)], leaf='p_gray', side=-1)
+        b.box(0, L, 0, .12, gh-.1, gh+.06, 'concrete', .02); b.push(0, 0, gh); upper(b, L, 2, fh, s, inner=lambda i: 'mur_blanc', fen=lambda i, k=k, L=L: baies(k, x0, x1, y0, y1, L, s, dict(face='N', n=4, bandes=[(5.7, 8.3)]))); b.box(-.2, L+.2, 0, .3, 2*fh-.3, 2*fh+.02, 'concrete', .04); b.pop(); b.pop()
+    a, c, d, e = x0+.3, x1-.3, y0+.3, y1-.3; slab(b, a, c, d, y1, .004, 'damier_rouge'); [ceil(b, *q, H, 'plafond_use') for q in decoupe(a, c, d, e, (-11.75, c, d, -20.8))]
     for x in (-22., -19.2, -16.4): b.push(x, -17.4, 0, 90); gondola(b, 5.); b.pop()
     for i in range(4): b.push(-23.4+i*2.42, -24.3, 0, 180); cooler(b, 2.4); b.pop()
     b.push(-24.45, -16.2, 0, 90)
@@ -223,37 +233,31 @@ def superette():
     for i, t in enumerate(('p_red', 'p_yellow', 'leaf', 'fab_y', 'car_red', 'leaf2')):  # étal de fruits
         x = -23.9+(i % 3)*.95; y = -12.55-(i//3)*.75; z = .62+(i//3)*.2; b.box(x, x+.9, y-.34, y+.34, z-.22, z, 'wood_l', .01); b.box(x+.05, x+.85, y-.3, y+.3, 0, z-.2, 'wood'); tas(b, FRUITS[i % 3], x+.45, y, z+.0, 7, 5, .112, .118, .98)
     for i in range(5): b.push(-15.2, -11.9+i*.0, .0+i*.14); b.tube([(-.2, -.14, .2), (.2, -.14, .2), (.2, .14, .2), (-.2, .14, .2), (-.2, -.14, .2)], .012, 'p_red', 6); b.box(-.19, .19, -.13, .13, .05, .19, 'p_red', .02); b.pop()
-    for i in range(16): w = rng.uniform(.3, .5); x, y = -13.6+(i % 6)*.72, -24.3+(i//6)*.0+(.62 if i % 2 else 0); z = (i//6)*.42; b.box(x-w/2, x+w/2, y-.2, y+.2, z, z+.4, 'wood_l', .01)
     for x, t in ((-22, 'BOISSONS'), (-19.2, 'ÉPICERIE'), (-16.4, 'HYGIÈNE')):
         for r in (0, 180): b.push(x, -14.4, 0, r); b.box(-.7, .7, -.01, 0, 2.45, 2.8, 'p_green'); b.text(t, 0, 2.625, -.012, .2, 'sign_w', .008); b.pop()
         [b.tube([(x+u, -14.4, 2.8), (x+u, -14.4, H)], .005, 'chrome', 4) for u in (-.6, .6)]
-    ceiling_panels(b, a, c, -21.2, e, H, 4, 3, 70); ceiling_panels(b, a, -14.6, d, -21.2, H, 3, 1, 60); ceiling_panels(b, -14.6, c, d, -21.2, H, 1, 1, 50)
+    ceiling_panels(b, a, c, -21.2, e, H, 4, 3, 70); ceiling_panels(b, a, -14.6, d, -21.2, H, 3, 1, 60); 0
     plus_superette(b); roof(b, x0, x1, y0, y1, gh+2*fh, 'brick_tan', 'concrete'); b.pop(); b.build()
 superette()
 # ================= IMMEUBLE + APPARTEMENT  x -27..-9  y 11..27
 def immeuble():
-    x0, x1, y0, y1, gh, fh, n = -27, -9, 11, 27, 4., 3.2, 5; b = MB('immeuble_appartement', C['04_immeuble_appartement']); b.push(0, 0, Z); s = STY['brick']; hx0, hx1 = -20, -16
+    x0, x1, y0, y1, gh, fh, n = -27, -9, 11, 27, 4., 3.4, 5; b = MB('immeuble_appartement', C['04_immeuble_appartement']); b.push(0, 0, Z); s = STY['brick']; hx0, hx1 = -20, -16
     for k, (x, y, a, L) in SIDES(x0, x1, y0, y1).items():
         b.push(x, y, 0, a)
         if k == 'S':
-            shopfront(b, 7, gh, 'PRESSING', 'p_blue', 3.5, 'fab_b', wallm='brick_red'); b.push(11, 0); shopfront(b, 7, gh, 'BARBIER', 'p_black', 3.5, None, False, wallm='brick_red', cell=6, inner='w_barber'); glassdoor(b, 2.94, 1.12, 2.18, 92, 'p_black'); b.push(.9, .02, 0, 180); poteau_barbier(b, 1.9); b.pop(); b.push(7, 0, 0, 180); barbier(b, 7); b.pop(); b.pop(); b.push(7, 0); b.wall(4, gh, 'brick_red', 'plaster', .3, [(1.3, 2.7, 0, 2.9)], cap=False, reveal='concrete')
+            shopfront(b, 7, gh, 'PRESSING', 'p_blue', 3.5, 'fab_b', False, wallm='brick_red', inner='mur_blanc'); glassdoor(b, 2.94, 1.12, 2.18, 92, 'p_blue'); b.push(11, 0); shopfront(b, 7, gh, 'BARBIER', 'p_black', 3.5, None, False, wallm='brick_red', cell=6, inner='w_barber'); glassdoor(b, 2.94, 1.12, 2.18, 92, 'p_black'); b.push(.9, .02, 0, 180); poteau_barbier(b, 1.9); b.pop(); b.push(7, 0, 0, 180); barbier(b, 7); b.pop(); b.pop(); b.push(7, 0); b.wall(4, gh, 'brick_red', 'plaster', .3, [(1.3, 2.7, 0, 2.9)], cap=False, reveal='concrete')
             b.box(1.05, 1.3, -.05, .12, 0, 3.1, 'concrete', .02); b.box(2.7, 2.95, -.05, .12, 0, 3.1, 'concrete', .02); b.box(.95, 3.05, -.05, .3, 3.1, 3.4, 'concrete', .03); glassdoor(b, 1.33, 1.34, 2.3, 95, 'wood'); b.box(1.3, 2.7, -.2, -.07, 2.3, 2.38, 'wood'); b.face([(2.7, -.13, 2.38), (1.3, -.13, 2.38), (1.3, -.13, 2.9), (2.7, -.13, 2.9)], 'glass'); b.push(2, .02, 0, 180); b.text('12', 0, 3.25, -.29, .2, 'p_black', .01); b.pop(); b.box(3.05, 3.2, 0, .03, 1.3, 1.65, 'chrome', .006); b.box(1.9, 2.1, .02, .2, 3.45, 3.7, 'lamp', .03); b.pop()
         else: q = L/3; o = [((j+.5)*q-.7, (j+.5)*q+.7, 1.1, 2.9) for j in range(3)]; b.wall(L, gh, 'brick_red', None, .3, o, cap=False); [window(b, *w, 'p_white', True, 'concrete', True, 'concrete') for w in o]
-        real = {'S': lambda u, i: not (i == 0 and u < 11), 'E': lambda u, i: i != 0, 'N': lambda u, i: not (i == 0 and u > 11), 'W': lambda u, i: True}[k]
-        b.box(0, L, 0, .12, gh-.14, gh+.04, 'concrete', .02); b.push(0, 0, gh); upper(b, L, n, fh, s, real, lambda i: 'w_apart' if i == 0 else None); b.box(-.2, L+.2, 0, .34, n*fh-.35, n*fh+.02, 'concrete', .04); [b.box(u-.07, u+.07, 0, .28, n*fh-.65, n*fh-.35, 'concrete', .02) for u in np.arange(.4, L, .8)]
+        real = {'S': lambda u, i: False, 'E': lambda u, i: i != 0, 'N': lambda u, i: 7 < u < 11, 'W': lambda u, i: not 5.9 < u < 10.1}[k]
+        b.box(0, L, 0, .12, gh-.14, gh+.04, 'concrete', .02); b.push(0, 0, gh); upper(b, L, n, fh, s, real, lambda i: 'w_apart' if i == 0 else 'mur_blanc', fen=lambda i, k=k, L=L: baies(k, x0, x1, y0, y1, L, s, dict(face='S', n=4, bandes=[(5.7, 10.3)])) if i else None); b.box(-.2, L+.2, 0, .34, n*fh-.35, n*fh+.02, 'concrete', .04); [b.box(u-.07, u+.07, 0, .28, n*fh-.65, n*fh-.35, 'concrete', .02) for u in np.arange(.4, L, .8)]
         if k == 'W': pass
         b.pop()
         if k == 'N': b.push(0, 0, gh); fire_escape(b, L*.33, 0, fh, n); b.pop()
         b.pop()
     # hall et escalier
-    a, c, d, e = x0+.3, x1-.3, y0+.3, y1-.3; F1 = gh; CE = gh+fh-.3; slab(b, hx0, hx1, y0, 22, .004, 'damier'); [part(b, x, d, x, 22, gh+fh-.3 if x == hx0 else gh, 'w_apart' if x == hx0 else 'plaster', 'plaster' if x == hx0 else 'w_apart') for x in (hx0, hx1)]; part(b, hx0, 22, hx1, 22, gh+fh-.3, 'w_apart')
-    slab(b, hx0, hx1, d, 17, F1, 'damier'); ceil(b, hx0, hx1, d, 17, F1-.25, 'platre_vieux'); b.box(hx0, hx1, 17, 17.06, F1-.25, F1, 'wood'); ceil(b, hx0, hx1, d, 22, CE, 'platre_vieux')
-    N = 12; r = gh/(2*N); g = .29; ys = 17.
-    for i in range(N): b.box(-17.95, -16.06, ys+i*g, ys+(i+1)*g+.03, max(0, i*r-.15), (i+1)*r, 'wood', .008)
-    yl = ys+N*g; b.box(hx0+.06, hx1-.06, yl, 21.94, gh/2-.2, gh/2, 'wood', .008)
-    for i in range(N): b.box(-19.94, -18.05, yl-(i+1)*g-.03, yl-i*g, gh/2+max(-.2, i*r-.2), gh/2+(i+1)*r, 'wood', .008)
-    b.tube([(-18.02, ys, .95), (-18.02, yl, gh/2+.95)], .028, 'wood'); b.tube([(-18.0, yl, gh/2+.95), (-18.0, ys, gh+.95)], .028, 'wood'); [b.cyl(-18.02, ys+(i+.5)*g, (i+1)*r, (i+.5)*r+.95, .011, 'p_black', 6, cap=False) for i in range(N)]; [b.cyl(-18., yl-(i+.5)*g, gh/2+(i+1)*r, gh/2+(i+.5)*r+.95, .011, 'p_black', 6, cap=False) for i in range(N)]
-    b.tube([(-18, 17, gh+.95), (-16.06, 17, gh+.95)], .028, 'wood'); [b.cyl(x, 17, gh, gh+.95, .011, 'p_black', 6, cap=False) for x in np.arange(-17.95, -16.1, .13)]
+    a, c, d, e = x0+.3, x1-.3, y0+.3, y1-.3; F1 = gh; CE = gh+fh-.3; ye = 21.3; slab(b, hx0, hx1, y0, ye, .004, 'damier')  # escalier et ascenseur au fond du hall : zones/quartiers.py (q13)
+    part(b, hx0, d, hx0, ye, gh-.25, 'plaster', 'plaster', [(8.95, 9.85, 0, 2.1)], 'wood'); part(b, hx1, d, hx1, ye, gh-.25, 'plaster', 'plaster', [(8.95, 9.85, 0, 2.1)], 'wood'); b.push(0, 0, F1); part(b, hx0, d, hx0, ye, fh-.3, 'w_apart', 'plaster', [(7.1, 8., 0, 2.1)], 'wood'); b.pop()
+    b.box(hx0, hx1, d, ye, F1-.25, F1, 'platre_vieux', 0, '', 'damier'); ceil(b, hx0, hx1, d, ye, CE, 'platre_vieux'); b.box(hx1-.06, hx1+.06, d, ye, gh-.25, gh, 'plaster'); b.box(hx0-.06, hx0+.06, d, ye, gh-.25, gh, 'plaster')
     b.push(hx0+.07, 13.4, 0, 90); [b.box(-.8+i*.33, -.49+i*.33, -.12, 0, .95+j*.28, 1.21+j*.28, 'metal', .006) for i in range(5) for j in range(3)]; b.pop(); b.push(-16.5, 12.3); plant(b, 1.2); b.pop(); b.box(-18.15, -17.85, 13.5, 13.8, gh-.33, gh-.25, 'lamp', .02); light(-18, 13.6, gh-.2, 70, .4, .4); b.box(-18.15, -17.85, 14.5, 14.8, CE-.08, CE, 'lamp', .02); light(-18, 14.6, CE, 70, .4, .4); light(-18, 19.5, CE, 60, .5, .5)
     # appartement
     H = fh-.3; b.push(0, 0, F1); w = 'plaster'; X = hx1
@@ -273,14 +277,14 @@ def immeuble():
 immeuble()
 # ================= AUTRES IMMEUBLES
 
-building('tour_bureaux', 50, 75, 11, 33, 10, 'modern', {'S': [('BANQUE NOVA', 2, banque), 'AGENCE', 'GALERIE']}, awn=None, blind='', acs=0)
+building('tour_bureaux', 50, 75, 11, 33, 10, 'modern', {'S': [('BANQUE NOVA', 2, banque), ('TÉLÉPHONIE', 1, vide), ('NOVA TOWER', 1, vide)]}, awn=None, blind='', acs=0, fh=3.4, plat=dict(face='S', n=6, bandes=[(5.70, 8.30), (13.70, 16.30)]))
 
-building('cafe', -43, -27, 11, 27, 3, 'stucco', {'S': [('CAFÉ MIRADOR', 1, cafe), 'FLEURS']}, wall='stucco_o', awn='fab_y', blind='E')
-building('hotel', -75, -43, 11, 30, 7, 'stone', {'S': [('HÔTEL AURORA', 1, hotel), 'TABAC', 'OPTIQUE']}, blind='')
-building('nord_ouest_a', -27, -9, 32, 60, 4, 'stucco', {'E': [('LAVERIE', 1, laverie), 'PIZZA ROMA', ('TATOUAGE', 1, tatoueur)]}, wall='stucco')
-building('sud_ouest_b', -75, -41, -31, -11, 6, 'brick', {'N': ['QUINCAILLERIE', ('BOXE CLUB', 1, boxe), 'NOUILLES']}, wall='brick_dark', tank=True, fesc='N')
-building('sud_ouest_c', -25, -9, -60, -31, 3, 'stucco', {'E': [('GARAGE NITRO', 1, garage), 'PRIMEUR', 'COUTURE']}, wall='stucco_b')
-building('sud_est_a', 35, 53, -29, -11, 5, 'brick', {'N': [('BAR LE PHARE', 1, bar), ('DISQUES', 1, disquaire)]}, tank=True, fesc='N', awn='fab_b')
+building('cafe', -43, -27, 11, 27, 3, 'stucco', {'S': [('CAFÉ MIRADOR', 1, cafe), ('FLEURS', .55, vide), ('LE MIRADOR', .45, vide)]}, wall='stucco_o', awn='fab_y', blind='E', fh=3.4, plat=dict(face='S', n=4, bandes=[(5.70, 10.30)]))
+building('hotel', -75, -43, 11, 30, 7, 'stone', {'S': [('HÔTEL AURORA', 1, hotel), ('AURORA CHAMBRES', 1, vide), ('PHARMACIE', 1, vide)]}, blind='', fh=3.4, plat=dict(face='S', n=7, bandes=[(5.70, 13.30)]))
+building('nord_ouest_a', -27, -9, 32, 60, 4, 'stucco', {'E': [('LAVERIE', 1, laverie), ('PIZZA ROMA', .62, vide), ('LE 32', .38, vide), ('TATOUAGE', 1, tatoueur)]}, wall='stucco', fh=3.4, plat=dict(face='E', n=6, bandes=[(5.70, 12.30)]))
+building('sud_ouest_b', -75, -41, -31, -11, 6, 'brick', {'N': [('QUINCAILLERIE', .62, vide), ('LE MARCEAU', .38, vide), ('BOXE CLUB', 1, boxe), ('NOUILLES', 1, vide)]}, wall='brick_dark', tank=True, fesc='N', fh=3.4, plat=dict(face='N', n=8, bandes=[(5.70, 14.30)]))
+building('sud_ouest_c', -25, -9, -60, -31, 3, 'stucco', {'E': [('GARAGE NITRO', 1, garage), ('PRIMEUR', 1, vide), ('COUTURE', .62, vide), ('LE 47', .38, vide)]}, wall='stucco_b', fh=3.4, plat=dict(face='E', n=7, bandes=[(5.70, 10.30)]))
+building('sud_est_a', 35, 53, -29, -11, 5, 'brick', {'N': [('BAR LE PHARE', 1, bar), ('DISQUES', 1, disquaire)]}, tank=True, fesc='N', awn='fab_b', fh=3.4, portes={'S': (1.6, 12.2)}, plat=dict(face='N', n=4, bandes=[(5.70, 12.30)]))
 # ================= PARC x 9..33 y -42..-11
 b = MB('parc', C['01_rues']); b.push(0, 0, Z); slab(b, 9.4, 33, -42, -11.4, .006, 'grass')
 for q in ((9.4, 33, -28, -25.4), (19.8, 22.4, -42, -11.4)): slab(b, *q, .012+.002*(q[0] > 10), 'gravel')
