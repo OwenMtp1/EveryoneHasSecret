@@ -5,10 +5,10 @@ import props as _p, props2 as _p2
 _SZ = json.load(open(os.path.join(TEX, 'tailles.json'))); m('brick_white', 'brick_white')
 for _d in D.values():
     if _d['tex'] in _SZ: _d['size'] = _SZ[_d['tex']]
-DIMS = json.load(open(os.path.join(HERE, '..', 'modeles', 'objets.json'))); DIMS2 = {**json.load(open(os.path.join(HERE, '..', 'modeles', 'objets2.json'))), **json.load(open(os.path.join(HERE, '..', 'modeles', 'objets3.json'))), **json.load(open(os.path.join(HERE, '..', 'modeles', 'objets5.json')))}; DIMS.update({k: v for k, v in DIMS2.items() if k not in DIMS}); INST, _me = [], {}
+DIMS = json.load(open(os.path.join(HERE, '..', 'modeles', 'objets.json'))); DIMS2 = {**json.load(open(os.path.join(HERE, '..', 'modeles', 'objets2.json'))), **json.load(open(os.path.join(HERE, '..', 'modeles', 'objets3.json'))), **json.load(open(os.path.join(HERE, '..', 'modeles', 'objets5.json'))), **json.load(open(os.path.join(HERE, '..', 'modeles', 'objets6.json')))}; DIMS.update({k: v for k, v in DIMS2.items() if k not in DIMS}); INST, _me = [], {}
 def maille(slug):
     if not _me:
-        for f_ in ('objets', 'objets2', 'objets3', 'objets5'):
+        for f_ in ('objets', 'objets2', 'objets3', 'objets5', 'objets6'):
             with bpy.data.libraries.load(os.path.join(HERE, '..', 'modeles', f_+'.blend')) as (a, b): b.meshes = [n for n in a.meshes if n in DIMS and n not in _me]; noms = list(b.meshes)
             for n, me in zip(noms, b.meshes): _me[n] = me; me.use_fake_user = False
     return _me[slug]
@@ -136,3 +136,4 @@ def _soft2(s, x0, x1, y0, y1, z0, z1, mt, e=.35, n=12):
     if mt in ('leaf', 'leaf2', 'leaf3'): buisson(s, (x0+x1)/2, (y0+y1)/2, z0-(z1-z0)*.12, (x1-x0+y1-y0)/4*1.12, (z1-z0)*1.25, 'feuilles_a' if mt == 'leaf' else 'feuilles_b')
     else: _soft(s, x0, x1, y0, y1, z0, z1, mt, e, n)
 MB.soft = _soft2
+exec(compile(open(os.path.join(HERE, 'objets6.py')).read(), 'objets6.py', 'exec'))

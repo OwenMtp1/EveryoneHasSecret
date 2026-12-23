@@ -11,7 +11,7 @@ m('asphalt', 'asphalt', size=4); m('sidewalk', 'sidewalk', size=3); m('curb', 'c
 m('grass', 'grass', size=3); m('dirt', 'dirt', size=2); m('gravel', 'gravel', size=3); m('bark', 'bark', size=1); m('deck', 'deck', size=1.6)
 m('brick_red', 'brick_red'); m('brick_tan', 'brick_tan'); m('brick_dark', 'brick_dark'); m('brick_white', 'brick_tan', 'f2efe8', 2)
 m('stucco', 'stucco', size=3); m('stucco_o', 'stucco', 'e0a878', 3); m('stucco_b', 'stucco', '9fb4bd', 3); m('stone', 'stone', size=2.4); m('metro', 'metro', size=1.2)
-m('plaster', 'plaster', size=3); m('plaster_g', 'plaster', 'b9c4c4', 3); m('plaster_b', 'plaster', '6f8ba0', 3); m('plaster_t', 'plaster', 'd9b48c', 3); m('plaster_s', 'plaster', '8fa088', 3)
+m('plaster', 'plaster', size=3); m('plaster_g', 'plaster', 'b9c4c4', 3); m('plaster_b', 'plaster', '6f8ba0', 3); m('plaster_t', 'plaster', 'e6dac6', 3); m('plaster_s', 'plaster', '8fa088', 3)
 m('parquet', 'parquet', size=2); m('wood', 'wood', size=1.2); m('wood_l', 'wood_light', size=1.2); m('wood_w', 'painted', 'f2f0ea', 1); m('tile', 'tile_floor', size=1.2); m('vinyl', 'vinyl', size=1.2); m('ceiling', 'ceiling', size=1.2); m('carpet', 'carpet', size=2)
 m('fab_g', 'fabric', '7d8790', .5); m('fab_b', 'fabric', '3f5872', .5); m('fab_r', 'fabric', 'a8492f', .5); m('fab_w', 'fabric', 'f0ece2', .5); m('fab_y', 'fabric', 'd0a040', .5); m('fab_k', 'fabric', '2b2d31', .5)
 m('metal', 'metal', size=1, metal=1.); m('shutter', 'shutter', size=1.2, metal=.6)

@@ -65,3 +65,7 @@ Les scripts attendent `bpy`, `numpy`, `scipy`, `pillow`, et `@gltf-transform` po
 - `node web/site.mjs <dossier>` lit `web/data` et écrit le site : un fichier par objet, véhicule, habitant ou pièce ; variantes téléphone dans `data/m` ; collisions en dalles de 32 ou 64 m avec arbre de recherche déjà calculé (`k_*`) ; silhouettes de la ville lointaine (`loin.bin`). Il attend `@gltf-transform`, `meshoptimizer`, `sharp` dans `/tmp/gt` et `three@0.170`, `three-mesh-bvh@0.8.3` dans `/tmp/gt3`.
 - `web/jeu.js` charge les quartiers à l'approche et les retire de la mémoire en s'éloignant (`majZones`, `majDalles`, `majImm`). La page n'est plus prévue pour tourner directement sur `web/data` : passer par `site.mjs`.
 - Résolution, ombres et distances baissent toutes seules si l'appareil peine (`adapte`).
+
+## Physique et conduite
+- `web/physique.js` : murs solides même à grande vitesse (avance par pas de 32 cm), dérapages, chocs entre véhicules, tôle froissée, passants renversés qui se relèvent. Les objets de rue (lampadaires, poubelles, bancs, bornes, distributeurs de journaux, bennes) se renversent selon leur masse, calculée par `cassable` dans `web/site.mjs`, et reviennent quand on s'est éloigné de 150 m. Les petites plantes n'ont plus de collision.
+- `scripts/modeles6.py` prépare les meubles réalistes (`modeles/objets6.blend`), `scripts/objets6.py` les pose à la place des formes simples, `scripts/bois6.py` refait le bois. Auteurs dans `modeles/credits.json` (CC BY 4.0).

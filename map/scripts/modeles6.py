@@ -1,0 +1,11 @@
+"""Meubles réalistes (Objaverse / Sketchfab, CC BY 4.0) -> modeles/objets6.blend + objets6.json. python3 modeles6.py <dossier des glb>
+Même traitement que modeles5.py ; angle = rotation qui met la face avant vers -y (dossier, tête de lit, mur vers +y)."""
+import os; H_ = os.path.dirname(os.path.abspath(__file__)); s = open(H_+'/modeles5.py').read()
+i = s.index('L = dict('); j = s.index('\n', i); s = s[:i]+"""L = {'403c4a': ('lit_double', .95, 7000, 0), 'ea1152': ('lit_simple', .52, 3500, 0), '3b2ccb': ('lit_fer', 1.15, 5000, 0), '2071bd': ('frigo', 1.78, 2000, 0), '132a8e': ('wc', .80, 4500, 0), '0c183e': ('lavabo', 1.02, 4500, 0), 'e2c6a8': ('douche', 2.16, 7000, 0), '22e187': ('baignoire', 2.1, 7000, 0), 'f90d4f': ('tele_plate', .78, 1800, 0), 'eb605b': ('distri_cafe', 1.75, 4500, 0), '242eaa': ('distri_boissons', 2.05, 2200, 0), '4b88c4': ('fontaine_eau', 1.38, 2200, 0), 'cd6f90': ('classeur', 1.05, 2000, 0), '41f55a': ('casier', 1.9, 1800, 2), '9eebb4': ('photocopieur', 1.15, 1800, 0), '33eb25': ('lampadaire_int', 1.65, 2600, 0), 'd683fc': ('lampe_bureau', .46, 1500, 0), '75aa95': ('biblio', 2.35, 3000, 0), 'db0301': ('chaise_bureau', 1.02, 5000, 0), '29c10e': ('chaise_bureau_b', 1.0, 3500, 0), 'ac92f6': ('canape_clair', .82, 7000, 0), '80edec': ('canape_gris', .80, 3900, 0), '90be72': ('canape_cuir', .78, 8000, 0), 'e46dea': ('cuisine_evier', 1.22, 3000, 0)}
+ANG = dict(ea1152=90, f90d4f=-90, e46dea=-90); ANG['22e187'] = -90; DOS = ('3b2ccb', 'db0301', '29c10e')"""+s[j:]
+a = "o = bpy.context.view_layer.objects.active; bm = bmesh.new()"; assert a in s
+s = s.replace(a, """o = bpy.context.view_layer.objects.active; V_ = np.array([v.co for v in o.data.vertices]); an = ANG.get(f, 0)
+    if f in DOS: c_ = (V_.min(0)+V_.max(0))/2; q_ = V_[V_[:, 2] > V_[:, 2].min()+.8*np.ptp(V_[:, 2])].mean(0)-c_; an = 90-round(np.degrees(np.arctan2(q_[1], q_[0]))/(1 if f != '3b2ccb' else 90))*(1 if f != '3b2ccb' else 90); print(f, 'angle', an)
+    o.data.transform(Matrix.Rotation(np.radians(an), 4, 'Z')); o.data.update(); bpy.context.view_layer.update(); bm = bmesh.new()""")
+s = s.replace("startswith('corbeille')", "startswith('jamais')").replace('objets5', 'objets6')
+exec(compile(s, 'modeles6', 'exec'))

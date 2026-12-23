@@ -136,3 +136,4 @@ def module(nom):
                 if z > -5 and k > .05 and s in DIMS and k: O3(b, s, x if x >= 0 else w*RW+x, y, a, z, k)
         MODS[nom] = mk('logement_'+nom, g, '12_logements')
     return MODS[nom]
+exec(compile(open(os.path.join(HERE, 'objets6.py')).read(), 'objets6.py', 'exec'))
