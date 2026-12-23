@@ -38,6 +38,7 @@ Les scripts attendent `bpy`, `numpy`, `scipy`, `pillow`, et `@gltf-transform` po
 - Véhicules : 3D models by vinish.dev (https://vinish.dev/free-3d-models/), CC BY 4.0, allégés et découpés. **Garder ce crédit dans tout jeu qui les utilise.**
 - Personnages et capture de mouvement : Microsoft Rocketbox, licence MIT.
 - Textures et objets : Poly Haven (CC0). Usure, égouts, coulures, graffitis : ambientCG (CC0). Coupes : MakeHuman (CC0).
+- Arbres, palmiers et mobilier de rue (Sketchfab via Objaverse, **CC BY 4.0, crédit obligatoire**, liens dans `modeles/credits.json`) : evolveduk (Coconut Palm, Beech tree, Curly Palm, Maple Tree, Date Palm) ; Lukas Petr (Yellow Rusted Hydrant) ; Mattyew (Goldfinger Parking Meter (Q's Lab)) ; YJ_ (dumpster) ; Raphael Escamilla (Green City Trash Can) ; bpcrews (Modern Street Props) ; Fayruso (American fire hydrant) ; louis-muir (American Traffic Light) ; aliyeredon (Realistic Tree Vol.1, Realistic Tree Vol.2) ; thethieme (Dumpster (Old and weathered)) ; Caboose3d (Newspaper Dispenser).
 - Marques et noms : inventés.
 
 ## Circulation et passants
@@ -51,3 +52,10 @@ Les scripts attendent `bpy`, `numpy`, `scipy`, `pillow`, et `@gltf-transform` po
 - Tours Hélice (34 étages) et Panorama (23 étages) ouvertes dans `q6` ; bureaux en mezzanine dans les entrepôts de `q9` ; tour de contrôle et miradors accessibles.
 - Restent des volumes d'un seul tenant, sans étage à remplir : hangars, gare, cathédrale, halle, grange, tribunes, silos.
 - Après un export de `q1`, relancer `web/reseau.py`.
+
+## Rendu réaliste
+- `web/lumiere.py` calcule par lancer de rayons un volume de lumière (`web/data/lumiere.bin`, une mesure tous les 2 m sur 8 hauteurs) : ciel visible, rebond du soleil, lampes. `web/rendu.js` s'en sert pour assombrir ruelles et porches, éclairer les pièces et masquer les reflets. À relancer en dernier, après tous les exports.
+- `web/traces.py` dessine l'usure des chaussées (`web/data/routes.webp`) : voies polies par les pneus, huile, reprises de bitume.
+- `scripts/textures5.py` refait bitume, trottoirs, briques, enduits et béton à partir de photos ; `scripts/feuilles5.py <dossier des rameaux d'origine>` densifie le feuillage.
+- `scripts/arbres.py` et `scripts/modeles5.py` préparent les arbres et le mobilier de rue (`modeles/arbres_jeu.npz`, `modeles/objets5.blend`).
+- Carrosseries : vernis avec reflets du ciel, des façades et de la chaussée (`laque` dans `web/rendu.js`).

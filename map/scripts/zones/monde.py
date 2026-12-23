@@ -60,7 +60,11 @@ b.build()
 sl = mk('lampadaire', streetlight, U); [put(sl, U, x, y, a, 1., z) for x, y, z, a in lamp]
 tv = [mk('arbre_ville_%d' % i, tree, T, i+11, h, n, l) for i, (h, n, l) in enumerate(((7.4, 2600, 'leaf'), (6.2, 2200, 'leaf2'), (8.6, 3000, 'leaf')))]
 D['leaf3'] = dict(D['leaf'], tint='a8542c'); te = mk('arbre_erable', tree, T, 21, 7., 2600, 'leaf3'); r = random.Random(3)
-for i, (x, y, z, q) in enumerate(arbres): put(te if q == 'r' and i % 2 else tv[i % 3], T, x, y, r.uniform(0, 360), r.uniform(.75, 1.05), z)
+from objets3d import arbre_jeu
+pl = [mk('arbre_palmier_%d' % i, lambda b, e, h, g: arbre_jeu(b, e, h, g), T, e, h, i+3) for i, (e, h) in enumerate((('dattier', 11.), ('cocotier', 12.5), ('palmier', 9.), ('dattier', 13.)))]
+for i, (x, y, z, q) in enumerate(arbres):
+    if q == 't' or (q == 'v' and y < -440): put(pl[(i % 2)*3 if q == 't' else 1+i % 2], T, x, y, r.uniform(0, 360), r.uniform(.85, 1.1), z)
+    else: put(te if q == 'r' and i % 2 else tv[i % 3], T, x, y, r.uniform(0, 360), r.uniform(.75, 1.05), z)
 # --------- forêts et bosquets
 PADS = [(-90, 90, -75, 75), (-460, -190, 8, 215), (230, 495, -235, -5), (90, 460, 165, 350), (-475, -290, -210, -45), (-260, -40, -350, -160), (215, 590, -620, -480), (560, 1100, -420, 420), (-900, -485, 20, 360), (-270, -50, -660, -480), (20, 240, 24, 214), (240, 476, 24, 214), (-196, -22, 26, 246), (-474, -262, -462, -200), (24, 236, -462, -22), (240, 476, -462, -228), (-474, -206, 216, 392)]
 libre = lambda x, y: not any(a < x < b_ and c_ < y < d_ for a, b_, c_, d_ in PADS); R_ = np.random.default_rng(8); N = 9000; X_ = R_.uniform(-1050, 1120, N*3); Y_ = R_.uniform(-470, 900, N*3); H_ = PL.sol(X_, Y_); dm = np.full(len(X_), 1e9)

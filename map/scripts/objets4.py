@@ -57,7 +57,7 @@ _rayon = rayon
 def rayon(b, w, d=.4, h=2.0, n=5, c='p_white', prods=True):
     if c in ('p_gray', 'inox') and not prods: fit(b, 'steel_frame_shelves_03' if w > 1.5 else 'worn_metal_rack', w, max(d, .45), h, dos=True)
     else: _rayon(b, w, d, h, n, c, prods)
-def cadre(b, x, y, a, k, w=.7, h=.5, z=1.6): P(b, x, y, a, poster, w, h, z, k % 16, ('wood', 'p_black', 'laiton')[k % 3])
+def cadre(b, x, y, a, k, w=.7, h=.5, z=1.6): P(b, x, y, a, poster, w, h, z, (k % 16 if k % 16 not in (2, 3) else k % 2), ('wood', 'p_black', 'laiton')[k % 3])
 def chesterfield(b, w=2., c='cuir_brown'):
     if c == 'cuir_green': O3(b, pick(('modern_arm_chair_01', 'mid_century_lounge_chair', 'ArmChair_01')), k=.95)
     else: O3(b, 'sofa_03', k=w/2.45); O3(b, 'throw_pillows_01', .35, .06, 4, .44, .8)

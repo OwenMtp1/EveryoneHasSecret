@@ -20,6 +20,7 @@ def baies(k, x0, x1, y0, y1, L, s, plat):
     if k in plat['face']+dict(S='N', N='S', E='W', W='E')[plat['face']]: w = (L-.6)/plat['n']; return [(.3+(i+q)*w, False) for i in range(plat['n']) for q in ((.5,) if s['ww'] > 2 else (.27, .73))]
     f = plat['face']; q = [(a, c) for a, c in plat['bandes']] if (f, k) in (('S', 'W'), ('N', 'E'), ('E', 'S'), ('W', 'N')) else [(L-c, L-a) for a, c in plat['bandes']]; h = s['ww']/2
     v = [((a+c)/2, False) for a, c in q if c-a < 4.4]+[(a+(c-a)*t, False) for a, c in q if c-a >= 4.4 for t in ((.27, .73) if s['ww'] < 2 else (.5,))]; nb = max(1, round((L-.8)/s['bay'])); return v+[(u, True) for u in [(j+.5)*L/nb for j in range(nb)] if all(u+h < a-.1 or u-h > c+.1 for a, c in q)]
+_rw = random.Random(31); m('store_c', 'mur_lisse', 'd9cfb8', 2.); m('store_g', 'mur_lisse', '9a958c', 2.); m('store_v', 'shutter', 'd8d5cc', .9, metal=0.); m('voilage', 'fabric', 'e4ddcf', .5)
 # ---------- éléments de façade (repère u, n, z)
 def window(b, u0, u1, z0, z1, fr='p_white', sash=True, sill='concrete', fake=True, lintel=None, nv=1):
     f = .055; [b.box(u, u+f, -.17, -.10, z0, z1, fr, .006) for u in (u0, u1-f)]; [b.box(u0+f, u1-f, -.17, -.10, z, z+f, fr, .006) for z in (z0, z1-f)]
@@ -27,6 +28,12 @@ def window(b, u0, u1, z0, z1, fr='p_white', sash=True, sill='concrete', fake=Tru
     for i in range(1, nv): u = u0+(u1-u0)*i/nv; b.box(u-.025, u+.025, -.165, -.11, z0+f, z1-f, fr)
     b.face([(u1-f, -.138, z0+f), (u0+f, -.138, z0+f), (u0+f, -.138, z1-f), (u1-f, -.138, z1-f)], 'verre_ext'); b.face([(u0+f, -.142, z0+f), (u1-f, -.142, z0+f), (u1-f, -.142, z1-f), (u0+f, -.142, z1-f)], 'verre_int')
     if sill: b.box(u0-.08, u1+.08, -.12, .07, z0-.09, z0, sill, .012)
+    if not fake and z1-z0 > .9 and u1-u0 < 4.3: # stores, voilages et rideaux derrière les vraies fenêtres
+        for i in range(max(1, nv if u1-u0 > 1.6 else 1)):
+            n_ = max(1, nv if u1-u0 > 1.6 else 1); a, c = u0+f+(u1-u0-2*f)*i/n_, u0+f+(u1-u0-2*f)*(i+1)/n_; q_ = _rw.random(); h_ = z1-(z1-z0)*_rw.choice((.22, .35, .5, .7, .95))
+            if q_ < .30: b.box(a+.01, c-.01, -.205, -.198, h_, z1-.03, _rw.choice(('store_c', 'store_c', 'store_g')), 0, 'xX')
+            elif q_ < .46: b.box(a+.01, c-.01, -.215, -.20, h_, z1-.03, 'store_v', 0, 'xX')
+            elif q_ < .62: [b.grid([[(p_+w_*k_/5, -.21+.02*math.sin(k_*2.2), z_) for k_ in range(6)] for z_ in (z0+.04, z1-.04)], 'voilage', True) for p_, w_ in ((a, (c-a)*.3), (c-(c-a)*.3, (c-a)*.3))]
     if lintel: b.box(u0-.12, u1+.12, -.05, .035, z1, z1+.2, lintel, .01)
     if fake:
         d = -.75; k = rng.random(); lit = rng.random() < .22; q = lambda a, c, e, g, n, mt: b.face([(c, n, e), (a, n, e), (a, n, g), (c, n, g)], mt)

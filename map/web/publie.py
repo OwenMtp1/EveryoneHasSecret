@@ -12,7 +12,7 @@ for f in sorted(os.listdir(D)):
     elif re.match(r'tx_(asphalt|sidewalk|feuilles|foret|grass|bark|concrete|brick|roche|sable|neige|sol_foret|herbe|tole|metal|stone|stucco|dirt|gravel|paint)', f) and f.endswith('_c.webp'): G.setdefault('dehors', []).append(f)
     elif re.match(r'tx_.*_c\.webp$', f): G.setdefault('matieres', []).append(f)
     elif re.match(r'tx_.*_[nr]\.webp$', f): G.setdefault('reliefs', []).append(f)
-    else: ecrit(f, open(D+f, 'rb').read(), f.endswith('.glb'))
+    else: ecrit(f, open(D+f, 'rb').read(), f.endswith('.glb') or f == 'lumiere.bin')
 for g, F in G.items():
     b = b''
     for f in F: d = open(D+f, 'rb').read(); idx[f] = [g+'.glb', len(b), len(d)]; b += d

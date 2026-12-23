@@ -5,10 +5,10 @@ import props as _p, props2 as _p2
 _SZ = json.load(open(os.path.join(TEX, 'tailles.json'))); m('brick_white', 'brick_white')
 for _d in D.values():
     if _d['tex'] in _SZ: _d['size'] = _SZ[_d['tex']]
-DIMS = json.load(open(os.path.join(HERE, '..', 'modeles', 'objets.json'))); DIMS2 = {**json.load(open(os.path.join(HERE, '..', 'modeles', 'objets2.json'))), **json.load(open(os.path.join(HERE, '..', 'modeles', 'objets3.json')))}; DIMS.update({k: v for k, v in DIMS2.items() if k not in DIMS}); INST, _me = [], {}
+DIMS = json.load(open(os.path.join(HERE, '..', 'modeles', 'objets.json'))); DIMS2 = {**json.load(open(os.path.join(HERE, '..', 'modeles', 'objets2.json'))), **json.load(open(os.path.join(HERE, '..', 'modeles', 'objets3.json'))), **json.load(open(os.path.join(HERE, '..', 'modeles', 'objets5.json')))}; DIMS.update({k: v for k, v in DIMS2.items() if k not in DIMS}); INST, _me = [], {}
 def maille(slug):
     if not _me:
-        for f_ in ('objets', 'objets2', 'objets3'):
+        for f_ in ('objets', 'objets2', 'objets3', 'objets5'):
             with bpy.data.libraries.load(os.path.join(HERE, '..', 'modeles', f_+'.blend')) as (a, b): b.meshes = [n for n in a.meshes if n in DIMS and n not in _me]; noms = list(b.meshes)
             for n, me in zip(noms, b.meshes): _me[n] = me; me.use_fake_user = False
     return _me[slug]
@@ -38,7 +38,10 @@ def extincteur(b): O3(b, 'korean_fire_extinguisher_01', 0, -.22, k=.95); b.box(-
 def camera(b, z=2.8): O3(b, 'security_camera_02', z=z)
 def horloge(b, z=2.4, r=.17): O3(b, 'wall_clock', z=z, k=r*2.2/.32)
 def flechettes(b, z=1.73): b.box(-.36, .36, -.03, 0, z-.36, z+.36, 'cuir_brown', .01); O3(b, 'dartboard', y=-.03, z=z)
-def poubelle(b): O3(b, 'metal_trash_can_%d' % rng.randrange(2), k=.68, a=rng.uniform(-20, 20))
+def poubelle(b): O3(b, 'corbeille_v', a=rng.uniform(-20, 20))
+def hydrant(b): O3(b, 'hyd_vert_0')
+def dumpster(b): O3(b, ('benne_0', 'benne_ouverte', 'benne_1')[rng.randrange(3)])
+_p.hydrant, _p.dumpster = hydrant, dumpster
 def sacpoubelle(b, s=1.): O3(b, 'trashbag', k=s*1.05, a=rng.uniform(0, 360))
 def plant(b, h=1.1):
     if h >= 1.45: lathe(b, [(0, 0), (.19, 0), (.24, .38), (.25, .40), (.225, .40), (.21, .34), (0, .34)], 'p_cream', 28); O3(b, 'pachira_aquatica_01_3', z=.32, k=(h-.32)/1.75, a=rng.uniform(0, 360))
@@ -102,6 +105,25 @@ def tree(b, seed=1, h=7., leaves=0, mt='leaf'):
         t0 = r.uniform(0, 3.14)
         for j in range(2):
             t = t0+j*1.57+r.uniform(-.2, .2); u = np.array([math.cos(t), math.sin(t), r.uniform(-.25, .25)]); w = np.array([-math.sin(t)*r.uniform(-.5, .5), math.cos(t)*r.uniform(-.5, .5), 1.]); u, w = u/np.linalg.norm(u)*q_*r.uniform(.85, 1.2), w/np.linalg.norm(w)*q_*r.uniform(.85, 1.2); ce = p+np.array([r.gauss(0, .1)*q_ for _ in 'xyz']); cx, cy = r.choice(((0, 0), (.5, 0), (0, .5), (.5, .5))); b.face([tuple(ce-u-w), tuple(ce+u-w), tuple(ce+u+w), tuple(ce-u+w)], m_, [(cx, cy), (cx+.5, cy), (cx+.5, cy+.5), (cx, cy+.5)], True)
+# arbres de jeu (evolveduk, aliyeredon : CC BY 4.0, scripts/arbres.py) : tronc et feuillage texturés d'après photo
+_AJ = np.load(os.path.join(HERE, '..', 'modeles', 'arbres_jeu.npz')); ESP = dict(leaf=('hetre', 'platane', 'erable', 'hetre'), leaf2=('platane', 'erable', 'hetre'), leaf3=('erable',), leaf4=('hetre',), sakura=('hetre',))
+for _n in {k[1:] for k in _AJ.files}:
+    for _q in _AJ['N'+_n]: m(str(_q), str(_q)+('.png' if str(_q).startswith('feuilles') else ''), 'ffffff', 1., rough=.85, alpha=str(_q).startswith('feuilles') or None)
+_TE = dict(erable='c9d3a4', hetre='cdd3ae', platane='f4f6dc', robinier='f4f6dc')
+for _n, _t in _TE.items():
+    for _q in _AJ['N'+_n]: str(_q).startswith('feuilles') and D[str(_q)].update(tint=_t)
+D['feuilles_automne'] = dict(D['feuilles_erable_1'], tint='c98a4a'); D['feuilles_sakura'] = dict(D['feuilles_hetre_1'], tint='ffc4d4')
+def arbre_jeu(b, esp, h=None, seed=1, feuille=None):
+    r = random.Random(seed); V = _AJ['V'+esp].astype(float).copy(); F, U, M_, N = _AJ['F'+esp], _AJ['U'+esp], _AJ['M'+esp], [str(x) for x in _AJ['N'+esp]]; H0 = V[:, 2].max(); h = h or H0; pal = esp in ('palmier', 'dattier', 'cocotier'); t = V[:, 2]/H0
+    if not pal: k = np.interp(t, [0, .22, 1], [0, .30, 1]); V[:, 2] = k*H0  # tronc dégagé au-dessus des passants
+    if esp == 'erable': # feuilles isolées : agrandies autour de leur centre
+        from scipy.sparse import coo_matrix; from scipy.sparse.csgraph import connected_components; lf = np.array([N[i].startswith('feuilles') for i in M_]); G = F[lf]; nc, lab = connected_components(coo_matrix((np.ones(len(G)*2), (np.r_[G[:, 0], G[:, 1]], np.r_[G[:, 1], G[:, 2]])), (len(V), len(V))), False); iv = np.unique(G); cn = np.bincount(lab[iv], minlength=nc).clip(1); ce = np.stack([np.bincount(lab[iv], V[iv, j], nc)/cn for j in range(3)], 1)[lab[iv]]; V[iv] = ce+(V[iv]-ce)*2.1
+    V *= h/H0; a = r.uniform(0, TAU); c, s = math.cos(a), math.sin(a); V = np.stack([V[:, 0]*c-V[:, 1]*s, V[:, 0]*s+V[:, 1]*c, V[:, 2]-.05], 1)
+    if esp == 'hetre': # couronne plus fournie : feuillage doublé, tourné autour du tronc
+        lf = np.array([N[i].startswith('feuilles') for i in M_]); q = .9+r.uniform(-.2, .2); cc, ss_ = math.cos(q), math.sin(q); V2 = np.stack([(V[:, 0]*cc-V[:, 1]*ss_)*.95, (V[:, 0]*ss_+V[:, 1]*cc)*.95, V[:, 2]*.985+.05], 1); F, U, M_ = np.r_[F, F[lf]+len(V)], np.r_[U, U[lf]], np.r_[M_, M_[lf]]; V = np.r_[V, V2]
+    for f, uv, mi in zip(F, U, M_): n = N[mi]; b.face([tuple(V[i]) for i in f], feuille if feuille and n.startswith('feuilles') else n, [(float(q[0]), float(q[1])) for q in uv], True)
+def tree(b, seed=1, h=7., leaves=0, mt='leaf'):
+    e = ESP.get(mt, ESP['leaf']); arbre_jeu(b, e[seed % len(e)], h*1.32, seed, {'leaf3': 'feuilles_automne', 'leaf4': 'feuilles_sakura', 'sakura': 'feuilles_sakura'}.get(mt))
 _p.tree = tree
 
 def buisson(b, x, y, z, r, h, mt='feuilles_b', n=0):

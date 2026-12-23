@@ -80,15 +80,17 @@ for k, A in RUES.items():
             if R.random() < .05*sal: dec('dk_flaque_%d' % R.randrange(2), ch((-1, 1))*w*.86, t, (R.uniform(.7, 1.5), R.uniform(.5, .8), 1))
         if s < 1: continue
         for sd in (1, -1):
-            if R.random() < .22: dec('dk_feuilles_%d' % R.randrange(2), sd*(w-.7), R.uniform(0, 360), R.uniform(.5, 1.))
+            if R.random() < .03: dec('dk_feuilles_%d' % R.randrange(2), sd*(w-.5), R.uniform(0, 360), R.uniform(.35, .6))
             if R.random() < .16: dec('dk_taches_0', sd*(w+s*.5), R.uniform(0, 360), R.uniform(.7, 1.1))
             if R.random() < .10*sal: dec('dk_fissure_1', sd*(w+s*.55), t+R.uniform(0, 180), R.uniform(.5, .8))
-            if R.random() < .10: dec('dk_feuilles_1', sd*(w+s*R.uniform(.3, .8)), R.uniform(0, 360), R.uniform(.5, .9))
+            if R.random() < .03: dec('dk_feuilles_1', sd*(w+s*R.uniform(.3, .8)), R.uniform(0, 360), R.uniform(.5, .9))
             if carrefour(k, x, y): continue
             a = t+(0 if sd < 0 else 180); d = sd*(w+.55); u = R.uniform(-1.4, 1.4); p = su(d, u); q = R.random(); T_ = dict(centre=1., riche=.8, tokyo=.7, pauvre=.8, vieux=.6, indus=.7, villa=.45).get(g, .6)
-            if i % 14 == (3 if sd > 0 else 10): objet('fire_hydrant_%d' % R.randrange(2), *p, a, .5)
+            if i % 14 == (3 if sd > 0 else 10): objet(('hyd_jaune', 'hyd_vert_0')[k in ('centre_eo', 'centre_ns')], *p, a, .5)
             elif q < .055*T_: objet('utility_box_0%d' % ch((1, 2)), *p, a+180, .7)
-            elif q < .13*T_: objet('metal_trash_can_%d' % (g in ('pauvre', 'indus')), *p, a+R.uniform(-40, 40), .5, k=.95) and g != 'riche' and R.random() < .5 and SAC(p[0]+n[0]*sd*.1, p[1], ch((1, 2)))
+            elif q < .10*T_: objet('corbeille_v', *p, a+R.uniform(-40, 40), .5)
+            elif q < .135*T_ and g != 'villa': [objet('rue_%d' % ch((8, 10)), *su(d, u+j*1.05), a+R.uniform(-14, 14), .5) for j in range(ch((1, 2, 3)))]; g != 'riche' and objet('rue_%d' % ch((0, 1, 6, 7)), *su(d+sd*.2, u-1.0), R.uniform(0, 360), .4)
+            elif q < .165*T_ and g in ('centre', 'normal', 'tokyo', 'riche', 'pauvre'): [objet('journaux_%d' % ch((0, 1)), *su(d+sd*.05, u+j*.62), a, .4) for j in range(ch((1, 2, 3)))]
             elif q < .17*T_ and g in ('riche', 'centre', 'vieux', 'normal'): [objet('planter_box_0%d' % ch((1, 2)), *su(d+sd*.1, u+j*1.5), t, .6, k=1.15) for j in range(ch((1, 2, 3)))]
             elif q < .19*T_: [objet('concrete_road_barrier' if g != 'riche' else 'planter_box_03', *su(d, u+j*1.62), t, .6) for j in range(3)]
             elif q < .205*T_ and g != 'villa': objet('korean_public_payphone_01', *p, a, .4) if 0 else None
@@ -138,7 +140,8 @@ for P, N, g in MUR:
     if q > D_: continue
     prend(*at(.6), .9); q /= D_; J = lambda s_, d, u=0, da=0, k_=1., dz=0: pose(s_, *at(d, u), a+da+R.uniform(-8, 8), z+dz, k_)
     if g in ('pauvre', 'indus', 'tokyo', 'centre', 'mili', 'normal'):
-        if q < .24: J('metal_trash_can_%d' % R.randrange(2), .38); SAC(*at(.45, .8), 2); R.random() < .6 and J('cardboard_box_01', .32, -.75, 20, .9)
+        if q < .13 and g != 'centre' and plat(P, N, -1.15, 1.15, z+.3, z+1.4, .08) and degage(*at(1.0), z, .9): J(ch(('benne_0', 'benne_1', 'benne_ouverte')), .92); J('rue_%d' % ch((0, 1)), .5, 1.6)
+        elif q < .24: J('metal_trash_can_%d' % R.randrange(2), .38); SAC(*at(.45, .8), 2); R.random() < .6 and J('cardboard_box_01', .32, -.75, 20, .9)
         elif q < .36: SAC(*at(.45), 3); J('plastic_crate_0%d' % ch((1, 2, 3)), .3, -.8)
         elif q < .47: [J(ch(('Barrel_01', 'Barrel_02', 'barrel_03')), .36, u_, R.uniform(0, 360)) for u_ in (-.62, 0, .6)]
         elif q < .56: J('wooden_crate_01', .4, -.4, 5); J('wooden_crate_02', .4, .45, 12); R.random() < .5 and J('wooden_crate_02', .4, -.35, 30, .9, DIMS['wooden_crate_01'][2])
@@ -159,7 +162,7 @@ for P, N, g in MUR:
         elif q < .78: J('wine_barrel_01', .42)
         elif q < .85: J('standing_chalkboard_01', .7, 0, 0, .8)
         elif q < .92: J('wicker_basket_02', .3)
-        else: J('metal_trash_can_0', .38)
+        else: J('corbeille_v', .38)
 print('murs habillés', sum(NB.values()), flush=True)
 # ---------- 2. scènes de vie sur les espaces libres
 def scene(x, y, L, r, cl, a0=None):
@@ -181,7 +184,7 @@ SC = dict(
     camp=([('stone_fire_pit', 0, 0, 0), ('dead_tree_trunk', 0, 1.7, 0, .8), ('folding_wooden_stool', 1.5, .2, 90), ('folding_wooden_stool', -1.4, -.3, -80), ('Lantern_01', 1.3, .9, 0), ('metal_jug', -.8, .8, 0), ('dry_branches_medium_01_0', -1.2, -1.4, 0), ('dry_branches_medium_01_1', -.6, -1.6, 50), ('wooden_axe', .9, -1.2, 0), ('dk_feuilles_0', 0, 0, 0)], 2.4, 'ht'),
     foot=([('football_0', 0, 0, 0), ('rubber_boots_0', 1.2, .6, 0), ('plastic_crate_03', -1.0, .5, 0), ('dirty_football', .7, -.8, 0)], 1.6, 'hp'),
     jardin=([('planter_box_03', 0, 0, 0), ('planter_box_02', 0, 1.1, 0), ('watering_can_metal_01', .9, .4, 30), ('compost_bags', -1.3, .4, 0, .8), ('flower_gazania_3', .2, 0, 0, 1.6, .72), ('flower_gazania_1', -.2, 0, 0, 1.6, .72), ('garden_gnome', 1.0, 1.1, 200), ('wooden_bucket_01', -1.0, 1.2, 0)], 1.9, 'ht'),
-    banc=([('painted_wooden_bench', 0, 0, 0), ('metal_trash_can_0', 1.15, .05, 0, .9), ('dk_feuilles_1', 0, -.9, 0)], 1.4, 'hp'),
+    banc=([('painted_wooden_bench', 0, 0, 0), ('corbeille_v', 1.15, .05, 0, .9), ('dk_feuilles_1', 0, -.9, 0)], 1.4, 'hp'),
     table=([('outdoor_table_chair_set_01', 0, 0, 0), ('potted_plant_04', 0, 0, 0, .8, .75), ('planter_box_01', 1.2, 0, 90)], 1.6, 'p'),
     bouees=([('ocean_buoy', 0, 0, 0, .8), ('lifebuoy', 1.2, .4, 30), ('wooden_barrels_01', 0, 2.6, 0, .7), ('plastic_crate_02', 1.4, -.6, 0), ('metal_jerrycan', -1.1, 0, 0)], 2.6, 'pt'),
     rochers=([('rock_moss_set_01_%d' % R.randrange(6), 0, 0, 0, .7), ('rock_moss_set_02_%d' % R.randrange(7), 1.7, .5, 70, .7), ('fern_02_1', .9, 1.0, 0, 1.4), ('fern_02_0', -1.1, .9, 0, 1.4)], 2.2, 'ht'))

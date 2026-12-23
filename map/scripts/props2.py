@@ -8,7 +8,7 @@ for k, c in dict(red='8a1f1c', black='1f1e1f', brown='5a3220', green='24503f', c
 m('affiches', 'affiches.jpg', size=0, rough=.6); m('pochettes', 'pochettes.jpg', size=0, rough=.5); m('ecran2', 'affiches.jpg', size=0, emit=1.5)
 for k in 'edge flaque eraflure sang'.split(): m('d_'+k, 'd_'+k+'.png', size=0, rough=.7, alpha=True)
 for k, c in dict(brun='4a2408', vert='1c4a2a', ambre='a8641a', clair='b9cfcf', rouge='6a1218', bleu='1f3f7a').items(): m('v_'+k, tint=c, rough=.06)
-m('laiton', tint='b98a3e', rough=.22, metal=1); m('or', tint='e2ae42', rough=.18, metal=1); m('acier', tint='8d9296', rough=.28, metal=1); m('cuivre', tint='a85f38', rough=.3, metal=1)
+m('laiton', tint='8f7747', rough=.22, metal=1); m('or', tint='e2ae42', rough=.18, metal=1); m('acier', tint='8d9296', rough=.28, metal=1); m('cuivre', tint='a85f38', rough=.3, metal=1)
 m('neon_r', tint='ff2e2e', emit=3.2); m('neon_g', tint='3dff8f', emit=3.2); m('neon_c', tint='38e8ff', emit=3.2); m('neon_o', tint='ff8a2a', emit=3.2); m('neon_v', tint='a04bff', emit=4.); m('lampe_ch', tint='ffc47a', emit=14.); m('led_g', tint='40ff70', emit=4.); m('led_r', tint='ff3020', emit=4.); m('billet', tint='7d9a72', rough=.8); m('carton', 'stucco', 'a8794a', 1.); m('papier', tint='e8e4d8', rough=.85); m('drap', 'fabric', '1d5a44', .5); m('sac', tint='16171a', rough=.32); m('pizza', tint='d8963a', rough=.6)
 C_ = lambda t: (math.cos(t), math.sin(t)); TAU = 2*math.pi; rl_hook = []
 def lathe(b, prof, mt, n=20, x=0, y=0, z=0): b.grid([[(x+r*C_(TAU*i/n)[0], y+r*C_(TAU*i/n)[1], z+h) for i in range(n)] for r, h in prof], mt, True, True)
