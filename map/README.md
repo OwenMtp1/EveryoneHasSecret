@@ -69,3 +69,10 @@ Les scripts attendent `bpy`, `numpy`, `scipy`, `pillow`, et `@gltf-transform` po
 ## Physique et conduite
 - `web/physique.js` : murs solides même à grande vitesse (avance par pas de 32 cm), dérapages, chocs entre véhicules, tôle froissée, passants renversés qui se relèvent. Les objets de rue (lampadaires, poubelles, bancs, bornes, distributeurs de journaux, bennes) se renversent selon leur masse, calculée par `cassable` dans `web/site.mjs`, et reviennent quand on s'est éloigné de 150 m. Les petites plantes n'ont plus de collision.
 - `scripts/modeles6.py` prépare les meubles réalistes (`modeles/objets6.blend`), `scripts/objets6.py` les pose à la place des formes simples, `scripts/bois6.py` refait le bois. Auteurs dans `modeles/credits.json` (CC BY 4.0).
+
+## Armes, interface et modes de jeu
+
+- `scripts/choix_armes.py`, `scripts/modeles7.py`, `scripts/icones7.py` : préparation des 69 armes et explosifs et des 32 équipements (sens, prise, taille) puis des icônes. Le fichier `modeles/objets7.blend` (300 Mo) n'est pas versionné, il se régénère avec `modeles7.py <dossier des glb> .`
+- `web/armes.js` : catalogue (dégâts, cadence, portée, prix), sons de synthèse, particules, poses des bras, tirs, coups, grenades, charges, mines, feu, dégâts aux véhicules, adversaires et alliés.
+- `web/modes.js` : interface, sac, roue des armes, paramètres, boutiques, banque, garage, police, 9 métiers, itinéraire, construction, 20 territoires et 6 bandes. La partie est enregistrée dans le navigateur (`localStorage.partie`).
+- Tout est jouable seul : il n'y a pas encore de serveur multijoueur.

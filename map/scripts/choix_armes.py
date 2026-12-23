@@ -1,0 +1,10 @@
+A=dict(
+couteau='5969d3',papillon='e2b7ed',karambit='dfd760',cran='87f95a',machette='548b07',kukri='9f6695',matraque='2e77ff',tonfa='fcb66e',batte='2669cf',batte_alu='669dd2',batte_clous='006387',hache='36b7e5',hachette='89744b',tomahawk='939742',katana='bee693',cle='bed491',pelle='7cf472',marteau='d0e92a',poing_us='053e76',
+p1911='80a0b8',p92='94b882',p320='60a8ce',aigle='cabde5',revolver='360c62',rev500='f7dbf6',rhino='4a83de',taser='f4ec39',fusee='311f05',mac='48ea3c',
+mp5='c503d9',thompson='5fe11d',pm85='85d319',agram='f55314',p90='080897',
+ar15='924e1c',ak='46a36e',ak74='9084c3',sg='92a2ef',scar='2de2a5',m16='339d0f',
+pompe='05a6a0',pompe_bois='bec49e',juxta='04741a',pompe_tac='7c8a8f',pompe_noir='514ea4',scie='e20d14',
+sniper='ece457',sniper_vert='cdefd8',m40='f724d8',g28='997840',
+rpg='99c0af',lance_gren='c06031',lance_gren2='4d1c0a',lmg='12d809',m249='b1e60f',flamme='505482',arbalete='292667')
+B=dict(g_frag='5b6d18',g_f1='020f6d',g_rgd='f0fc11',g_fumi='6dbb48',g_flash='75a5e3',g_manche='2c9aac',molotov='ed00b5',dynamite='d68765',c4='dacf98',c4_code='43d3b6',charge='1136e5',claymore='47820d',mine='959195')
+C=dict(gilet='cc5bd6',gilet_lourd='76d390',caisse_mun='320d93',caisse_arme='6a834e',caisse_vert='d3049e',boite_mun='b5a5d7',trousse='e5bbfa',trousse_tac='011c33',talkie='ae964c',telephone='21e953',coffre='ce9401',coffre_ancien='196cf0',chantier='32fd7c',barrieres='f11a89',tente='016f79',tour_garde='cb1bea',sacs_sable='6ab8f2',sacs_sable2='a5ea12',tas_sacs='232b94',cone='8cdac1',bouclier='a5f54b',jerrican='573c8a',radio='1893f9',etabli='9634d6',ratelier='394e6e',beton='b2dd78',barriere_foule='509578',caisse_larg='3a1d6f',caisse_mil='b658f1',sac_sport='d69478',cagoule='01ba58')

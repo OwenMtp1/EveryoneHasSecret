@@ -2,7 +2,7 @@
 python3 web/props.py [modèle…]  -> data/o_<modèle>.glb + data/props.json {objet: [fichier, taille, hauteur, rayon]}"""
 import bpy, sys, os, json, re, subprocess, numpy as np
 H = os.path.dirname(os.path.abspath(__file__)); RAW = '/tmp/web/rawo'; os.makedirs(RAW, exist_ok=True); D = {}; bpy.ops.wm.read_factory_settings(use_empty=True); SAUTE = re.compile('grass_|fir_tree|street_lamp_0[12]$x')
-for f in ('objets', 'objets2', 'objets3', 'objets5', 'objets6'):
+for f in ('objets', 'objets2', 'objets3', 'objets5', 'objets6', 'objets7'):
     J = json.load(open(f'{H}/../modeles/{f}.json'))
     with bpy.data.libraries.load(f'{H}/../modeles/{f}.blend') as (a, b): b.meshes = [n for n in a.meshes if n in J and n not in D]; L = list(b.meshes)
     for n, me in zip(L, b.meshes): D[n] = me
