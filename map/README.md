@@ -28,7 +28,7 @@ python3 zones/quartiers.py q6             # q6 à q12, après blocs.py
 python3 matieres.py                     # matières partagées
 python3 zones/habillage.py                 # en dernier, après l'export de toutes les zones
 cd ../web; python3 props.py; node props.mjs; python3 exporte.py zone ../export/monde.blend monde; bash pack.sh monde
-python3 lots.py; python3 publie.py <dossier>   # version en ligne compressée
+node site.mjs <dossier>   # version en ligne (GitHub Pages, branche gh-pages)
 ```
 Véhicules : `node web/voitures.mjs <glb vinish.dev> <sortie> web/catalogue_vehicules.json`. Personnages : `node web/habitants.mjs <glb Rocketbox> <glb Rocketbox 2> web/data`, puis `scripts/humain/anim_rb.py`. Les anciens véhicules et personnages (`modeles/`, `export/vehicules.glb`, `export/personnages/`) ne sont plus utilisés par la version navigateur.
 
@@ -59,3 +59,9 @@ Les scripts attendent `bpy`, `numpy`, `scipy`, `pillow`, et `@gltf-transform` po
 - `scripts/textures5.py` refait bitume, trottoirs, briques, enduits et béton à partir de photos ; `scripts/feuilles5.py <dossier des rameaux d'origine>` densifie le feuillage.
 - `scripts/arbres.py` et `scripts/modeles5.py` préparent les arbres et le mobilier de rue (`modeles/arbres_jeu.npz`, `modeles/objets5.blend`).
 - Carrosseries : vernis avec reflets du ciel, des façades et de la chaussée (`laque` dans `web/rendu.js`).
+
+## Version en ligne et téléphone
+- En ligne : https://owenmtp1.github.io/EveryoneHasSecret/ (branche `gh-pages`, un seul commit remplacé à chaque mise à jour).
+- `node web/site.mjs <dossier>` lit `web/data` et écrit le site : un fichier par objet, véhicule, habitant ou pièce ; variantes téléphone dans `data/m` ; collisions en dalles de 32 ou 64 m avec arbre de recherche déjà calculé (`k_*`) ; silhouettes de la ville lointaine (`loin.bin`). Il attend `@gltf-transform`, `meshoptimizer`, `sharp` dans `/tmp/gt` et `three@0.170`, `three-mesh-bvh@0.8.3` dans `/tmp/gt3`.
+- `web/jeu.js` charge les quartiers à l'approche et les retire de la mémoire en s'éloignant (`majZones`, `majDalles`, `majImm`). La page n'est plus prévue pour tourner directement sur `web/data` : passer par `site.mjs`.
+- Résolution, ombres et distances baissent toutes seules si l'appareil peine (`adapte`).
